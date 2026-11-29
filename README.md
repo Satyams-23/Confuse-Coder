@@ -71,7 +71,9 @@ The projects in [`Project/`](Project/) put each concept into a small real-world 
 | 21 | [Bijli Network](Project/21_bijli_network/) | Kruskal MST: cheapest wiring for every village, skipped wires, and the bug that leaves one dark | Python, C++ |
 | 22 | [Cashback Trip Planner](Project/22_cashback_trip/) | Bellman-Ford: cheapest trip with cashback (negative) tickets, Dijkstra's wrong answer side by side, and negative-cycle detection | Python, C++ |
 | 23 | [Party Brain](Project/23_party_brain/) | Neuron = weighted vote: write one neuron, prove one neuron can never solve XOR, then wire 3 neurons (OR, AND, AND-NOT) into a tiny network that does | Python |
+| 24 | [Truck Distance Chart](Project/24_truck_distance_chart/) | Floyd-Warshall: fill the whole city-to-city distance chart, including the routes the buggy loop order leaves as "no path" | Python, C++ |
 | 25 | [Reel Recommender](Project/25_reel_recommender/) | Embeddings: give every reel a number address, find your address as the average of what you watched, then recommend the nearest reels (a mini Explore feed) | Python |
+| 26 | [Exam Set Splitter](Project/26_exam_set_splitter/) | Bipartite graph: split students into 2 paper sets with BFS 2-coloring so no bench-mates share a set, or print the odd cycle as proof it can't be done | Python, C++ |
 | — | [Diwali Card Generator](Project/diwali-site/) | Client-side canvas rendering | HTML, JavaScript |
 
 **How to use a project**

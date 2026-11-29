@@ -513,7 +513,8 @@ export function Footer() {
         <div>
           <h4>Explore</h4>
           <Link href="/#notes">Notes</Link>
-          <Link href="/#playground">Playground</Link>
+          <Link href="/r/jobs">Jobs</Link>
+          <Link href="/roadmaps">Roadmaps</Link>
           <Link href="/#projects">Projects</Link>
         </div>
         <div>

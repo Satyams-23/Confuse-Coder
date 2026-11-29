@@ -23,7 +23,9 @@ Sirf dekho mat, **banao**. Har project ka boilerplate ready hai; tum sirf woh co
 | 21 | [Bijli Network](21_bijli_network/) | Graphs EP 08 · Kruskal MST | Sort wires, skip when find(u) == find(v), stop at n − 1 | Python + C++ |
 | 22 | [Cashback Trip Planner](22_cashback_trip/) | Graphs EP 09 · Bellman-Ford | Relax every ticket n − 1 times, one more round to catch a cashback loop | Python + C++ |
 | 23 | [Party Brain](23_party_brain/) | AI/ML EP 02 · Neuron → Network | Weighted sum + bias + step; one neuron maxes 3/4 on XOR; 3 neurons in 2 layers get 4/4 | Python |
+| 24 | [Truck Distance Chart](24_truck_distance_chart/) | Graphs EP 10 · Floyd-Warshall | Every city as a middle stop, k loop outermost; dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) | Python + C++ |
 | 25 | [Reel Recommender](25_reel_recommender/) | AI/ML EP 03 · Embeddings | Reel = list of numbers; you = average of what you watched; feed = nearest reels by distance | Python |
+| 26 | [Exam Set Splitter](26_exam_set_splitter/) | Graphs EP 11 · Bipartite graph | BFS 2-coloring; same color on an edge = odd cycle = not bipartite | Python + C++ |
 | — | [Diwali Card Generator](diwali-site/) | @confuse__coder.dev | HTML + Canvas | Web |
 
 ## Kaise use karein
