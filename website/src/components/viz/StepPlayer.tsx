@@ -73,16 +73,6 @@ export function PlayerControls({ p }: { p: Player }) {
         <button className="d-btn" onClick={() => p.go(p.last)} disabled={p.i >= p.last} aria-label="Last step">
           ⏭
         </button>
-        <label className="v-speed">
-          <span className="sr-only">Speed</span>
-          <select value={p.speed} onChange={(e) => p.setSpeed(+e.target.value)}>
-            {SPEEDS.map((s) => (
-              <option key={s} value={s}>
-                {s}x
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
       <div className="v-scrub">
         <input
@@ -96,6 +86,16 @@ export function PlayerControls({ p }: { p: Player }) {
         <span>
           {p.i + 1}/{p.last + 1}
         </span>
+        <label className="v-speed">
+          <span className="sr-only">Speed</span>
+          <select value={p.speed} onChange={(e) => p.setSpeed(+e.target.value)}>
+            {SPEEDS.map((s) => (
+              <option key={s} value={s}>
+                {s}x
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
     </div>
   );

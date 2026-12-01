@@ -610,7 +610,13 @@ button.v-cell:focus-visible {
   min-width: 108px !important;
 }
 .v-speed {
-  margin-left: auto;
+  flex: none;
+}
+.v-btns .d-btn:not(.v-play) {
+  flex: 1;
+}
+.v-play {
+  flex: 2;
 }
 .v-scrub {
   display: flex;
@@ -625,18 +631,118 @@ button.v-cell:focus-visible {
   accent-color: var(--v-cur);
 }
 
-/* ───── code + state panels ───── */
-.v-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 12px;
-  margin-top: 14px;
+/* ───── stage: picture + explanation together ─────
+   Narrow (phone / notes column): picture, message, controls stacked tight, then State | Code tabs.
+   Wide: picture left and sticky, explanation right, so nobody scrolls up and down. */
+.v-wrap {
+  container-type: inline-size;
 }
-@media (max-width: 680px) {
-  .v-grid {
-    grid-template-columns: minmax(0, 1fr);
+.d-narrow .v-wrap,
+.d-narrow .v-intro {
+  /* break out of the 760px text column so side-by-side has room */
+  width: min(1100px, calc(100vw - 40px));
+  margin-left: calc((100% - min(1100px, calc(100vw - 40px))) / 2);
+}
+.v-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+/* narrow: the column wrapper disappears so the order is picture → step/controls/tabs → code */
+.v-col {
+  display: contents;
+}
+.v-left {
+  min-width: 0;
+  order: 1;
+}
+.v-right {
+  order: 2;
+}
+.v-codepane {
+  order: 3;
+  min-width: 0;
+}
+.v-stage > .v-col > .v-codepane {
+  margin-top: -2px;
+}
+.v-right {
+  min-width: 0;
+}
+.v-stage :is(.v-graph, .v-tree, .v-board, .v-stack, .v-arr) {
+  margin-top: 0;
+}
+.v-stage .v-editbar {
+  margin: 0 0 10px;
+}
+.v-right .v-msg {
+  margin-top: 0;
+}
+.v-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--d-line);
+}
+.v-tabs button {
+  all: unset;
+  cursor: pointer;
+  padding: 8px 12px;
+  font: 600 13px var(--font-mono);
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.v-tabs button[aria-selected="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--v-cur);
+}
+.v-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.v-pane {
+  display: none;
+  margin-top: 10px;
+}
+.v-pane.on {
+  display: block;
+}
+.v-pane > .v-panel {
+  max-height: 46vh;
+  overflow: auto;
+}
+@container (min-width: 860px) {
+  /* picture + code on the left, step / controls / state on the right */
+  .v-stage:not(.solo) {
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .v-stage:not(.solo) .v-col {
+    display: block;
+  }
+  .v-stage:not(.solo) .v-right {
+    order: 0;
+    position: sticky;
+    top: 84px;
+  }
+  .v-stage:not(.solo) > .v-col > .v-codepane {
+    margin-top: 14px;
+  }
+  .v-tabs {
+    display: none;
+  }
+  .v-pane {
+    display: block;
+    margin-top: 12px;
+  }
+  .v-pane > .v-panel {
+    max-height: none;
   }
 }
+
+/* ───── code + state panels ───── */
 .v-panel {
   min-width: 0;
   padding: 12px;

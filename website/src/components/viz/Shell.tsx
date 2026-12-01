@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { BaseStep, Panel } from "@/lib/viz/types";
 import { CodePanel, PlayerControls, useStepPlayer } from "./StepPlayer";
 
@@ -26,27 +26,45 @@ export function AlgoShell<S extends BaseStep>({
   paused?: boolean;
 }) {
   const p = useStepPlayer(steps.length, steps);
+  const [tab, setTab] = useState<"state" | "code">("state");
   const step = paused ? undefined : steps[p.i];
   return (
     <section className="v-wrap" aria-label={label}>
       {top && <div className="v-top">{top}</div>}
-      {view(step)}
-      {step && (
-        <>
-          <p className="v-msg" aria-live="polite">
-            {step.msg}
-          </p>
-          <PlayerControls p={p} />
-          <div className="v-grid">
-            <CodePanel lines={code} active={step.line} title={codeTitle} />
-            <div className="v-panel">
-              {step.panels.map((pn, k) => (
-                <PanelView key={k} p={pn} />
-              ))}
+      {/* Wide: picture left (sticky), explanation right. Narrow: picture, message, controls together, then State/Code tabs. */}
+      <div className={`v-stage ${step ? "" : "solo"}`}>
+        <div className="v-col">
+          <div className="v-left">{view(step)}</div>
+          {step && (
+            <div className={`v-pane v-codepane ${tab === "code" ? "on" : ""}`}>
+              <CodePanel lines={code} active={step.line} title={codeTitle} />
+            </div>
+          )}
+        </div>
+        {step && (
+          <div className="v-right">
+            <p className="v-msg" aria-live="polite">
+              {step.msg}
+            </p>
+            <PlayerControls p={p} />
+            <div className="v-tabs" role="tablist">
+              <button role="tab" aria-selected={tab === "state"} onClick={() => setTab("state")}>
+                State
+              </button>
+              <button role="tab" aria-selected={tab === "code"} onClick={() => setTab("code")}>
+                Code · line {step.line || "–"}
+              </button>
+            </div>
+            <div className={`v-pane ${tab === "state" ? "on" : ""}`}>
+              <div className="v-panel">
+                {step.panels.map((pn, k) => (
+                  <PanelView key={k} p={pn} />
+                ))}
+              </div>
             </div>
           </div>
-        </>
-      )}
+        )}
+      </div>
       {legend && (
         <p className="v-legend">
           {legend.map(([cls, t]) => (
