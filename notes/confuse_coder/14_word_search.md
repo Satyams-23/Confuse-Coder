@@ -61,6 +61,8 @@ def dfs(g, w, r, c, k):
 
 ---
 
+<!-- viz -->
+
 ## 4. Woh do lines (reel ka bug)
 Bina mark ke code bolta hai `ABCB` **mil gaya**:
 ```

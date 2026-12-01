@@ -7,6 +7,7 @@ import { useTheme, type Theme } from "./ThemeProvider";
 
 const LINKS = [
   { href: "/notes", label: "Notes" },
+  { href: "/visualize", label: "Visualize" },
   { href: "/projects", label: "Projects" },
   { href: "/r/jobs", label: "Jobs" },
   { href: "/roadmaps", label: "Roadmaps" },

@@ -107,6 +107,8 @@ Total → Subtotal → **Total** (khula dhaaga mila) = cycle ✅. Google Sheets:
 ## 9. Complexity
 Time **O(V + E)** (path + done ke saath, har node ek baar black hota hai). Space O(V).
 
+<!-- viz -->
+
 ## 10. Dry run (fixed, GST bill)
 ```
 dfs(Total)  path={Total}

@@ -37,6 +37,8 @@ long long fib(int n) {
 
 ---
 
+<!-- viz -->
+
 ## 4. Flow: table kaise bharti hai
 ```
 i:     0   1   2   3   4   5   6

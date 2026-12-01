@@ -59,6 +59,8 @@ def pay(amt, start, coins, path, out):
 
 ---
 
+<!-- viz -->
+
 ## 4. Woh ek line (reel ka bug)
 Mera pehla code: `for (int i = 0; ...)`. Output aaya **6**:
 ```

@@ -31,6 +31,8 @@ void goDown(int n) {
 
 ---
 
+<!-- viz -->
+
 ## 4. Dry run: stack kaise bharta aur khaali hota hai
 ```
 push goDown(3)   [3]

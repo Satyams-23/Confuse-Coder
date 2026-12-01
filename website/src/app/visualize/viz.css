@@ -1,0 +1,922 @@
+/* Algorithm visualizers. Docs-style: solid surfaces, thin borders, colour only for state.
+   Uses d-page tokens (--d-line, --d-soft), so it must sit inside .d-page. Classes prefixed "v-". */
+
+.v-wrap {
+  --v-cur: var(--accent);
+  --v-on-cur: var(--on-accent);
+  --v-nb: #3b82f6;
+  --v-q: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  --v-done: color-mix(in srgb, var(--fg) 14%, var(--bg));
+  --v-gray: color-mix(in srgb, var(--fg) 28%, var(--bg));
+  --v-path: #22c55e;
+  --v-bad: #ef4444;
+  --v-A: #0ea5e9;
+  --v-B: #f59e0b;
+  --v-c0: #0ea5e9;
+  --v-c1: #a855f7;
+  --v-c2: #22c55e;
+  --v-c3: #f59e0b;
+  --v-c4: #ec4899;
+  --v-c5: #14b8a6;
+  margin: 28px 0;
+  padding: 16px;
+  border: 1px solid var(--d-line);
+  border-radius: 12px;
+  background: var(--d-soft);
+}
+[data-theme="dev"] .v-wrap {
+  --v-cur: #ff6fb5;
+  --v-on-cur: #111;
+  --v-nb: #2563eb;
+  --v-q: #ffe58a;
+  --v-done: #e8e2d0;
+  --v-gray: #cfc7b0;
+  --v-path: #16a34a;
+  --v-bad: #dc2626;
+  border: 2px solid #111;
+}
+.v-wrap button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* top bar */
+.v-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.v-seg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--d-line);
+  border-radius: 9px;
+}
+.v-seg button {
+  all: unset;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font: 500 13px var(--font-mono);
+  color: var(--muted);
+}
+.v-seg button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.v-seg em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  border-radius: 4px;
+  background: var(--v-bad);
+  color: #fff;
+}
+.v-seg button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.v-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.v-wrap select,
+.v-num,
+.v-text-in {
+  font: 500 13px var(--font-mono);
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--d-line);
+  background: var(--bg);
+  color: var(--fg);
+  max-width: 100%;
+}
+.v-num {
+  width: 80px;
+}
+.v-text-in {
+  width: 210px;
+}
+.v-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.v-edit {
+  margin-left: auto;
+}
+.v-editbar {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--d-line);
+  border-radius: 9px;
+}
+.v-editbar p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.v-editbar .d-actions {
+  margin-top: 8px;
+  align-items: center;
+}
+
+/* ───── graph ───── */
+.v-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--d-line);
+  touch-action: none;
+  user-select: none;
+}
+.v-graph.editing {
+  cursor: crosshair;
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 14%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.v-e {
+  stroke: color-mix(in srgb, var(--fg) 28%, transparent);
+  stroke-width: 2.5;
+  transition: stroke 0.25s;
+}
+.v-e.dim {
+  stroke: color-mix(in srgb, var(--fg) 14%, transparent);
+  stroke-dasharray: 4 4;
+}
+.v-e.tree {
+  stroke: color-mix(in srgb, var(--fg) 62%, transparent);
+}
+.v-e.cur {
+  stroke: var(--v-nb);
+  stroke-width: 4;
+}
+.v-e.path,
+.v-e.pick {
+  stroke: var(--v-path);
+  stroke-width: 5;
+}
+.v-e.skip {
+  stroke: color-mix(in srgb, var(--fg) 18%, transparent);
+  stroke-dasharray: 2 5;
+}
+.v-e.bad,
+.v-e.bridge {
+  stroke: var(--v-bad);
+  stroke-width: 5;
+}
+.v-e.back {
+  stroke: color-mix(in srgb, var(--fg) 50%, transparent);
+  stroke-dasharray: 6 4;
+}
+.v-e.parent {
+  stroke: var(--fg);
+  stroke-width: 2.5;
+}
+.v-arrow {
+  fill: color-mix(in srgb, var(--fg) 45%, transparent);
+}
+.v-arrow.cur {
+  fill: var(--v-nb);
+}
+.v-arrow.path,
+.v-arrow.pick {
+  fill: var(--v-path);
+}
+.v-arrow.bad,
+.v-arrow.bridge {
+  fill: var(--v-bad);
+}
+.v-arrow.tree,
+.v-arrow.parent {
+  fill: var(--fg);
+}
+.v-w rect {
+  fill: var(--bg);
+  stroke: color-mix(in srgb, var(--fg) 25%, transparent);
+}
+.v-w text {
+  font: 600 11px var(--font-mono);
+  fill: var(--fg);
+  text-anchor: middle;
+}
+.v-w.cur rect {
+  stroke: var(--v-nb);
+}
+.v-w.pick rect,
+.v-w.path rect {
+  stroke: var(--v-path);
+}
+.editing .v-n {
+  cursor: grab;
+}
+.v-hit {
+  fill: transparent;
+}
+.v-pill {
+  fill: var(--bg);
+  stroke: color-mix(in srgb, var(--fg) 45%, transparent);
+  stroke-width: 2;
+  transition: fill 0.25s, stroke 0.25s;
+}
+.v-n > text {
+  font: 600 12px var(--font-grotesk), sans-serif;
+  fill: var(--fg);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.v-n.start .v-pill {
+  stroke-width: 3.5;
+  stroke: var(--fg);
+}
+.v-n.target .v-pill {
+  stroke-dasharray: 5 3;
+  stroke-width: 3;
+  stroke: var(--v-path);
+}
+.v-n.queued .v-pill {
+  fill: var(--v-q);
+}
+.v-n.gray .v-pill {
+  fill: var(--v-gray);
+}
+.v-n.done .v-pill {
+  fill: var(--v-done);
+}
+.v-n.cur .v-pill,
+.v-n.sel .v-pill {
+  fill: var(--v-cur);
+}
+.v-n.cur > text,
+.v-n.sel > text {
+  fill: var(--v-on-cur);
+}
+.v-n.nb .v-pill {
+  fill: var(--v-nb);
+}
+.v-n.nb > text {
+  fill: #fff;
+}
+.v-n.root .v-pill {
+  stroke: var(--v-cur);
+  stroke-width: 4;
+}
+.v-n.A .v-pill {
+  fill: var(--v-A);
+}
+.v-n.B .v-pill {
+  fill: var(--v-B);
+}
+.v-n.c0 .v-pill {
+  fill: var(--v-c0);
+}
+.v-n.c1 .v-pill {
+  fill: var(--v-c1);
+}
+.v-n.c2 .v-pill {
+  fill: var(--v-c2);
+}
+.v-n.c3 .v-pill {
+  fill: var(--v-c3);
+}
+.v-n.c4 .v-pill {
+  fill: var(--v-c4);
+}
+.v-n.c5 .v-pill {
+  fill: var(--v-c5);
+}
+.v-n:is(.A, .B, .c0, .c1, .c2, .c3, .c4, .c5) > text {
+  fill: #fff;
+}
+.v-n.ring .v-pill {
+  stroke: var(--fg);
+  stroke-width: 4.5;
+}
+.v-n.ring2 .v-pill {
+  stroke: var(--v-nb);
+  stroke-width: 4.5;
+  stroke-dasharray: none;
+}
+.v-badge {
+  fill: var(--fg);
+}
+.v-badge-t {
+  font: 700 11px var(--font-mono);
+  fill: var(--bg);
+  text-anchor: middle;
+}
+.v-empty {
+  font-size: 15px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+/* ───── recursion tree ───── */
+.v-tree {
+  margin-top: 12px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--d-line);
+  padding: 6px 0;
+}
+.v-tree svg {
+  display: block;
+  margin: 0 auto;
+}
+.v-te {
+  stroke: color-mix(in srgb, var(--fg) 30%, transparent);
+  stroke-width: 2;
+}
+.v-te-t {
+  font: 600 11px var(--font-mono);
+  fill: var(--muted);
+}
+.v-tn rect {
+  fill: var(--v-gray);
+  stroke: color-mix(in srgb, var(--fg) 40%, transparent);
+  stroke-width: 1.5;
+  transition: fill 0.2s;
+}
+.v-tn text {
+  font: 600 12px var(--font-mono);
+  fill: var(--fg);
+  text-anchor: middle;
+}
+.v-tn .v-tn-sub {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.v-tn.done rect {
+  fill: var(--v-done);
+}
+.v-tn.base rect {
+  fill: var(--bg);
+  stroke-dasharray: 3 2;
+}
+.v-tn.memo rect {
+  fill: var(--v-q);
+  stroke: var(--v-cur);
+}
+.v-tn.ok rect {
+  fill: var(--v-path);
+}
+.v-tn.ok text:not(.v-tn-sub) {
+  fill: #fff;
+}
+.v-tn.bad rect {
+  fill: color-mix(in srgb, var(--v-bad) 25%, var(--bg));
+  stroke: var(--v-bad);
+}
+.v-tn.cur rect {
+  fill: var(--v-cur);
+  stroke: var(--fg);
+  stroke-width: 2.5;
+}
+.v-tn.cur text:not(.v-tn-sub) {
+  fill: var(--v-on-cur);
+}
+
+/* ───── grid / board ───── */
+.v-board {
+  display: grid;
+  gap: 3px;
+  margin: 12px auto 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--d-line);
+}
+.v-cell {
+  all: unset;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--d-line);
+  background: color-mix(in srgb, var(--v-nb) 8%, var(--bg));
+  font: 600 clamp(12px, 3.6vw, 18px) var(--font-grotesk), sans-serif;
+  color: var(--fg);
+  transition: background 0.2s;
+}
+.v-board.mono .v-cell {
+  font-family: var(--font-mono);
+}
+button.v-cell {
+  cursor: pointer;
+}
+button.v-cell:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.v-cell.land {
+  background: color-mix(in srgb, #a3803c 45%, var(--bg));
+}
+.v-cell:is(.i0, .i1, .i2, .i3, .i4, .i5) {
+  color: #fff;
+}
+.v-cell.i0 {
+  background: var(--v-c0);
+}
+.v-cell.i1 {
+  background: var(--v-c1);
+}
+.v-cell.i2 {
+  background: var(--v-c2);
+}
+.v-cell.i3 {
+  background: var(--v-c3);
+}
+.v-cell.i4 {
+  background: var(--v-c4);
+}
+.v-cell.i5 {
+  background: var(--v-c5);
+}
+.v-board.chess .v-cell {
+  background: var(--bg);
+  font-size: clamp(20px, 6vw, 32px);
+}
+.v-board.chess .v-cell.dark {
+  background: var(--v-done);
+}
+.v-cell.queen {
+  color: var(--fg);
+}
+.v-cell.given {
+  background: var(--v-done);
+  color: var(--fg);
+}
+.v-cell.path {
+  background: var(--v-q);
+}
+.v-cell.ok {
+  background: var(--v-path) !important;
+  color: #fff;
+}
+.v-cell.cur {
+  background: var(--v-cur) !important;
+  color: var(--v-on-cur);
+  outline: 2px solid var(--fg);
+}
+.v-cell.try,
+.v-cell.bad {
+  background: color-mix(in srgb, var(--v-bad) 30%, var(--bg)) !important;
+}
+.v-cell.attack {
+  outline: 3px solid var(--v-bad);
+  outline-offset: -3px;
+}
+.v-cell.wrap {
+  outline: 3px dashed var(--v-bad);
+  outline-offset: -3px;
+}
+.v-cell.undo {
+  background: color-mix(in srgb, var(--fg) 6%, var(--bg)) !important;
+  outline: 2px dashed var(--muted);
+  outline-offset: -3px;
+}
+.v-cell.bx-r {
+  margin-right: 4px;
+}
+.v-cell.bx-b {
+  margin-bottom: 4px;
+}
+
+/* ───── call stack ───── */
+.v-stack {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--d-line);
+}
+.v-stack.boom {
+  border-color: var(--v-bad);
+}
+.v-stack-h {
+  font: 600 12px var(--font-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.v-plates {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 420px;
+  margin: 0 auto;
+  min-height: 60px;
+}
+.v-plates i {
+  color: var(--muted);
+  text-align: center;
+  padding: 18px 0;
+}
+.v-plate {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--v-gray);
+  font: 13px var(--font-mono);
+}
+.v-plate.cur {
+  background: var(--v-cur);
+  color: var(--v-on-cur);
+}
+.v-plate.bad {
+  background: color-mix(in srgb, var(--v-bad) 25%, var(--bg));
+  color: var(--v-bad);
+  justify-content: center;
+}
+
+/* ───── 1D array ───── */
+.v-arr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--d-line);
+}
+.v-box {
+  min-width: 52px;
+  padding: 8px 6px 5px;
+  border-radius: 8px;
+  border: 1px solid var(--d-line);
+  text-align: center;
+}
+.v-box-v {
+  display: block;
+  min-height: 1.3em;
+  font: 700 15px var(--font-mono);
+}
+.v-box-i {
+  font: 10.5px var(--font-mono);
+  color: var(--muted);
+}
+.v-box.done {
+  background: var(--v-done);
+}
+.v-box.src {
+  background: var(--v-q);
+  outline: 2px solid var(--v-nb);
+}
+.v-box.cur,
+.v-box.ok {
+  background: var(--v-cur);
+  color: var(--v-on-cur);
+}
+.v-box.cur .v-box-i,
+.v-box.ok .v-box-i {
+  color: inherit;
+}
+
+/* ───── message + controls ───── */
+.v-msg {
+  margin: 12px 0 0;
+  min-height: 3em;
+  padding: 10px 12px;
+  border-left: 3px solid var(--v-cur);
+  background: var(--bg);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.v-ctrl {
+  margin-top: 12px;
+}
+.v-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.v-btns .d-btn {
+  min-width: 40px;
+  justify-content: center;
+}
+.v-play {
+  min-width: 108px !important;
+}
+.v-speed {
+  margin-left: auto;
+}
+.v-scrub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font: 12px var(--font-mono);
+  color: var(--muted);
+}
+.v-scrub input {
+  flex: 1;
+  accent-color: var(--v-cur);
+}
+
+/* ───── code + state panels ───── */
+.v-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+@media (max-width: 680px) {
+  .v-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.v-panel {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--d-line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.v-panel-h {
+  font: 600 12px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.v-panel-h span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.v-panel > .v-panel-h:not(:first-child) {
+  margin-top: 14px;
+}
+.v-code {
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: #ece8df;
+  font: 12.5px/1.65 var(--font-mono);
+  overflow-x: auto;
+}
+.v-code div {
+  padding: 0 12px 0 0;
+  white-space: pre;
+}
+.v-code div.on {
+  background: color-mix(in srgb, var(--v-cur) 30%, transparent);
+  box-shadow: inset 3px 0 0 var(--v-cur);
+}
+.v-ln {
+  display: inline-block;
+  width: 30px;
+  padding-right: 10px;
+  text-align: right;
+  color: #6b6f7a;
+}
+.v-q {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 30px;
+}
+.v-q span {
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--v-q);
+  border: 1px solid var(--d-line);
+  font: 600 12.5px var(--font-mono);
+}
+.v-q span.hi {
+  outline: 2px solid var(--v-cur);
+}
+.v-q span.dim {
+  background: transparent;
+  color: var(--muted);
+}
+.v-q span.ok {
+  background: color-mix(in srgb, var(--v-path) 22%, var(--bg));
+}
+.v-q span.bad {
+  background: color-mix(in srgb, var(--v-bad) 22%, var(--bg));
+}
+.v-q span.gray {
+  background: var(--v-gray);
+}
+.v-q span.done {
+  background: var(--v-done);
+}
+.v-q span.A {
+  background: var(--v-A);
+  color: #fff;
+}
+.v-q span.B {
+  background: var(--v-B);
+  color: #fff;
+}
+.v-q i {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 5px 0;
+}
+.v-tbl-wrap {
+  overflow-x: auto;
+}
+.v-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font: 12.5px var(--font-mono);
+}
+.v-tbl th {
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  padding: 3px 5px;
+}
+.v-tbl td {
+  padding: 4px 5px;
+  border-top: 1px solid var(--d-line);
+  white-space: nowrap;
+}
+.v-tbl tr.on td {
+  background: color-mix(in srgb, var(--v-nb) 18%, transparent);
+}
+.v-tbl td.upd {
+  background: var(--v-cur);
+  color: var(--v-on-cur);
+  font-weight: 700;
+}
+.v-tbl td.src {
+  background: var(--v-q);
+}
+.v-tbl td.bad {
+  background: color-mix(in srgb, var(--v-bad) 30%, transparent);
+  font-weight: 700;
+}
+.v-text {
+  margin: 0;
+  font: 600 13.5px var(--font-mono);
+  white-space: pre-line;
+}
+
+/* legend */
+.v-legend {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.v-leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.v-legend .k {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--d-line);
+}
+.k.cur,
+.k.sel {
+  background: var(--v-cur);
+}
+.k.nb {
+  background: var(--v-nb);
+}
+.k.queued,
+.k.memo,
+.k.path.cell,
+.k.src {
+  background: var(--v-q);
+}
+.k.done {
+  background: var(--v-done);
+}
+.k.gray {
+  background: var(--v-gray);
+}
+.k.path,
+.k.pick,
+.k.ok {
+  background: var(--v-path);
+}
+.k.bad,
+.k.bridge,
+.k.try {
+  background: var(--v-bad);
+}
+.k.skip {
+  background: transparent;
+  border-style: dashed;
+}
+.k.tree,
+.k.parent {
+  background: var(--fg);
+}
+.k.root,
+.k.ring {
+  background: transparent;
+  border: 3px solid var(--v-cur);
+}
+.k.A {
+  background: var(--v-A);
+}
+.k.B {
+  background: var(--v-B);
+}
+.k.c0,
+.k.i0 {
+  background: linear-gradient(90deg, var(--v-c0), var(--v-c1), var(--v-c2));
+}
+.k.land {
+  background: color-mix(in srgb, #a3803c 45%, var(--bg));
+}
+.k.wrap,
+.k.attack {
+  background: transparent;
+  border: 2px dashed var(--v-bad);
+}
+.k.given {
+  background: var(--v-done);
+}
+.k.queen {
+  background: var(--fg);
+}
+.k.undo {
+  background: transparent;
+  border: 2px dashed var(--muted);
+}
+.k.base {
+  background: var(--bg);
+  border-style: dashed;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* note page intro line */
+.v-intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 32px 0 -16px;
+  font-size: 15px;
+}
+.v-intro a {
+  font-size: 13.5px;
+  color: var(--d-link);
+}
+@media print {
+  .v-wrap,
+  .v-intro {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .v-wrap {
+    padding: 12px;
+  }
+  .v-seg {
+    display: flex;
+    width: 100%;
+  }
+  .v-seg button {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    padding: 7px 6px;
+  }
+  .v-edit {
+    margin-left: 0;
+  }
+  .v-code {
+    font-size: 11.5px;
+  }
+  .v-text-in {
+    width: 170px;
+  }
+  .v-board {
+    padding: 5px;
+    gap: 2px;
+  }
+}

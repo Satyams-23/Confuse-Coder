@@ -56,6 +56,8 @@ def bellman_ford(cities, tickets, src):
 ```
 C++ mein same: `for (int i = 0; i < n - 1; i++)` ke andar wahi edge loop.
 
+<!-- viz -->
+
 ## 5. Dry run (list jaise code padhta hai)
 Tickets alphabetical order mein: Ahmedabad→Mumbai pehle aata hai.
 

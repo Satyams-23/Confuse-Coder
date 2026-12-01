@@ -31,6 +31,8 @@ int fact(int n) {
 
 ---
 
+<!-- viz -->
+
 ## 4. Dry run: fact(0) buggy version mein
 ```
 fact(0)  → 0 == 1? nahi → fact(-1)

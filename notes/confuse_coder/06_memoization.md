@@ -40,6 +40,8 @@ long long fib(int n) {
 
 ---
 
+<!-- viz -->
+
 ## 4. Tree ka kya hua? fib(5)
 ```
 Naive (15 calls)                     Memo (9 calls)

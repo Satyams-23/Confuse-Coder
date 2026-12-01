@@ -52,6 +52,8 @@ for (int k = 0; k < n; k++)
                 d[i][j] = d[i][k] + d[k][j];
 ```
 
+<!-- viz -->
+
 ## 4. Dry run (k alphabetical order mein)
 | Beech wala (k) | Naye khaane |
 |---|---|

@@ -8,7 +8,10 @@ import { DownloadIcon, GithubIcon, PlayIcon } from "@/components/Icons";
 import { PrintButton } from "@/components/PrintButton";
 import { ACCOUNT_SEG, epLabel, getNote, getNotes, noteGithub, noteHref } from "@/lib/content";
 import { videoLinks } from "@/lib/links";
+import { VIZ_COMPONENTS } from "@/components/viz";
+import { vizForNote } from "@/lib/viz/registry";
 import "../../../docs.css";
+import "../../../visualize/viz.css";
 
 export const dynamicParams = false;
 
@@ -33,6 +36,10 @@ export default async function NotePage({ params }: Params) {
 
   // Notes files are our own markdown, so rendering their HTML is safe.
   const html = marked.parse(note.markdown, { async: false, gfm: true }) as string;
+  // A live visualizer goes at the "<!-- viz -->" marker in the notes file, else after the article.
+  const viz = vizForNote(note.slug);
+  const Viz = viz && VIZ_COMPONENTS[viz.slug];
+  const [before, after] = Viz ? html.split(/<!--\s*viz\s*-->/) : [html];
   const links = videoLinks(note.account, note.slug);
   const isDev = note.account === "confuse_coder.dev";
   const handle = isDev ? "@confuse__coder.dev" : "@confuse__coder";
@@ -68,7 +75,17 @@ export default async function NotePage({ params }: Params) {
           <PrintButton />
         </div>
 
-        <article className="d-md" dangerouslySetInnerHTML={{ __html: html }} />
+        <article className="d-md" dangerouslySetInnerHTML={{ __html: before }} />
+        {Viz && (
+          <>
+            <div className="v-intro">
+              <b>Khud chala ke dekho</b>
+              <Link href={`/visualize/${viz?.slug}`}>Full page pe kholo →</Link>
+            </div>
+            <Viz note={note.slug} />
+          </>
+        )}
+        {after !== undefined && <article className="d-md" dangerouslySetInnerHTML={{ __html: after }} />}
 
         <section className="d-box">
           <h2>Ye notes ek reel se hain</h2>

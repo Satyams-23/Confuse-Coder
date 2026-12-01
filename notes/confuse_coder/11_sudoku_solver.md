@@ -60,6 +60,8 @@ bool solve() {
 
 ---
 
+<!-- viz -->
+
 ## 4. Flow: "true" ka domino
 ```
 solve()  (0,1)=1

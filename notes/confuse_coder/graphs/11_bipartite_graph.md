@@ -54,6 +54,8 @@ Reel ki class pe output:
 NAHI: Riya - Sam same set
 ```
 
+<!-- viz -->
+
 ## 4. Dry run (BFS Aditi se)
 | Kadam | Kisne rang diya | Rang |
 |---|---|---|

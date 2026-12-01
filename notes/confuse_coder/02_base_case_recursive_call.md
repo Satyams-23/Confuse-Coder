@@ -35,6 +35,8 @@ void goDown(int n) {
 
 ---
 
+<!-- viz -->
+
 ## 4. Dry run: goDown(3)
 ```
 goDown(3) → print 3 → goDown(2)

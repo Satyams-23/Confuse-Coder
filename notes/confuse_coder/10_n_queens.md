@@ -61,6 +61,8 @@ void solve(int row) {
 
 ---
 
+<!-- viz -->
+
 ## 4. Flow: 4×4 pe dead end aur backtrack
 ```
 row 0: Q at col 0                .  safe

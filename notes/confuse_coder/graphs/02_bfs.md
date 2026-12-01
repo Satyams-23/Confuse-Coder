@@ -27,6 +27,8 @@ Paani mein patthar → pehle paas wali lehar, phir door wali.
 
 LinkedIn ka 1st / 2nd / 3rd = yahi levels.
 
+<!-- viz -->
+
 ## 4. Queue kyun? (pura bug yahi hai)
 | | Queue (FIFO) | Stack (LIFO) |
 |---|---|---|

@@ -22,6 +22,8 @@ Jab har edge ka weight same ho tabhi BFS = shortest path.
 
 Relax: `if dist[v] + w < dist[nxt]: dist[nxt] = dist[v] + w`
 
+<!-- viz -->
+
 ## 4. Dry run
 | Pakka | dist (Ghar, Market, Flyover, Chowk, Station, Mall, College) |
 |---|---|

@@ -18,6 +18,8 @@ Sahi jawab: **2 families** → {Riya, Kabir, Sam, Tara, Aditi}, {Meera, Dev, Arj
 - **union(a, b)**: ek family ka **leader** doosri family ke **leader** ke neeche.
 - Groups = jitne leaders.
 
+<!-- viz -->
+
 ## 3. Dry run
 | Pair | Kya hua |
 |---|---|

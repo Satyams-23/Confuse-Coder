@@ -31,6 +31,8 @@ Last merge: 3<9 → 3 | 27>9 → 9 | 27>10 → 10 | 27>15 → 15 | 27 → 38 →
 
 ---
 
+<!-- viz -->
+
 ## 3. Code (C++), line by line
 ```cpp
 void merge(int a[], int l, int m, int r) {

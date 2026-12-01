@@ -97,6 +97,8 @@ Mera check tha: `if r >= R or c >= C or g[r][c] != '1': return` → **`r < 0` au
 - Time **O(R × C)**: har khaana max ek baar paint hota hai (+ har khaane se 4 checks).
 - Space **O(R × C)** worst case recursion depth (poora map ek island ho toh). Python default recursion limit 1000 hai, bade map pe `sys.setrecursionlimit` ya iterative DFS (apna stack) / BFS.
 
+<!-- viz -->
+
 ## 9. Dry run (island A, order: neeche, upar, right, left)
 ```
 dfs(0,0) jhanda

@@ -56,6 +56,8 @@ void solve() {
 
 ---
 
+<!-- viz -->
+
 ## 4. Flow: tree aur output order
 ```
                      solve()  cur=[]

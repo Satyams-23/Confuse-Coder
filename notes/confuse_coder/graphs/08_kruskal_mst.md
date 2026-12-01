@@ -46,6 +46,8 @@ def kruskal(gaon, wires):
 ```
 C++ mein same: `stable_sort` by weight, phir wahi `if (find(a) != find(b))`.
 
+<!-- viz -->
+
 ## 5. Dry run
 | Wire | Kharcha | Faisla | Total |
 |---|---|---|---|

@@ -32,6 +32,8 @@ int fib(int n) {
 
 ---
 
+<!-- viz -->
+
 ## 4. fib(5) ka recursion tree
 ```
                     fib(5)

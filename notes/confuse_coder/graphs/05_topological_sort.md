@@ -39,6 +39,8 @@ dfs(Mozey) → Joote seen ; Mozey khatam
 order = [Tie, Belt, Shirt, Joote, Pant, Mozey]   ← tie shirt se pehle, joote mozey se pehle ❌
 ```
 
+<!-- viz -->
+
 ## 4. Kyun ulta? (sabse important line)
 DFS mein node tab khatam hota hai jab uske **baad wale saare** pehle hi khatam ho chuke hon.
 Toh jo sabse aakhir mein aana chahiye (Tie, Joote), woh **sabse pehle** finish list mein aata hai.
