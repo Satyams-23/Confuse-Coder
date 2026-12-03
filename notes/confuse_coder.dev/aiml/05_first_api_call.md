@@ -18,7 +18,7 @@ Resume checker ho ya support bot, andar yahi ek call hoti hai. **Design sirf upa
 GEMINI_API_KEY=your-key-here
 ```
 
-Windows PowerShell mein ek session ke liye: `$env:GEMINI_API_KEY="your-key-here"`. Key ko env mein kyun rakhte hain, ye [Backend EP 01](https://www.confuse-coder.site/notes/dev/backend/01_environment_variables) mein hai.
+Windows PowerShell mein ek session ke liye: `$env:GEMINI_API_KEY="your-key-here"`. Key ko env mein kyun rakhte hain, ye [Backend EP 01](https://www.confuse-coder.site/notes/dev/backend-01_environment_variables) mein hai.
 
 ## 3. Step 2: the 4 lines
 ```bash
@@ -70,7 +70,7 @@ Reply JSON ka shape (docs se, chhota karke):
 ```
 
 - `steps` ek list hai, kyunki model pehle "soch" (`thought` step) sakta hai, phir `model_output` deta hai. Text `steps → model_output → content → text` mein milta hai.
-- Google ke server pe wahi next-word model chalta hai jo [AI/ML EP 04](https://www.confuse-coder.site/notes/dev/aiml/04_next_word) mein dekha: ek ek token karke jawab likhta hai.
+- Google ke server pe wahi next-word model chalta hai jo AI/ML EP 04 mein dekha: ek ek token karke jawab likhta hai.
 - `usage` = kitne tokens gaye aur aaye. Paid tier pe bill isi pe banta hai.
 
 ## 5. Production mein aise hi kaam hota hai
