@@ -23,10 +23,10 @@ export type Note = {
 };
 
 /** Reels whose DM keyword isn't "NOTES" (notes files no longer carry the "Comment X" line). */
-const KEYWORD_OVERRIDE: Record<string, string> = { "confuse_coder.dev/02_vpn.md": "VPN", "confuse_coder.dev/01_data_engineer.md": "ROADMAP" };
+const KEYWORD_OVERRIDE: Record<string, string> = { "confuse_coder.dev/02_vpn.md": "VPN", "confuse_coder.dev/01_data_engineer.md": "ROADMAP", "confuse_coder.dev/02_data_analyst.md": "ROADMAP", "confuse_coder.dev/01_projects_shortlist.md": "PROJECTS" };
 
 /** Season order per sub-folder (root = first season). Newer seasons sort above older ones. */
-const SERIES_RANK: Record<string, number> = { "": 0, graphs: 1, aiml: 1, roadmaps: 1 };
+const SERIES_RANK: Record<string, number> = { "": 0, graphs: 1, aiml: 1, roadmaps: 1, projects: 1 };
 
 export { epLabel } from "./epLabel";
 

@@ -14,7 +14,7 @@ export type NoteRow = {
   keyword: string;
 };
 
-const SEASON_NAME: Record<string, string> = { "": "Recursion", graphs: "Graphs", aiml: "AI / ML", roadmaps: "Career Roadmaps" };
+const SEASON_NAME: Record<string, string> = { "": "Recursion", graphs: "Graphs", aiml: "AI / ML", roadmaps: "Career Roadmaps", projects: "Portfolio Projects" };
 
 export function NotesIndex({ notes }: { notes: NoteRow[] }) {
   const { theme } = useTheme();
