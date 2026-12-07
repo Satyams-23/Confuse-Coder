@@ -72,6 +72,12 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
         </label>
       </div>
 
+      {active !== "dev" && !searching && !openGroup && (
+        <p className="d-viz-link">
+          Algorithms ko chalte hue dekho: <Link href="/visualize">Visualizers →</Link>
+        </p>
+      )}
+
       {searching || openGroup ? (
         (openGroup ? [openGroup] : groups).map((g) => (
           <section key={g.key} className="d-group">

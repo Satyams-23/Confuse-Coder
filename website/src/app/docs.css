@@ -742,3 +742,13 @@
 .d-row.d-road-soon:hover .d-row-title {
   color: inherit;
 }
+
+/* notes index: the way into /visualize (not in the navbar) */
+.d-viz-link {
+  margin: 20px 0;
+  font-size: 15px;
+}
+.d-viz-link a {
+  color: var(--d-link);
+  font-weight: 600;
+}

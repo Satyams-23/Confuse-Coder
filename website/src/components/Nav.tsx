@@ -7,12 +7,10 @@ import { useTheme, type Theme } from "./ThemeProvider";
 
 const LINKS = [
   { href: "/notes", label: "Notes" },
-  { href: "/visualize", label: "Visualize" },
   { href: "/projects", label: "Projects" },
   { href: "/r/jobs", label: "Jobs" },
   { href: "/roadmaps", label: "Roadmaps" },
   // { href: "/#playground", label: "Playground" },
-  { href: "/#game", label: "Game" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -81,7 +79,7 @@ export function Nav() {
       <style>{`
         .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;
           padding:6px;border-radius:999px;border:var(--bw) solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);
-          backdrop-filter:blur(14px);transition:box-shadow .3s,background .3s;max-width:calc(100% - 24px)}
+          backdrop-filter:blur(14px);transition:box-shadow .3s,background .3s;width:max-content;max-width:calc(100% - 24px)}
         .nav.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent)}
         [data-theme=dev] .nav{border-radius:14px;box-shadow:4px 4px 0 #111;background:#fff}
         .nav-logo{display:flex;align-items:center;gap:8px;padding:0 18px 0 4px;margin-right:4px;border-right:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
