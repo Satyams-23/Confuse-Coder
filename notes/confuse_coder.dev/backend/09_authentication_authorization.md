@@ -108,4 +108,4 @@ Don't change code yet.
 OWASP Top 10:2025 mein Broken Access Control number 1 pe hai. ([OWASP A01](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control))
 
 ---
-*Pichla episode: [Logging](08_logging.md) · Series: Vibe coder ko kaun batayega*
+*Pichla episode: [Logging](https://www.confuse-coder.site/notes/dev/backend-08_logging) · Series: Vibe coder ko kaun batayega*

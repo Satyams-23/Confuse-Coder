@@ -89,4 +89,4 @@ AI ko andaza mat lagane do. Clue doge toh sahi jawab dega.
 - [ ] Us bug ka test likha
 
 ---
-*Pichla episode: [Input validation](06_input_validation.md) · Series: Vibe coder ko kaun batayega*
+*Pichla episode: [Input validation](https://www.confuse-coder.site/notes/dev/backend-06_input_validation) · Series: Vibe coder ko kaun batayega*

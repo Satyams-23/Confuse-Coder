@@ -104,4 +104,4 @@ suggest a version that logs only the fields needed. Don't change code yet.
 - [ ] Logs kaun dekh sakta hai aur kitne din rehte hain, ye tay hai
 
 ---
-*Pichla episode: [Debugging](07_debugging.md) · Series: Vibe coder ko kaun batayega*
+*Pichla episode: [Debugging](https://www.confuse-coder.site/notes/dev/backend-07_debugging) · Series: Vibe coder ko kaun batayega*
