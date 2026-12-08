@@ -76,6 +76,7 @@ The projects in [`Project/`](Project/) put each concept into a small real-world 
 | 26 | [Exam Set Splitter](Project/26_exam_set_splitter/) | Bipartite graph: split students into 2 paper sets with BFS 2-coloring so no bench-mates share a set, or print the odd cycle as proof it can't be done | Python, C++ |
 | 29 | [First AI Call](Project/29_first_ai_call/) | LLM API: build the same request the 4-line SDK sends (model + input, key in a header) with plain urllib, then pull the answer text out of the JSON reply; tests run offline | Python |
 | 33 | [Hidden Line](Project/33_hidden_line/) | System prompt: write the one hidden line (ROLE + RULES + FORMAT) and put it in the request; same question, 3 personas, different answers; tests run offline | Python |
+| 35 | [Ten Line PDF Bot](Project/35_ten_line_pdf_bot/) | LangChain: join three ready-made parts (store, search, ask) into a bot that answers from a PDF; offline tests, plus the 10-line Gemini version | Python |
 | 36 | [Messy Take](Project/36_messy_take/) | Claude skill: messy face-cam recording → finished vertical reel (drops wrong takes, cuts pauses, mixed-font captions), 3 themes | Claude skill (Node + Python) |
 | — | [Diwali Card Generator](Project/diwali-site/) | Client-side canvas rendering | HTML, JavaScript |
 
