@@ -2,7 +2,7 @@
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
 // Remove an entry as soon as its link is dead or its last date has passed. Update UPDATED on every change.
 
-export const UPDATED = "30 Nov 2026";
+export const UPDATED = "8 Dec 2026";
 
 export type Job = {
   company: string;
@@ -61,6 +61,16 @@ export const DRIVES: Job[] = [
     via: "careers.cognizant.com",
   },
   {
+    company: "Cognizant",
+    role: "Analyst Trainee (service desk, not coding)",
+    where: "India",
+    exp: "BCA / BSc / BCom / BA / BBA · 2024, 2025, 2026 batch",
+    status: "confirmed",
+    note: "Any 3-year degree, minimum 50%. No service bond.",
+    url: "https://app.joinsuperset.com/company/cognizant/AT-UG3-2026.html",
+    via: "Superset (official Cognizant page)",
+  },
+  {
     company: "Accenture",
     role: "Associate Software Engineer (early career)",
     where: "India",
@@ -91,42 +101,42 @@ export const DRIVES: Job[] = [
 
 // Live fresher openings (0–2 yrs welcome). Naukri listings: open, then use "Apply on company site" when shown.
 export const FRESHER: Job[] = [
+  {company: "Stripe", role: "Software Engineer, New Grad", where: "Bengaluru", exp: "CS degree by summer 2027 · max 18 months experience", posted: "28 Oct", note: "Internships do not count towards the 18 months.", url: "https://stripe.com/careers/listing/software-engineer-new-grad/8130876", via: "stripe.com"},
+  {company: "Target", role: "Apprentice - Technology", where: "Bengaluru", exp: "Engineering students · CS / IT / circuit branches", posted: "7 Dec", note: "No active backlogs.", url: "https://target.wd5.myworkdayjobs.com/en-US/targetcareers/job/L4-Manyata-Embassy-Business-Park-Racenahali--Nagawara-Villages-Outer-Ring-Rd-Bangalore-540065/Apprentice---Technology_R0000483032-1", via: "Target careers"},
+  {company: "P&G", role: "Data Engineer", where: "Mumbai", exp: "Fresh graduates · Python + SQL basics", posted: "1 Dec", note: "Spark, Databricks and Azure are a plus, not required.", url: "https://www.pgcareers.com/global/en/job/R000163861/Data-Engineer", via: "pgcareers.com"},
+  {company: "Qualys", role: "Software Engineer (C/C++)", where: "Pune", exp: "0–4 yrs · BE/BTech/ME/MTech/MCA", posted: "7 Dec", url: "https://qualys.wd5.myworkdayjobs.com/Careers/job/Pune/Software-Engineer_R0004976", via: "Qualys careers"},
+  {company: "Uber", role: "Applications Developer I", where: "Bengaluru", exp: "Years not stated · strong Python or similar", posted: "7 Dec", url: "https://jobs.uber.com/en/jobs/303669/", via: "jobs.uber.com"},
+  {company: "Cashfree", role: "Software Development Engineer Infra 1", where: "Bengaluru", exp: "0–1 yrs · Kubernetes, Terraform, cloud", posted: "7 Dec", url: "https://careers.kula.ai/cashfree/57464-software-development-engineer-infra-1", via: "careers.kula.ai (official)"},
+  {company: "PhonePe", role: "Platform Engineer 1 (infra support)", where: "Bengaluru", exp: "0–2 yrs · any graduate", posted: "Dec", url: "https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000006627-platform-engineer-1", via: "PhonePe careers"},
+  {company: "Siemens", role: "Software Engineer (EDA, C++)", where: "Chennai", exp: "0–2 yrs · circuits + electromagnetics basics", posted: "7 Dec", url: "https://jobs.siemens.com/en_US/externaljobs/JobDetail/524127", via: "jobs.siemens.com"},
+  {company: "Cisco", role: "Software Engineer (full time, India Engineering)", where: "Bengaluru", exp: "Bachelor's + 0 yrs", posted: "10 Sep", note: "Always-open listing.", url: "https://careers.cisco.com/global/en/job/2015359/Software-Engineer-Evergreen-Full-Time-India-Engineering-UHR", via: "careers.cisco.com"},
   {company: "Akamai", role: "Software Engineer (Python, web)", where: "India · Remote", exp: "0–2 yrs · CS degree", posted: "28 Nov", url: "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4658", via: "Akamai careers"},
   {company: "Wadhwani AI", role: "Associate Full Stack Engineer", where: "Remote (New Delhi)", exp: "0–3 yrs, or a strong portfolio", posted: "28 Nov", note: "Projects you built and shipped count. Internships and open source count.", url: "https://careers.kula.ai/wadhwani-ai/69249-associate-full-stack-engineer", via: "careers.kula.ai (official)"},
   {company: "Delta Air Lines", role: "Associate Software Developer (Delta Tech Hub)", where: "Bengaluru", exp: "0–2 yrs · internships count", posted: "22 Nov", url: "https://dth.avature.net/en_US/careers/JobDetail?jobId=27802", via: "Delta careers"},
-  {company: "NTT Data", role: "Associate Software Development Engineer", where: "Hyderabad (hybrid)", exp: "Entry level · BE/BTech CS", posted: "Nov", url: "https://careers.nttdata.com/global/en/job/NTT1GLOBALR147641EXTERNALENGLOBAL/Associate-Software-Development-Engineer", via: "careers.nttdata.com"},
   {company: "Wipro", role: "TURBO (entry-level developer)", where: "Bengaluru", exp: "Entry level", posted: "23 Nov", url: "https://careers.wipro.com/job/TURBO/201897-en_US/", via: "careers.wipro.com"},
-  {company: "IBM", role: "Application Developer - Cloud FullStack", where: "Chennai", exp: "Entry level · Bachelor's", posted: "28 Nov", url: "https://careers.ibm.com/en_US/careers/JobDetail?jobId=146884", via: "careers.ibm.com"},
-  {company: "Fox", role: "Intern - Android Engineer", where: "Bengaluru (onsite)", exp: "Students · BE/BTech/ME CS", posted: "30 Nov", url: "https://www.foxcareers.com/Search/JobDetail/R50034390", via: "foxcareers.com"},
   {company: "Rubrik", role: "Software Engineer (UI) - Winter Intern", where: "Bengaluru", exp: "Students", posted: "26 Nov", url: "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157", via: "rubrik.com"},
   {company: "Cisco", role: "Software Engineer (C/C++, routing)", where: "Bengaluru", exp: "0–3 yrs", posted: "27 Nov", url: "https://www.naukri.com/job-listings-software-engineer-cisco-bengaluru-0-to-3-years-271126502857", via: "naukri.com"},
-  {company: "Zycus", role: "Software Engineer - Graduates 2026", where: "Mumbai", exp: "2026 batch · BE/BTech", posted: "25 Nov", url: "https://www.naukri.com/job-listings-software-engineer-graduates-2026-zycus-infotech-pvt-ltd-mumbai-0-to-1-years-251126504131", via: "naukri.com"},
-  {company: "Aon", role: "Associate Software Engineer", where: "Gurugram", exp: "0–1 yrs", posted: "25 Nov", url: "https://www.naukri.com/job-listings-associate-software-engineer-aon-gurugram-0-to-1-years-251126504599", via: "naukri.com"},
-  {company: "Optum", role: "Software Engineer - Java Full Stack", where: "Hyderabad", exp: "0–3 yrs", posted: "26 Nov", url: "https://www.naukri.com/job-listings-software-engineer-java-full-stack-angular-kafka-ci-cd-optum-global-solutions-india-private-limited-hyderabad-0-to-3-years-261126939671", via: "naukri.com"},
-  {company: "Barclays", role: "Software Engineer - AI", where: "Pune", exp: "0–7 yrs", posted: "26 Nov", url: "https://www.naukri.com/job-listings-software-engineer-ai-barclays-shared-services-pune-0-to-7-years-261126503928", via: "naukri.com"},
-  {company: "Capgemini", role: "Software Engineer", where: "Pune", exp: "0–5 yrs", posted: "26 Nov", url: "https://www.naukri.com/job-listings-software-engineer-capgemini-technology-services-india-limited-pune-0-to-5-years-261126911538", via: "naukri.com"},
-  {company: "Barclays", role: "Software Engineer - AI", where: "Pune", exp: "0–5 yrs", posted: "21 Nov", url: "https://www.naukri.com/job-listings-software-engineer-ai-barclays-shared-services-pune-0-to-5-years-201126500118", via: "naukri.com"},
-  {company: "Qualcomm", role: "Software Engineer", where: "Hyderabad", exp: "0–1 yrs", pay: "₹15–25 LPA", posted: "~8 Nov", url: "https://www.naukri.com/job-listings-software-engineer-qualcomm-hyderabad-0-to-1-years-061026002836", via: "naukri.com"},
   {company: "Cognizant", role: "Artificial Intelligence Engineer", where: "Hyderabad", exp: "0 yrs", posted: "18 Nov", url: "https://www.naukri.com/job-listings-artificial-intelligence-engineer-cognizant-hyderabad-0-to-0-years-171126019969", via: "naukri.com"},
-  {company: "Capgemini", role: "Software Engineer", where: "Bengaluru", exp: "0–5 yrs", posted: "19 Nov", url: "https://www.naukri.com/job-listings-software-engineer-capgemini-technology-services-india-limited-bengaluru-0-to-5-years-181126927080", via: "naukri.com"},
-  {company: "Capgemini", role: "Software Engineer", where: "Hyderabad", exp: "0–5 yrs", posted: "19 Nov", url: "https://www.naukri.com/job-listings-software-engineer-capgemini-technology-services-india-limited-hyderabad-0-to-5-years-181126927679", via: "naukri.com"},
   {company: "Compleren AI Labs", role: "Artificial Intelligence Engineer", where: "Bengaluru (Whitefield)", exp: "0–6 yrs", pay: "₹12–14.4 LPA", posted: "21 Nov", url: "https://www.naukri.com/job-listings-artificial-intelligence-engineer-compleren-ai-labs-bengaluru-0-to-6-years-131126032572", via: "naukri.com"},
 ];
 
 // Experienced (2+ yrs). Amazon links are amazon.jobs (official).
 export const EXPERIENCED: Job[] = [
+  {company: "IBM", role: "Application Developer - Cloud FullStack", where: "Chennai", exp: "3–5 yrs · Bachelor's", posted: "28 Nov", url: "https://careers.ibm.com/en_US/careers/JobDetail?jobId=146884", via: "careers.ibm.com"},
+  {company: "Amazon", role: "SDE, Vendor Experience", where: "Bengaluru", exp: "3+ yrs", posted: "8 Dec", url: "https://www.amazon.jobs/en/jobs/10622990/software-development-engineer-vendor-experience", via: "amazon.jobs"},
+  {company: "Amazon", role: "SDE, Device OS", where: "Bengaluru", exp: "3+ yrs", posted: "8 Dec", url: "https://www.amazon.jobs/en/jobs/10622919/software-development-engineer-device-os", via: "amazon.jobs"},
+  {company: "Amazon", role: "SDE, Seller and AM GenAI Tools", where: "Hyderabad", exp: "3+ yrs", posted: "8 Dec", url: "https://www.amazon.jobs/en/jobs/10622890/software-development-engineer-seller-and-am-genai-tools", via: "amazon.jobs"},
+  {company: "Amazon", role: "SDE II, Prime Benefits", where: "Bengaluru", exp: "3+ yrs", posted: "8 Dec", url: "https://www.amazon.jobs/en/jobs/10615106/software-development-engineer-ii-prime-benefits", via: "amazon.jobs"},
+  {company: "Amazon", role: "SDE II, Amazon Business", where: "Hyderabad", exp: "3+ yrs", posted: "4 Dec", url: "https://www.amazon.jobs/en/jobs/10620731/software-development-engineer-ii-amazon-business", via: "amazon.jobs"},
   {company: "Amazon", role: "Software Development Engineer II", where: "Chennai", exp: "3+ yrs", posted: "30 Nov", url: "https://www.amazon.jobs/en/jobs/10614382/software-development-engineer-ii", via: "amazon.jobs"},
   {company: "Amazon", role: "SDE II, Amazon International Seller Services", where: "Hyderabad", exp: "3+ yrs", posted: "30 Nov", url: "https://www.amazon.jobs/en/jobs/10616301/software-dev-engineer-ii-amazon-international-seller-services", via: "amazon.jobs"},
   {company: "Amazon", role: "SDE, Finance Technology", where: "Hyderabad", exp: "3+ yrs", posted: "27 Nov", url: "https://www.amazon.jobs/en/jobs/10615646/software-development-engineer-finance-technology", via: "amazon.jobs"},
   {company: "Amazon", role: "SDE II, Prime Video Sports", where: "Bengaluru", exp: "4+ yrs", posted: "27 Nov", url: "https://www.amazon.jobs/en/jobs/10607560/software-development-engineer-ii-prime-video-sports", via: "amazon.jobs"},
-  {company: "Amazon", role: "Software Development Engineer", where: "Hyderabad", exp: "4+ yrs", posted: "25 Nov", url: "https://www.amazon.jobs/en/jobs/10613775/software-development-engineer", via: "amazon.jobs"},
   {company: "Amazon", role: "Software Development Engineer II", where: "Bengaluru", exp: "3+ yrs", posted: "24 Nov", url: "https://www.amazon.jobs/en/jobs/10613545/software-development-engineer-ii", via: "amazon.jobs"},
   {company: "Amazon", role: "SDE II (Android/iOS), Last Mile Platform Services", where: "Gurugram", exp: "3+ yrs", posted: "24 Nov", url: "https://www.amazon.jobs/en/jobs/10612630/software-development-engineer-ii-android-ios-last-mile-platform-services-sde", via: "amazon.jobs"},
   {company: "Amazon", role: "SDE, PaySec StoreSec", where: "Bengaluru", exp: "3+ yrs", posted: "23 Nov", url: "https://www.amazon.jobs/en/jobs/10610382/software-development-engineer-paysec-storesec", via: "amazon.jobs"},
-  {company: "Amazon", role: "SDE II, Grocery In-store", where: "Bengaluru", exp: "3+ yrs", posted: "23 Nov", url: "https://www.amazon.jobs/en/jobs/10611480/software-development-engineer-ii-grocery-in-store", via: "amazon.jobs"},
   {company: "Amazon", role: "Software Development Engineer", where: "Hyderabad", exp: "3+ yrs", posted: "20 Nov", url: "https://www.amazon.jobs/en/jobs/10610616/software-development-engineer", via: "amazon.jobs"},
   {company: "Amazon", role: "SDE II, AWS IoT Fleet Management", where: "Bengaluru", exp: "2+ yrs", posted: "19 Nov", url: "https://www.amazon.jobs/en/jobs/10608894/sde-ii-aws-iot-fleet-management", via: "amazon.jobs"},
-  {company: "Amazon", role: "SDE II, FAI Asset Creation Technology", where: "Hyderabad", exp: "3+ yrs", posted: "19 Nov", url: "https://www.amazon.jobs/en/jobs/10609505/software-development-engineer-ii-fai-asset-creation-technology-fact", via: "amazon.jobs"},
   {company: "Amazon", role: "SDE II, Edge Intelli", where: "Bengaluru", exp: "3+ yrs", posted: "18 Nov", url: "https://www.amazon.jobs/en/jobs/10607819/software-development-engineer-ii-edge-intelli", via: "amazon.jobs"},
   {company: "Amazon", role: "Software Development Engineer, ASA", where: "Bengaluru", exp: "3+ yrs", posted: "18 Nov", url: "https://www.amazon.jobs/en/jobs/10606051/software-development-engineer-asa", via: "amazon.jobs"},
   {company: "Cisco", role: "Software Engineer", where: "Bengaluru", exp: "3–8 yrs", posted: "22 Nov", url: "https://www.naukri.com/job-listings-software-engineer-cisco-bengaluru-3-to-8-years-211126504692", via: "naukri.com"},
