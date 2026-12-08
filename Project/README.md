@@ -28,6 +28,7 @@ Sirf dekho mat, **banao**. Har project ka boilerplate ready hai; tum sirf woh co
 | 26 | [Exam Set Splitter](26_exam_set_splitter/) | Graphs EP 11 · Bipartite graph | BFS 2-coloring; same color on an edge = odd cycle = not bipartite | Python + C++ |
 | 29 | [First AI Call](29_first_ai_call/) | AI/ML S2 EP 01 · First API call | Request body = model + input; key in x-goog-api-key header; answer = steps → model_output → text | Python |
 | 33 | [Hidden Line](33_hidden_line/) | AI/ML S2 EP 03 · System prompt | One line above the question changes every answer: ROLE + RULES + FORMAT in system_instruction | Python |
+| 36 | [Messy Take](36_messy_take/) | @confuse__coder.dev · DEV 37 · Galtiyon wali recording → edited reel | Claude skill: silence split + Whisper, last good take wins, word-timed captions, Remotion themes | Claude skill (Node + Python) |
 | — | [Diwali Card Generator](diwali-site/) | @confuse__coder.dev | HTML + Canvas | Web |
 
 ## Kaise use karein
