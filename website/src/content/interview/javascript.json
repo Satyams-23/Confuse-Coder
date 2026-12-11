@@ -1,0 +1,175 @@
+[
+ {
+  "level": "Easy",
+  "q": "What is the difference between var, let and const?",
+  "answer": "<code>var</code> is function-scoped and can be redeclared. <code>let</code> and <code>const</code> are block-scoped and cannot be redeclared in the same scope. <code>const</code> cannot be reassigned, but an object it holds can still be changed.",
+  "code": "var a = 1; var a = 2;      // var can be redeclared\nlet b = 1;                 // let b = 2; here would be a SyntaxError\nconst c = { n: 1 };\nc.n = 5;                   // allowed: the object changes, not the binding\ntry { c = {}; } catch (e) { console.log(e.name + \": \" + e.message); }\n{ var v = \"var\"; let l = \"let\"; }\nconsole.log(v, typeof l);",
+  "output": "TypeError: Assignment to constant variable.\nvar undefined"
+ },
+ {
+  "level": "Easy",
+  "q": "What are the primitive data types in JavaScript?",
+  "answer": "Seven: string, number, bigint, boolean, undefined, symbol and null. Everything else, like arrays, functions and plain objects, is an object. (<code>typeof null</code> says \"object\"; see question 5.)",
+  "code": "console.log(typeof \"hi\", typeof 42, typeof 42n, typeof true);\nconsole.log(typeof undefined, typeof Symbol(\"id\"), typeof null);",
+  "output": "string number bigint boolean\nundefined symbol object"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between == and ===?",
+  "answer": "<code>==</code> converts types before comparing (loose equality). <code>===</code> never converts, so values of different types are never equal. Use <code>===</code> by default. With <code>==</code>, <code>null</code> and <code>undefined</code> equal each other and nothing else.",
+  "code": "console.log(0 == \"0\", 0 === \"0\");\nconsole.log(null == undefined, null === undefined);\nconsole.log(\"\" == 0, [] == false);",
+  "output": "true false\ntrue false\ntrue true"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between null and undefined?",
+  "answer": "<code>undefined</code> means no value was ever given: a declared variable, a missing property, or a function with no <code>return</code>. <code>null</code> is a value you set on purpose to say \"nothing here\".",
+  "code": "let x;\nconst obj = {};\nfunction noReturn() {}\nconsole.log(x, obj.age, noReturn());\nlet selected = null; // \"no value yet\", set on purpose\nconsole.log(selected, typeof undefined, typeof null);",
+  "output": "undefined undefined undefined\nnull undefined object"
+ },
+ {
+  "level": "Easy",
+  "q": "What do typeof null and typeof NaN return?",
+  "answer": "<code>typeof null</code> is \"object\". It is a bug from the very first version of JavaScript, kept so old code does not break. <code>NaN</code> is a number value meaning \"not a valid number\", and it is not equal even to itself, so check it with <code>Number.isNaN()</code>.",
+  "code": "console.log(typeof null);\nconsole.log(typeof NaN);\nconsole.log(NaN === NaN, Number.isNaN(NaN));",
+  "output": "object\nnumber\nfalse true"
+ },
+ {
+  "level": "Easy",
+  "q": "Which values are falsy?",
+  "answer": "<code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>\"\"</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code> (plus the old <code>document.all</code> in browsers). Everything else is truthy, including <code>\"0\"</code>, <code>\" \"</code>, <code>[]</code> and <code>{}</code>.",
+  "code": "const values = [false, 0, -0, 0n, \"\", null, undefined, NaN, \"0\", \" \", [], {}];\nconsole.log(values.map(v => Boolean(v)));",
+  "output": "[\n  false, false, false,\n  false, false, false,\n  false, false, true,\n  true,  true,  true\n]"
+ },
+ {
+  "level": "Easy",
+  "q": "What is hoisting?",
+  "answer": "Before code runs, JavaScript registers declarations in their scope. Function declarations can be called before their line. <code>var</code> exists but is <code>undefined</code> until assigned. <code>let</code>, <code>const</code> and <code>class</code> are hoisted too, but you cannot use them before their line (next question).",
+  "code": "console.log(a);\nvar a = 5;\nconsole.log(greet());\nfunction greet() { return \"hi\"; }",
+  "output": "undefined\nhi"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the Temporal Dead Zone (TDZ)?",
+  "answer": "The stretch from the start of a block until the <code>let</code>, <code>const</code> or <code>class</code> line runs. Using the variable in that stretch throws a <code>ReferenceError</code> instead of giving <code>undefined</code>.",
+  "code": "try {\n  console.log(b);\n  let b = 1;\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+  "output": "ReferenceError: Cannot access 'b' before initialization"
+ },
+ {
+  "level": "Medium",
+  "q": "How are arrow functions different from regular functions?",
+  "answer": "Arrow functions are shorter and have no own <code>this</code>, <code>arguments</code> or <code>super</code>; they take <code>this</code> from the surrounding code. They cannot be called with <code>new</code>. Avoid them for object methods that need <code>this</code>.",
+  "code": "const Regular = function () { this.x = 1; };\nconst Arrow = () => {};\nconsole.log(new Regular().x);\ntry { new Arrow(); } catch (e) { console.log(e.name + \": \" + e.message); }",
+  "output": "1\nTypeError: Arrow is not a constructor"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between the spread and rest operators?",
+  "answer": "Same <code>...</code> syntax, opposite jobs. Rest collects many values into one array (in function parameters or destructuring). Spread expands an array or object into separate values.",
+  "code": "function sum(...nums) { return nums.reduce((a, b) => a + b, 0); }\nconst arr = [1, 2, 3];\nconsole.log(sum(...arr));\nconsole.log([...arr, 4]);\nconsole.log({ ...{ a: 1 }, b: 2 });",
+  "output": "6\n[ 1, 2, 3, 4 ]\n{ a: 1, b: 2 }"
+ },
+ {
+  "level": "Medium",
+  "q": "What is destructuring?",
+  "answer": "A way to pull values out of objects or arrays into variables in one line. You can skip items, set default values and collect the rest.",
+  "code": "const user = { name: \"Priya\", age: 22, city: \"Delhi\" };\nconst { name, ...rest } = user;\nconst [first, , third = \"none\"] = [\"a\", \"b\"];\nconsole.log(name, rest);\nconsole.log(first, third);",
+  "output": "Priya { age: 22, city: 'Delhi' }\na none"
+ },
+ {
+  "level": "Medium",
+  "q": "What do map, filter and reduce do?",
+  "answer": "<code>map</code> returns a new array with every item transformed. <code>filter</code> returns a new array with only the items that pass a test. <code>reduce</code> combines all items into one value. None of them change the original array.",
+  "code": "const nums = [1, 2, 3, 4];\nconsole.log(nums.map(n => n * 2));\nconsole.log(nums.filter(n => n % 2 === 0));\nconsole.log(nums.reduce((sum, n) => sum + n, 0));",
+  "output": "[ 2, 4, 6, 8 ]\n[ 2, 4 ]\n10"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between a shallow copy and a deep copy?",
+  "answer": "A shallow copy (spread, <code>Object.assign</code>) copies only the top level, so nested objects are still shared. A deep copy copies every level. <code>structuredClone()</code> makes a deep copy, but it throws an error if the object holds a function.",
+  "code": "const original = { name: \"Amit\", skills: [\"JS\"] };\nconst shallow = { ...original };\nconst deep = structuredClone(original);\nshallow.skills.push(\"React\");\nconsole.log(original.skills);\nconsole.log(deep.skills);",
+  "output": "[ 'JS', 'React' ]\n[ 'JS' ]"
+ },
+ {
+  "level": "Medium",
+  "q": "What is a closure?",
+  "answer": "A function bundled with the variables around it where it was created. The inner function keeps access to those variables even after the outer function has returned. Closures give you private state, counters, memoization and debounce.",
+  "code": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst counter = makeCounter();\nconsole.log(counter(), counter(), counter());",
+  "output": "1 2 3"
+ },
+ {
+  "level": "Medium",
+  "q": "What does this loop print, and why?",
+  "answer": "<code>var</code> gives one shared <code>i</code> for the whole loop. By the time the timers run, the loop has finished and <code>i</code> is 3. <code>let</code> creates a fresh <code>j</code> for every iteration, so each timer keeps its own value.",
+  "code": "for (var i = 0; i < 3; i++) setTimeout(() => console.log(\"var:\", i), 0);\nfor (let j = 0; j < 3; j++) setTimeout(() => console.log(\"let:\", j), 0);",
+  "output": "var: 3\nvar: 3\nvar: 3\nlet: 0\nlet: 1\nlet: 2"
+ },
+ {
+  "level": "Medium",
+  "q": "How does the this keyword work?",
+  "answer": "<code>this</code> depends on how a function is called. <code>obj.method()</code> gives <code>obj</code>. A plain call gives <code>undefined</code> in strict mode (the global object otherwise). <code>new</code> gives the new object. <code>call</code>, <code>apply</code> and <code>bind</code> set it to what you pass. Arrow functions take <code>this</code> from the surrounding code.",
+  "code": "const user = {\n  name: \"Asha\",\n  greet() { return \"Hi \" + this.name; },\n  later() { return [1].map(() => this.name); },\n};\nconsole.log(user.greet());\nconsole.log(user.later());\nconst g = user.greet;\nconsole.log(g.call({ name: \"Ravi\" }));",
+  "output": "Hi Asha\n[ 'Asha' ]\nHi Ravi"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between call, apply and bind?",
+  "answer": "All three set <code>this</code>. <code>call</code> runs the function now with arguments one by one. <code>apply</code> runs it now with arguments in an array. <code>bind</code> returns a new function with <code>this</code> (and any arguments you give) fixed, to run later.",
+  "code": "function intro(city, lang) { return `${this.name} from ${city} codes in ${lang}`; }\nconst p = { name: \"Riya\" };\nconsole.log(intro.call(p, \"Pune\", \"JS\"));\nconsole.log(intro.apply(p, [\"Pune\", \"JS\"]));\nconst later = intro.bind(p, \"Pune\");\nconsole.log(later(\"Python\"));",
+  "output": "Riya from Pune codes in JS\nRiya from Pune codes in JS\nRiya from Pune codes in Python"
+ },
+ {
+  "level": "Hard",
+  "q": "What is the prototype chain?",
+  "answer": "Every object has a hidden link to another object, its prototype. If a property is not on the object itself, JavaScript looks on its prototype, then that prototype's prototype, until it reaches <code>null</code>. <code>class ... extends</code> builds this chain for you.",
+  "code": "class Animal { eat() { return \"eating\"; } }\nclass Dog extends Animal { bark() { return \"Woof\"; } }\nconst d = new Dog();\nconsole.log(d.bark(), d.eat());\nconsole.log(Object.getPrototypeOf(d) === Dog.prototype);\nconsole.log(Object.getPrototypeOf(Dog.prototype) === Animal.prototype);\nconsole.log(Object.hasOwn(d, \"eat\"));",
+  "output": "Woof eating\ntrue\ntrue\nfalse"
+ },
+ {
+  "level": "Hard",
+  "q": "What are the states of a Promise?",
+  "answer": "A promise starts <strong>pending</strong>, then becomes <strong>fulfilled</strong> (success, with a value) or <strong>rejected</strong> (failure, with a reason). Once fulfilled or rejected it is \"settled\" and never changes again.",
+  "code": "const p = new Promise((resolve) => setTimeout(() => resolve(\"done\"), 10));\nconsole.log(p);\np.then(v => { console.log(v); console.log(p); });",
+  "output": "Promise { <pending> }\ndone\nPromise { 'done' }"
+ },
+ {
+  "level": "Hard",
+  "q": "How do async/await work, and how do you handle errors?",
+  "answer": "An <code>async</code> function always returns a promise. <code>await</code> pauses that function until a promise settles. Wrap <code>await</code> in <code>try...catch</code> to handle a rejected promise.",
+  "code": "const fetchUser = id =>\n  id > 0 ? Promise.resolve({ id, name: \"Neha\" }) : Promise.reject(new Error(\"Invalid id\"));\nasync function show(id) {\n  try {\n    const user = await fetchUser(id);\n    console.log(\"Got\", user.name);\n  } catch (err) {\n    console.log(\"Error:\", err.message);\n  }\n}\nshow(1).then(() => show(-1));",
+  "output": "Got Neha\nError: Invalid id"
+ },
+ {
+  "level": "Hard",
+  "q": "What is the event loop? What does this code print?",
+  "answer": "Synchronous code runs first. Then every waiting microtask runs (promise callbacks are microtasks), and only then the next task, such as a <code>setTimeout</code> callback. So 3 prints before 2, even with a 0 ms timer.",
+  "code": "console.log(\"1\");\nsetTimeout(() => console.log(\"2\"), 0);\nPromise.resolve().then(() => console.log(\"3\"));\nconsole.log(\"4\");",
+  "output": "1\n4\n3\n2"
+ },
+ {
+  "level": "Hard",
+  "q": "Promise.all vs allSettled vs race vs any?",
+  "answer": "<strong>all</strong>: waits for every promise, rejects on the first failure. <strong>allSettled</strong>: waits for every promise and reports each result. <strong>race</strong>: settles the same way as the first one to settle. <strong>any</strong>: fulfills with the first success, rejects only if all fail (with an <code>AggregateError</code>).",
+  "code": "const fast = new Promise(r => setTimeout(() => r(\"fast\"), 10));\nconst slow = new Promise(r => setTimeout(() => r(\"slow\"), 50));\nconst fail = new Promise((_, rej) => setTimeout(() => rej(new Error(\"fail\")), 30));\n\n(async () => {\n  try { await Promise.all([fast, slow, fail]); } catch (e) { console.log(\"all:\", e.message); }\n  const s = await Promise.allSettled([fast, slow, fail]);\n  console.log(\"allSettled:\", s.map(r => r.status));\n  console.log(\"race:\", await Promise.race([fast, slow, fail]));\n  console.log(\"any:\", await Promise.any([fail, slow]));\n})();",
+  "output": "all: fail\nallSettled: [ 'fulfilled', 'fulfilled', 'rejected' ]\nrace: fast\nany: slow"
+ },
+ {
+  "level": "Hard",
+  "q": "What are event bubbling and event delegation?",
+  "answer": "When you click an element, the event fires on it first and then <strong>bubbles</strong> up through its parents. (Capture runs the other way, top-down, and is off by default.) <strong>Event delegation</strong> uses bubbling: put one listener on the parent and check <code>event.target</code> to see which child was clicked, instead of adding a listener to every child. It also works for children added later."
+ },
+ {
+  "level": "Hard",
+  "q": "Write a debounce function.",
+  "answer": "Debounce waits until calls stop for a set time, then runs the function once with the latest arguments. It is used for search boxes and window resize handlers.",
+  "code": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\nconst search = debounce(q => console.log(\"Searching:\", q), 300);\nsearch(\"j\");\nsearch(\"ja\");\nsearch(\"jav\");",
+  "output": "Searching: jav"
+ },
+ {
+  "level": "Hard",
+  "q": "Write your own version of Promise.all.",
+  "answer": "Return a new promise. Store each result at its index so the order matches the input, count finished promises, resolve when all are done, and reject on the first error. <code>Promise.resolve(p)</code> lets plain values work too. The rejected call prints first because it fails right away while the other one waits 30 ms.",
+  "code": "function promiseAll(promises) {\n  return new Promise((resolve, reject) => {\n    const results = [];\n    let done = 0;\n    if (promises.length === 0) return resolve(results);\n    promises.forEach((p, i) => {\n      Promise.resolve(p).then(value => {\n        results[i] = value;\n        done++;\n        if (done === promises.length) resolve(results);\n      }, reject);\n    });\n  });\n}\nconst wait = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\npromiseAll([wait(\"a\", 30), wait(\"b\", 10), 42]).then(console.log);\npromiseAll([wait(\"a\", 30), Promise.reject(new Error(\"b failed\"))])\n  .catch(e => console.log(\"Rejected:\", e.message));",
+  "output": "Rejected: b failed\n[ 'a', 'b', 42 ]"
+ }
+]

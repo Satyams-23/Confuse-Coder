@@ -515,6 +515,7 @@ export function Footer() {
           <Link href="/#notes">Notes</Link>
           <Link href="/r/jobs">Jobs</Link>
           <Link href="/roadmaps">Roadmaps</Link>
+          <Link href="/interview">Interview</Link>
           <Link href="/#projects">Projects</Link>
         </div>
         <div>

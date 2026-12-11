@@ -1,0 +1,19 @@
+/* interview question pages: plain, phone first. Classes prefixed "iq-". */
+.iq-jump { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
+.iq-jump a { padding: 10px 12px; border: 1px solid var(--d-line); border-radius: 8px; background: var(--d-soft); color: var(--fg); font-weight: 600; text-decoration: none; }
+.iq-jump a:hover { border-color: var(--d-link); }
+.iq-jump small { display: block; font-weight: 400; color: var(--muted); }
+.iq-level { scroll-margin-top: 90px; }
+.iq-list { border: 1px solid var(--d-line); border-radius: 10px; overflow: hidden; background: var(--d-soft); }
+.iq + .iq { border-top: 1px solid var(--d-line); }
+.iq summary { display: grid; grid-template-columns: 28px 1fr 16px; gap: 10px; align-items: start; padding: 16px; min-height: 48px; cursor: pointer; font-weight: 600; line-height: 1.4; list-style: none; }
+.iq summary::-webkit-details-marker { display: none; }
+.iq summary::after { content: "+"; font-size: 20px; line-height: 1.1; color: var(--muted); }
+.iq[open] summary::after { content: "–"; }
+.iq summary:focus-visible { outline: 2px solid var(--d-link); outline-offset: -2px; }
+.iq-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.iq-body { padding: 0 16px 18px; min-width: 0; }
+.iq-body pre { overflow-x: auto; }
+.iq-body .iq-out { margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+.iq-more { margin-top: 32px; }
+.iq-more a { color: var(--d-link); }
