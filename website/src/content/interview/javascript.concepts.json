@@ -1,0 +1,152 @@
+[
+ {
+  "area": "Basics",
+  "items": [
+   "var, let, const",
+   "Data types",
+   "Type coercion",
+   "== vs ===",
+   "Truthy and falsy",
+   "Template literals",
+   "Nullish ??",
+   "typeof quirks",
+   "Strict mode",
+   "NaN and Infinity"
+  ]
+ },
+ {
+  "area": "Functions",
+  "items": [
+   "Declaration vs expression",
+   "Arrow functions",
+   "Default parameters",
+   "Rest and spread",
+   "Callbacks",
+   "Higher-order functions",
+   "IIFE",
+   "Pure functions",
+   "Recursion",
+   "Currying"
+  ]
+ },
+ {
+  "area": "Scope & Closures",
+  "items": [
+   "Global vs block scope",
+   "Lexical scope",
+   "Hoisting",
+   "Temporal Dead Zone",
+   "Scope chain",
+   "Closures",
+   "Closures in loops",
+   "Module pattern",
+   "Memoization",
+   "Garbage collection"
+  ]
+ },
+ {
+  "area": "This & Objects",
+  "items": [
+   "this keyword",
+   "this in arrow functions",
+   "call, apply, bind",
+   "Object methods",
+   "Destructuring",
+   "Shallow vs deep copy",
+   "Object.freeze",
+   "Getters and setters",
+   "JSON parse / stringify",
+   "Optional chaining ?."
+  ]
+ },
+ {
+  "area": "Prototypes",
+  "items": [
+   "Prototype chain",
+   "__proto__ vs prototype",
+   "Constructor functions",
+   "The new keyword",
+   "Classes",
+   "extends and super",
+   "Static methods",
+   "Private fields #",
+   "instanceof",
+   "Mixins"
+  ]
+ },
+ {
+  "area": "Arrays",
+  "items": [
+   "map",
+   "filter",
+   "reduce",
+   "forEach vs map",
+   "find and findIndex",
+   "some and every",
+   "sort pitfalls",
+   "slice vs splice",
+   "flat and flatMap",
+   "Array.from"
+  ]
+ },
+ {
+  "area": "Async JS",
+  "items": [
+   "Callback hell",
+   "Promises",
+   "Promise chaining",
+   "async / await",
+   "Error handling",
+   "Promise.all",
+   "allSettled, race, any",
+   "fetch API",
+   "AbortController",
+   "Retry with backoff"
+  ]
+ },
+ {
+  "area": "Event Loop",
+  "items": [
+   "Call stack",
+   "Web APIs",
+   "Task queue",
+   "Microtask queue",
+   "setTimeout 0",
+   "Promise vs setTimeout",
+   "requestAnimationFrame",
+   "Blocking main thread",
+   "Web Workers",
+   "Node event loop phases"
+  ]
+ },
+ {
+  "area": "Browser & DOM",
+  "items": [
+   "Selecting elements",
+   "Event listeners",
+   "Event bubbling",
+   "Event delegation",
+   "preventDefault",
+   "localStorage vs sessionStorage",
+   "Cookies",
+   "CORS",
+   "Debounce",
+   "Throttle"
+  ]
+ },
+ {
+  "area": "Modern & Tricky",
+  "items": [
+   "ES modules",
+   "import vs require",
+   "Map and Set",
+   "WeakMap",
+   "Symbols",
+   "Generators",
+   "Iterators",
+   "Proxy and Reflect",
+   "Write your own polyfill",
+   "Output questions"
+  ]
+ }
+]

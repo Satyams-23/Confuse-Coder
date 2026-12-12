@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getTopic((await params).topic);
   if (!t) return {};
   return {
-    title: `${t.questions.length} ${t.name} Interview Questions · Confuse Coder`,
+    title: `${t.name} Interview: ${t.concepts ? "100 Concepts + " : ""}${t.questions.length} Questions · Confuse Coder`,
     description: `${t.questions.length} ${t.name} interview questions with short answers and real code output, from easy to hard.`,
   };
 }
@@ -35,7 +35,23 @@ export default async function TopicPage({ params }: Props) {
           <Link href="/">Home</Link> / <Link href="/interview">Interview</Link> / <span>{t.name}</span>
         </nav>
         <h1 className="d-h1">{t.name} Interview Questions</h1>
-        <p className="d-lead">{all.length} questions, easy to hard. Answer it yourself first, then tap to check.</p>
+        <p className="d-lead">{t.concepts ? "What to study, in order, then " : ""}{all.length} questions, easy to hard. Answer it yourself first, then tap to check.</p>
+        {t.concepts && (
+          <section id="concepts" className="d-group iq-level">
+            <h2 className="d-group-h">
+              {t.concepts.reduce((n, a) => n + a.items.length, 0)} concepts <span>study them in this order</span>
+            </h2>
+            <ol className="iq-areas">
+              {t.concepts.map((a, i) => (
+                <li key={a.area}>
+                  <h3><span>{String(i + 1).padStart(2, "0")}</span> {a.area}</h3>
+                  <p>{a.items.join(" · ")}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        <h2 className="d-group-h iq-qh" id="questions">{all.length} interview questions</h2>
         <nav className="iq-jump" aria-label="Difficulty">
           {levels.map((l) => (
             <a key={l.name} href={`#${l.name.toLowerCase()}`}>
