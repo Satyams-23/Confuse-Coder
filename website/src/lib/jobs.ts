@@ -2,7 +2,7 @@
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
 // Remove an entry as soon as its link is dead or its last date has passed. Update UPDATED on every change.
 
-export const UPDATED = "8 Dec 2026";
+export const UPDATED = "12 Dec 2026";
 
 export type Job = {
   company: string;
@@ -101,6 +101,7 @@ export const DRIVES: Job[] = [
 
 // Live fresher openings (0–2 yrs welcome). Naukri listings: open, then use "Apply on company site" when shown.
 export const FRESHER: Job[] = [
+  {company: "Microsoft", role: "Software Engineer Apprenticeship", where: "India · multiple locations · on-site", exp: "2026 graduates · Bachelor's in CS / Engineering", posted: "23 Nov", note: "No active backlogs, and no full-time job before applying. Open until filled.", url: "https://apply.careers.microsoft.com/careers/job/1970393557022190", via: "careers.microsoft.com"},
   {company: "Stripe", role: "Software Engineer, New Grad", where: "Bengaluru", exp: "CS degree by summer 2027 · max 18 months experience", posted: "28 Oct", note: "Internships do not count towards the 18 months.", url: "https://stripe.com/careers/listing/software-engineer-new-grad/8130876", via: "stripe.com"},
   {company: "Target", role: "Apprentice - Technology", where: "Bengaluru", exp: "Engineering students · CS / IT / circuit branches", posted: "7 Dec", note: "No active backlogs.", url: "https://target.wd5.myworkdayjobs.com/en-US/targetcareers/job/L4-Manyata-Embassy-Business-Park-Racenahali--Nagawara-Villages-Outer-Ring-Rd-Bangalore-540065/Apprentice---Technology_R0000483032-1", via: "Target careers"},
   {company: "P&G", role: "Data Engineer", where: "Mumbai", exp: "Fresh graduates · Python + SQL basics", posted: "1 Dec", note: "Spark, Databricks and Azure are a plus, not required.", url: "https://www.pgcareers.com/global/en/job/R000163861/Data-Engineer", via: "pgcareers.com"},
