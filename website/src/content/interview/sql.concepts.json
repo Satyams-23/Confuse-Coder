@@ -1,0 +1,152 @@
+[
+ {
+  "area": "SQL basics",
+  "items": [
+   "Database and table",
+   "Schema",
+   "Data types",
+   "NULL value",
+   "DDL commands",
+   "DML commands",
+   "DCL commands",
+   "TCL commands",
+   "DELETE vs TRUNCATE",
+   "Normalization basics"
+  ]
+ },
+ {
+  "area": "Filtering and sorting",
+  "items": [
+   "SELECT",
+   "WHERE",
+   "AND OR NOT",
+   "IN operator",
+   "BETWEEN",
+   "LIKE wildcards",
+   "IS NULL",
+   "DISTINCT",
+   "ORDER BY",
+   "LIMIT and OFFSET"
+  ]
+ },
+ {
+  "area": "Keys and constraints",
+  "items": [
+   "Primary key",
+   "Foreign key",
+   "Unique key",
+   "Candidate key",
+   "Composite key",
+   "Surrogate key",
+   "NOT NULL",
+   "CHECK constraint",
+   "DEFAULT value",
+   "ON DELETE CASCADE"
+  ]
+ },
+ {
+  "area": "Functions",
+  "items": [
+   "COUNT",
+   "SUM and AVG",
+   "MIN and MAX",
+   "CONCAT",
+   "SUBSTRING",
+   "UPPER and LOWER",
+   "ROUND",
+   "Date functions",
+   "COALESCE",
+   "CASE WHEN"
+  ]
+ },
+ {
+  "area": "GROUP BY and HAVING",
+  "items": [
+   "GROUP BY",
+   "Multi column grouping",
+   "HAVING",
+   "WHERE vs HAVING",
+   "COUNT(*) vs COUNT(col)",
+   "COUNT DISTINCT",
+   "Aggregates and NULL",
+   "Query execution order",
+   "GROUP BY with JOIN",
+   "Finding duplicates"
+  ]
+ },
+ {
+  "area": "Joins and unions",
+  "items": [
+   "INNER JOIN",
+   "LEFT JOIN",
+   "RIGHT JOIN",
+   "FULL OUTER JOIN",
+   "CROSS JOIN",
+   "SELF JOIN",
+   "ON vs USING",
+   "Multi table joins",
+   "UNION vs UNION ALL",
+   "INTERSECT and EXCEPT"
+  ]
+ },
+ {
+  "area": "Subqueries and CTEs",
+  "items": [
+   "Scalar subquery",
+   "IN subquery",
+   "EXISTS",
+   "NOT IN NULL trap",
+   "Correlated subquery",
+   "Derived table",
+   "ANY and ALL",
+   "CTE with WITH",
+   "Recursive CTE",
+   "Nth highest salary"
+  ]
+ },
+ {
+  "area": "Window functions",
+  "items": [
+   "OVER clause",
+   "PARTITION BY",
+   "ROW_NUMBER",
+   "RANK",
+   "DENSE_RANK",
+   "NTILE",
+   "LAG and LEAD",
+   "Running total",
+   "Moving average",
+   "FIRST_VALUE"
+  ]
+ },
+ {
+  "area": "Indexes and views",
+  "items": [
+   "Index",
+   "Clustered index",
+   "Non clustered index",
+   "Composite index",
+   "When not to index",
+   "EXPLAIN plan",
+   "View",
+   "Materialized view",
+   "Stored procedure",
+   "Trigger"
+  ]
+ },
+ {
+  "area": "Transactions",
+  "items": [
+   "Transaction",
+   "COMMIT",
+   "ROLLBACK",
+   "SAVEPOINT",
+   "ACID properties",
+   "Isolation levels",
+   "Dirty read",
+   "Phantom read",
+   "Locking",
+   "Deadlock"
+  ]
+ }
+]

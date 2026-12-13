@@ -1,11 +1,17 @@
+import sql from "@/content/interview/sql.json";
+import sqlConcepts from "@/content/interview/sql.concepts.json";
+import sqlSetup from "@/content/interview/sql.setup.json";
 import javascript from "@/content/interview/javascript.json";
 import javascriptConcepts from "@/content/interview/javascript.concepts.json";
 
 export type Question = { level: string; q: string; answer: string; code?: string; output?: string };
 export type Area = { area: string; items: string[] };
-export type Topic = { slug: string; name: string; lang: string; questions: Question[]; concepts?: Area[] };
+export type Topic = { slug: string; name: string; lang: string; questions: Question[]; concepts?: Area[]; setup?: string };
 
 /** Newest first. To add a topic: drop src/content/interview/<slug>.json and add one line here. */
-export const TOPICS: Topic[] = [{ slug: "javascript", name: "JavaScript", lang: "Node.js", questions: javascript, concepts: javascriptConcepts }];
+export const TOPICS: Topic[] = [
+  { slug: "sql", name: "SQL", lang: "SQLite 3.45", questions: sql, concepts: sqlConcepts, setup: sqlSetup },
+  { slug: "javascript", name: "JavaScript", lang: "Node.js", questions: javascript, concepts: javascriptConcepts },
+];
 
 export const getTopic = (slug: string) => TOPICS.find((t) => t.slug === slug);

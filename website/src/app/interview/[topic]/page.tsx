@@ -51,6 +51,12 @@ export default async function TopicPage({ params }: Props) {
             </ol>
           </section>
         )}
+        {t.setup && (
+          <section id="tables" className="d-group iq-level">
+            <h2 className="d-group-h">Sample tables <span>every query below runs on these</span></h2>
+            <div className="d-md"><pre><code>{t.setup}</code></pre></div>
+          </section>
+        )}
         <h2 className="d-group-h iq-qh" id="questions">{all.length} interview questions</h2>
         <nav className="iq-jump" aria-label="Difficulty">
           {levels.map((l) => (
