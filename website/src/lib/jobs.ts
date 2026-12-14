@@ -2,7 +2,7 @@
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
 // Remove an entry as soon as its link is dead or its last date has passed. Update UPDATED on every change.
 
-export const UPDATED = "12 Dec 2026";
+export const UPDATED = "14 Dec 2026";
 
 export type Job = {
   company: string;
@@ -101,6 +101,10 @@ export const DRIVES: Job[] = [
 
 // Live fresher openings (0–2 yrs welcome). Naukri listings: open, then use "Apply on company site" when shown.
 export const FRESHER: Job[] = [
+  {company: "Bank of America", role: "Software Engineer (Job ID 26045561)", where: "Mumbai · Gurugram · Hyderabad", exp: "Final year students, Class of 2027 only · BTech / B.E / M.Tech / M.E · freshers only", posted: "12 Dec", status: "confirmed", note: "CGPA 60% (6/10) or above, no pending backlogs. Checked 14 Dec 2026.", url: "https://careers.bankofamerica.com/en-us/job-detail/26045561/software-engineer-multiple-locations", via: "careers.bankofamerica.com"},
+  {company: "Citi", role: "Application Development Programmer Analyst (Python Applications)", where: "Pune · Chennai · hybrid", exp: "0-2 years · Bachelor's in CS / Data Science / Engineering or related", posted: "10 Dec", status: "confirmed", note: "Python with NumPy / Pandas; GenAI or LLM project exposure preferred. Checked 14 Dec 2026.", url: "https://jobs.citi.com/job/-/-/287/104434843040", via: "jobs.citi.com"},
+  {company: "HCLTech", role: "Analyst - Generative AI (Job ID 167242)", where: "Noida · Hyderabad · Chennai · Bangalore · Pune", exp: "Engineering degree, 0-3 years (fresh graduates included)", status: "confirmed", note: "Needs Python and AI/ML or LLM project work. Page heading says Analyst (Support & Operations). Checked 14 Dec 2026.", url: "https://careers.hcltech.com/job/Analyst-%28Support-%26-Operations%29/167242-en_US", via: "careers.hcltech.com"},
+  {company: "Deloitte", role: "Analyst - Applied AI and Data Analytics (62234644)", where: "Mumbai", exp: "0-2 years of internship, academic-project or work experience", status: "confirmed", note: "Python, SQL, ML; at least one ML or AI analytics project. Checked 14 Dec 2026.", url: "https://southasiacareers.deloitte.com/job/Mumbai-Analyst-Data-Analytics-Mumbai-Engineering-Data-Modernization-&-Migration/62234644/", via: "southasiacareers.deloitte.com"},
   {company: "Microsoft", role: "Software Engineer Apprenticeship", where: "India · multiple locations · on-site", exp: "2026 graduates · Bachelor's in CS / Engineering", posted: "23 Nov", note: "No active backlogs, and no full-time job before applying. Open until filled.", url: "https://apply.careers.microsoft.com/careers/job/1970393557022190", via: "careers.microsoft.com"},
   {company: "Stripe", role: "Software Engineer, New Grad", where: "Bengaluru", exp: "CS degree by summer 2027 · max 18 months experience", posted: "28 Oct", note: "Internships do not count towards the 18 months.", url: "https://stripe.com/careers/listing/software-engineer-new-grad/8130876", via: "stripe.com"},
   {company: "Target", role: "Apprentice - Technology", where: "Bengaluru", exp: "Engineering students · CS / IT / circuit branches", posted: "7 Dec", note: "No active backlogs.", url: "https://target.wd5.myworkdayjobs.com/en-US/targetcareers/job/L4-Manyata-Embassy-Business-Park-Racenahali--Nagawara-Villages-Outer-Ring-Rd-Bangalore-540065/Apprentice---Technology_R0000483032-1", via: "Target careers"},
