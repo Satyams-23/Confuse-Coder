@@ -1,0 +1,152 @@
+[
+ {
+  "area": "OOP basics",
+  "items": [
+   "Object",
+   "Class",
+   "State and behavior",
+   "Instance",
+   "Constructor",
+   "Default constructor",
+   "this keyword",
+   "Method",
+   "Object creation",
+   "Reference variable"
+  ]
+ },
+ {
+  "area": "Encapsulation",
+  "items": [
+   "Access modifiers",
+   "Private fields",
+   "Getters and setters",
+   "Data hiding",
+   "Setter validation",
+   "Immutable objects",
+   "Final fields",
+   "Package private access",
+   "Protected access",
+   "Name mangling"
+  ]
+ },
+ {
+  "area": "Inheritance",
+  "items": [
+   "Superclass and subclass",
+   "extends keyword",
+   "super keyword",
+   "Constructor chaining",
+   "Single inheritance",
+   "Multilevel inheritance",
+   "Hierarchical inheritance",
+   "Object class",
+   "IS A relationship",
+   "final class"
+  ]
+ },
+ {
+  "area": "Polymorphism",
+  "items": [
+   "Method overloading",
+   "Method overriding",
+   "Compile time polymorphism",
+   "Runtime polymorphism",
+   "Dynamic dispatch",
+   "Upcasting",
+   "Downcasting",
+   "instanceof check",
+   "Override annotation",
+   "Covariant return type"
+  ]
+ },
+ {
+  "area": "Abstraction",
+  "items": [
+   "Abstract class",
+   "Abstract method",
+   "Interface",
+   "Default methods",
+   "Static interface methods",
+   "Multiple interface implementation",
+   "Abstract class vs interface",
+   "Functional interface",
+   "Marker interface",
+   "Programming to interface"
+  ]
+ },
+ {
+  "area": "Static and nested classes",
+  "items": [
+   "Static variables",
+   "Static methods",
+   "Static block",
+   "Instance initializer block",
+   "Method hiding",
+   "Field hiding",
+   "Static nested class",
+   "Inner class",
+   "Anonymous class",
+   "Initialization order"
+  ]
+ },
+ {
+  "area": "Object methods",
+  "items": [
+   "equals method",
+   "hashCode method",
+   "toString method",
+   "equals hashCode contract",
+   "Shallow copy",
+   "Deep copy",
+   "clone method",
+   "Copy constructor",
+   "Comparable interface",
+   "Comparator interface"
+  ]
+ },
+ {
+  "area": "Class relationships",
+  "items": [
+   "Association",
+   "Aggregation",
+   "Composition",
+   "Dependency",
+   "HAS A relationship",
+   "Composition over inheritance",
+   "Multiple inheritance",
+   "Diamond problem",
+   "Method resolution order",
+   "Mixins"
+  ]
+ },
+ {
+  "area": "SOLID principles",
+  "items": [
+   "Single responsibility",
+   "Open closed",
+   "Liskov substitution",
+   "Interface segregation",
+   "Dependency inversion",
+   "Coupling",
+   "Cohesion",
+   "DRY principle",
+   "KISS principle",
+   "YAGNI principle"
+  ]
+ },
+ {
+  "area": "Design patterns",
+  "items": [
+   "Singleton",
+   "Factory method",
+   "Builder",
+   "Strategy",
+   "Observer",
+   "Adapter",
+   "Decorator",
+   "Dependency injection",
+   "Template method",
+   "Iterator"
+  ]
+ }
+]

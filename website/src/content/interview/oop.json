@@ -1,0 +1,174 @@
+[
+  {
+    "level": "Easy",
+    "q": "What is OOP and what are its four pillars?",
+    "answer": "Object oriented programming models a program as objects that bundle state (fields) and behavior (methods). The four pillars are encapsulation, inheritance, polymorphism and abstraction.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/concepts/index.html"
+  },
+  {
+    "level": "Easy",
+    "q": "What is the difference between a class and an object?",
+    "answer": "A class is the blueprint that defines fields and methods. An object is one instance created from that class at runtime, with its own copy of the instance fields."
+  },
+  {
+    "level": "Easy",
+    "q": "What is a constructor? Does Java give you one if you write none?",
+    "answer": "A constructor is a special block that runs when an object is created with new; it has the class name and no return type. If you write no constructor, the compiler adds a default no-argument one. If you write any constructor, it does not.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html"
+  },
+  {
+    "level": "Easy",
+    "q": "Show encapsulation with a simple bank account.",
+    "answer": "Keep fields private and expose methods that check the input, so no outside code can put the object into a bad state.",
+    "code": "public class Main {\n    static class Account {\n        private int balance;\n        void deposit(int amount) {\n            if (amount <= 0) { System.out.println(\"Rejected: \" + amount); return; }\n            balance += amount;\n        }\n        int getBalance() { return balance; }\n    }\n    public static void main(String[] args) {\n        Account a = new Account();\n        a.deposit(500);\n        a.deposit(-100);\n        System.out.println(\"Balance: \" + a.getBalance());\n    }\n}",
+    "output": "Rejected: -100\nBalance: 500"
+  },
+  {
+    "level": "Easy",
+    "q": "What is inheritance? What relationship does it model?",
+    "answer": "Inheritance lets a subclass reuse and extend the fields and methods of a superclass using extends. It models an IS-A relationship, for example a Dog is an Animal. Java classes can extend only one class.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html"
+  },
+  {
+    "level": "Easy",
+    "q": "Method overloading vs method overriding?",
+    "answer": "Overloading: same method name, different parameter lists, in the same class; chosen at compile time. Overriding: a subclass gives its own version of an inherited instance method with the same signature; chosen at runtime based on the actual object.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/IandI/override.html"
+  },
+  {
+    "level": "Easy",
+    "q": "In what order do constructors run in an inheritance chain?",
+    "answer": "The parent constructor always runs first. super() is called (explicitly or implicitly) as the first statement of the child constructor.",
+    "code": "public class Main {\n    static class A { A() { System.out.println(\"A constructor\"); } }\n    static class B extends A { B() { super(); System.out.println(\"B constructor\"); } }\n    static class C extends B { C() { System.out.println(\"C constructor\"); } }\n    public static void main(String[] args) { new C(); }\n}",
+    "output": "A constructor\nB constructor\nC constructor"
+  },
+  {
+    "level": "Easy",
+    "q": "What is abstraction?",
+    "answer": "Abstraction means showing what an object does and hiding how it does it. In Java you get it with abstract classes and interfaces, which declare methods that subclasses must implement.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+  },
+  {
+    "level": "Medium",
+    "q": "What is runtime polymorphism? Show the output.",
+    "answer": "A parent reference can point to a child object. The overridden method that runs is picked at runtime from the actual object (dynamic dispatch), not from the reference type.",
+    "code": "public class Main {\n    static class Animal { String sound() { return \"...\"; } }\n    static class Dog extends Animal { @Override String sound() { return \"Woof\"; } }\n    static class Cat extends Animal { @Override String sound() { return \"Meow\"; } }\n    public static void main(String[] args) {\n        Animal[] pets = { new Dog(), new Cat(), new Animal() };\n        for (Animal p : pets) System.out.println(p.sound());\n    }\n}",
+    "output": "Woof\nMeow\n..."
+  },
+  {
+    "level": "Medium",
+    "q": "Two overloads take String and Object. Which one runs for show(null)?",
+    "answer": "The most specific overload wins. String is a subclass of Object, so show(String) is chosen at compile time.",
+    "code": "public class Main {\n    static void show(Object o) { System.out.println(\"Object version\"); }\n    static void show(String s) { System.out.println(\"String version\"); }\n    public static void main(String[] args) { show(null); }\n}",
+    "output": "String version"
+  },
+  {
+    "level": "Medium",
+    "q": "Can you override a static method in Java?",
+    "answer": "No. A static method with the same signature in the subclass hides the parent one. Which version runs depends on the class you call it through, not on the object.",
+    "code": "public class Main {\n    static class Animal {\n        static String kind() { return \"static in Animal\"; }\n        String name() { return \"instance in Animal\"; }\n    }\n    static class Cat extends Animal {\n        static String kind() { return \"static in Cat\"; }\n        @Override String name() { return \"instance in Cat\"; }\n    }\n    public static void main(String[] args) {\n        Animal a = new Cat();\n        System.out.println(Animal.kind());\n        System.out.println(a.name());\n    }\n}",
+    "output": "static in Animal\ninstance in Cat",
+    "source": "https://docs.oracle.com/javase/tutorial/java/IandI/override.html"
+  },
+  {
+    "level": "Medium",
+    "q": "Abstract class vs interface: when do you use which?",
+    "answer": "Abstract class: share code and state among closely related classes; it can have non-final fields and private or protected methods, and a class can extend only one. Interface: a contract that unrelated classes can implement; fields are public static final, and a class can implement many interfaces.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+  },
+  {
+    "level": "Medium",
+    "q": "Can an abstract class have a constructor?",
+    "answer": "Yes. You cannot call new on it, but its constructor runs when a subclass object is created, usually to set shared fields.",
+    "code": "public class Main {\n    static abstract class Shape {\n        final String name;\n        Shape(String name) { this.name = name; System.out.println(\"Shape constructor: \" + name); }\n        abstract double area();\n    }\n    static class Square extends Shape {\n        final double side;\n        Square(double side) { super(\"square\"); this.side = side; }\n        double area() { return side * side; }\n    }\n    public static void main(String[] args) {\n        Shape s = new Square(3);\n        System.out.println(s.name + \" area = \" + s.area());\n    }\n}",
+    "output": "Shape constructor: square\nsquare area = 9.0"
+  },
+  {
+    "level": "Medium",
+    "q": "Why must you override hashCode() when you override equals()?",
+    "answer": "Hash based collections first use hashCode() to find a bucket, then equals(). Equal objects must have equal hash codes; if not, a HashSet can keep two equal objects.",
+    "code": "import java.util.*;\npublic class Main {\n    static class P {\n        final int id;\n        P(int id) { this.id = id; }\n        @Override public boolean equals(Object o) { return o instanceof P p && p.id == id; }\n    }\n    static class Q extends P {\n        Q(int id) { super(id); }\n        @Override public int hashCode() { return Integer.hashCode(id); }\n    }\n    public static void main(String[] args) {\n        Set<P> a = new HashSet<>(List.of(new P(1), new P(1)));\n        Set<P> b = new HashSet<>();\n        b.add(new Q(1)); b.add(new Q(1));\n        System.out.println(\"equals only: \" + a.size());\n        System.out.println(\"equals + hashCode: \" + b.size());\n    }\n}",
+    "output": "equals only: 2\nequals + hashCode: 1",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html"
+  },
+  {
+    "level": "Medium",
+    "q": "Association vs aggregation vs composition?",
+    "answer": "Association: any link between two classes (a Teacher teaches a Student). Aggregation: a weak HAS-A where the part can live on its own (a Team has Players). Composition: a strong HAS-A where the part lives and dies with the whole (a House has Rooms)."
+  },
+  {
+    "level": "Medium",
+    "q": "Shallow copy vs deep copy?",
+    "answer": "A shallow copy copies the outer object but shares the inner objects. A deep copy also copies every inner object, so changes do not leak between copies.",
+    "code": "import copy\noriginal = {\"name\": \"Riya\", \"marks\": [80, 90]}\nshallow = copy.copy(original)\ndeep = copy.deepcopy(original)\noriginal[\"marks\"].append(100)\nprint(\"shallow:\", shallow[\"marks\"])\nprint(\"deep:\", deep[\"marks\"])",
+    "output": "shallow: [80, 90, 100]\ndeep: [80, 90]"
+  },
+  {
+    "level": "Medium",
+    "q": "Does Python have private variables?",
+    "answer": "No true private. A name starting with two underscores is mangled to _ClassName__name, which stops accidental clashes in subclasses but can still be reached.",
+    "code": "class User:\n    def __init__(self):\n        self.__password = \"secret\"\nu = User()\ntry:\n    print(u.__password)\nexcept AttributeError as e:\n    print(\"AttributeError\")\nprint(u._User__password)",
+    "output": "AttributeError\nsecret",
+    "source": "https://docs.python.org/3/tutorial/classes.html"
+  },
+  {
+    "level": "Medium",
+    "q": "Static (class) variable vs instance variable?",
+    "answer": "An instance variable has a separate copy in each object. A static variable has one copy shared by all objects of the class.",
+    "code": "public class Main {\n    static class Student {\n        static int count = 0;\n        final String name;\n        Student(String name) { this.name = name; count++; }\n    }\n    public static void main(String[] args) {\n        new Student(\"Aman\"); new Student(\"Neha\"); new Student(\"Ravi\");\n        System.out.println(\"Students created: \" + Student.count);\n    }\n}",
+    "output": "Students created: 3",
+    "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html"
+  },
+  {
+    "level": "Medium",
+    "q": "How does Java handle the diamond problem with default methods?",
+    "answer": "If a class implements two interfaces with the same default method, it must override it, or it will not compile. Inside, it can pick one with InterfaceName.super.method().",
+    "code": "public class Main {\n    interface A { default String hello() { return \"Hello from A\"; } }\n    interface B { default String hello() { return \"Hello from B\"; } }\n    static class C implements A, B {\n        @Override public String hello() { return A.super.hello() + \" and \" + B.super.hello(); }\n    }\n    public static void main(String[] args) { System.out.println(new C().hello()); }\n}",
+    "output": "Hello from A and Hello from B"
+  },
+  {
+    "level": "Hard",
+    "q": "Python multiple inheritance: in what order are classes searched?",
+    "answer": "Python uses the method resolution order (C3 linearization): left to right, each class once, parents after all their children, ending at object.",
+    "code": "class A:\n    def who(self): return \"A\"\nclass B(A):\n    def who(self): return \"B\"\nclass C(A):\n    def who(self): return \"C\"\nclass D(B, C):\n    pass\nprint([k.__name__ for k in D.__mro__])\nprint(D().who())",
+    "output": "['D', 'B', 'C', 'A', 'object']\nB",
+    "source": "https://docs.python.org/3/tutorial/classes.html"
+  },
+  {
+    "level": "Hard",
+    "q": "Why do two Python objects share the same list here?",
+    "answer": "tricks is a class variable, so every Dog shares one list. Create mutable data inside __init__ so each object gets its own.",
+    "code": "class Dog:\n    tricks = []\n    def __init__(self, name):\n        self.name = name\n    def add_trick(self, trick):\n        self.tricks.append(trick)\nd = Dog(\"Fido\"); e = Dog(\"Buddy\")\nd.add_trick(\"roll over\"); e.add_trick(\"play dead\")\nprint(d.tricks)",
+    "output": "['roll over', 'play dead']",
+    "source": "https://docs.python.org/3/tutorial/classes.html"
+  },
+  {
+    "level": "Hard",
+    "q": "Parent p = new Child(). What do p.x and p.show() print?",
+    "answer": "Fields are not polymorphic: p.x uses the reference type, so it reads the parent field. Methods are overridden, so show() runs the child version.",
+    "code": "public class Main {\n    static class Parent { int x = 10; String show() { return \"Parent show\"; } }\n    static class Child extends Parent { int x = 20; @Override String show() { return \"Child show\"; } }\n    public static void main(String[] args) {\n        Parent p = new Child();\n        System.out.println(p.x);\n        System.out.println(p.show());\n    }\n}",
+    "output": "10\nChild show",
+    "source": "https://docs.oracle.com/javase/tutorial/java/IandI/hidevariables.html"
+  },
+  {
+    "level": "Hard",
+    "q": "What goes wrong if a constructor calls an overridable method?",
+    "answer": "The child override runs before the child fields are set, so it sees default values (0 or null). Avoid calling overridable methods in constructors.",
+    "code": "public class Main {\n    static class Base { Base() { describe(); } void describe() { System.out.println(\"Base\"); } }\n    static class Child extends Base {\n        String name = \"Child\";\n        int size = 5;\n        @Override void describe() { System.out.println(\"name=\" + name + \", size=\" + size); }\n    }\n    public static void main(String[] args) {\n        Child c = new Child();\n        c.describe();\n    }\n}",
+    "output": "name=null, size=0\nname=Child, size=5"
+  },
+  {
+    "level": "Hard",
+    "q": "Why does Square extends Rectangle break the Liskov substitution principle?",
+    "answer": "Code written for Rectangle expects width and height to change on their own. A Square forces them to stay equal, so swapping it in silently gives a wrong result.",
+    "code": "public class Main {\n    static class Rectangle {\n        int w, h;\n        void setWidth(int w) { this.w = w; }\n        void setHeight(int h) { this.h = h; }\n        int area() { return w * h; }\n    }\n    static class Square extends Rectangle {\n        @Override void setWidth(int w) { this.w = w; this.h = w; }\n        @Override void setHeight(int h) { this.w = h; this.h = h; }\n    }\n    static void resize(Rectangle r) { r.setWidth(5); r.setHeight(4); System.out.println(\"expected 20, got \" + r.area()); }\n    public static void main(String[] args) { resize(new Rectangle()); resize(new Square()); }\n}",
+    "output": "expected 20, got 20\nexpected 20, got 16"
+  },
+  {
+    "level": "Hard",
+    "q": "Write a thread-safe lazy Singleton in Java.",
+    "answer": "Use the holder idiom: the inner class is loaded only on first getInstance() call, and class loading is thread-safe, so no synchronized is needed. A private constructor stops other code calling new.",
+    "code": "public class Main {\n    static class Config {\n        private Config() { System.out.println(\"Config created\"); }\n        private static class Holder { static final Config INSTANCE = new Config(); }\n        static Config getInstance() { return Holder.INSTANCE; }\n    }\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"Before first call\");\n        Config[] got = new Config[2];\n        Thread t1 = new Thread(() -> got[0] = Config.getInstance());\n        Thread t2 = new Thread(() -> got[1] = Config.getInstance());\n        t1.start(); t2.start(); t1.join(); t2.join();\n        System.out.println(\"Same object: \" + (got[0] == got[1]));\n    }\n}",
+    "output": "Before first call\nConfig created\nSame object: true"
+  }
+]
