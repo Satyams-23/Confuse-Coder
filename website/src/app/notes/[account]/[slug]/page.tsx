@@ -7,6 +7,7 @@ import { Footer } from "@/components/Sections";
 import { DownloadIcon, GithubIcon, PlayIcon } from "@/components/Icons";
 import { PrintButton } from "@/components/PrintButton";
 import { ACCOUNT_SEG, epLabel, getNote, getNotes, noteGithub, noteHref } from "@/lib/content";
+import { cleanTitle, groupOf, LEARN_PAGES, TOPIC_NAME, topicOf } from "@/lib/topics";
 import { videoLinks } from "@/lib/links";
 import { VIZ_COMPONENTS } from "@/components/viz";
 import { vizForNote } from "@/lib/viz/registry";
@@ -44,9 +45,10 @@ export default async function NotePage({ params }: Params) {
   const isDev = note.account === "confuse_coder.dev";
   const handle = isDev ? "@confuse__coder.dev" : "@confuse__coder";
   const github = noteGithub(note);
+  const topic = topicOf(note);
 
   const same = getNotes()
-    .filter((n) => n.account === note.account && n.series === note.series)
+    .filter((n) => topic !== "news" && groupOf(n) === groupOf(note)) // news pages stand alone
     .sort((a, b) => a.ep - b.ep);
   const i = same.findIndex((n) => n.slug === note.slug);
   const prev = same[i - 1];
@@ -57,10 +59,13 @@ export default async function NotePage({ params }: Params) {
       <Nav />
       <main className="d-page d-narrow">
         <nav className="d-crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link> / <Link href="/notes">Notes</Link> /{" "}
-          <span>
-            {isDev ? "Dev" : "DSA"} · {epLabel(note)}
-          </span>
+          <Link href="/">Home</Link> / <Link href="/notes">Learn</Link> /{" "}
+          {LEARN_PAGES.some((p) => p.id === topic) && (
+            <>
+              <Link href={`/learn/${topic}`}>{TOPIC_NAME[topic]}</Link> /{" "}
+            </>
+          )}
+          <span>{topic === "news" || !note.series && isDev ? cleanTitle(note.title) : epLabel(note)}</span>
         </nav>
 
         <div className="d-actions" style={{ marginTop: 0, marginBottom: 28 }}>

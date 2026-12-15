@@ -2,52 +2,42 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { useTheme } from "./ThemeProvider";
+import { matches, toWords } from "@/lib/match";
+import { groupsIn, TOPIC_NAME, type TopicId } from "@/lib/topics";
 
 export type NoteRow = {
   href: string;
   account: "dsa" | "dev";
+  topic: TopicId;
   ep: string;
   title: string;
   excerpt: string;
-  season: string;
+  group: string;
   keyword: string;
 };
 
-const SEASON_NAME: Record<string, string> = { "": "Recursion", graphs: "Graphs", aiml: "AI / ML", roadmaps: "Career Roadmaps", projects: "Portfolio Projects" };
+const TABS: ("all" | TopicId)[] = ["all", "ai-ml", "backend", "dsa", "career"];
 
 export function NotesIndex({ notes }: { notes: NoteRow[] }) {
-  const { theme } = useTheme();
-  const [tab, setTab] = useState<"all" | "dsa" | "dev" | null>(null);
+  const [active, setTab] = useState<"all" | TopicId>("all");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
-  // Until the visitor picks a tab, show the account whose theme they're on.
-  const active = tab ?? (theme === "dev" ? "dev" : "dsa");
 
   const groups = useMemo(() => {
-    const s = q.trim().toLowerCase();
+    const words = toWords(q);
     const list = notes.filter(
-      (n) => (active === "all" || n.account === active) && (!s || (n.title + " " + n.excerpt + " " + n.keyword).toLowerCase().includes(s)),
+      (n) => (active === "all" || n.topic === active) && matches(`${n.title} ${n.excerpt} ${n.keyword}`, words),
     );
-    const map = new Map<string, NoteRow[]>();
-    for (const n of list) {
-      const key = `${n.account}|${n.season}`;
-      map.set(key, [...(map.get(key) ?? []), n]);
-    }
-    return [...map.entries()].map(([key, rows]) => {
-      const [acc, season] = key.split("|");
-      const label =
-        (acc === "dev" ? "@confuse__coder.dev" : "@confuse__coder") +
-        " · " +
-        (acc === "dev" && !season ? "Dev explainers" : SEASON_NAME[season] ?? season);
-      const name = acc === "dev" && !season ? "Dev explainers" : SEASON_NAME[season] ?? season;
-      const handle = acc === "dev" ? "@confuse__coder.dev" : "@confuse__coder";
-      const eps = rows.map((r) => r.ep).sort();
-      return { key, label, name, handle, rows, range: eps.length > 1 ? `${eps[0]} – ${eps[eps.length - 1]}` : eps[0] };
+    return groupsIn(list.map((n) => n.group)).map((name) => {
+      const rows = list.filter((n) => n.group === name);
+      const handle = rows[0].account === "dev" ? "@confuse__coder.dev" : "@confuse__coder";
+      const eps = rows.map((r) => r.ep).filter((e) => e.startsWith("EP")).sort();
+      const range = eps.length > 1 ? ` · ${eps[0]} – ${eps[eps.length - 1]}` : "";
+      return { key: name, name, handle, rows, range };
     });
   }, [notes, active, q]);
 
-  const count = (a: "all" | "dsa" | "dev") => notes.filter((n) => a === "all" || n.account === a).length;
+  const count = (a: "all" | TopicId) => notes.filter((n) => a === "all" || n.topic === a).length;
   const searching = q.trim().length > 0;
   const openGroup = groups.find((g) => g.key === open) ?? null;
   const total = groups.reduce((t, g) => t + g.rows.length, 0);
@@ -55,10 +45,10 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
   return (
     <>
       <div className="d-toolbar">
-        <div className="d-tabs" role="group" aria-label="Account">
-          {(["dsa", "dev", "all"] as const).map((a) => (
+        <div className="d-tabs" role="group" aria-label="Topic">
+          {TABS.map((a) => (
             <button key={a} className="d-tab" aria-pressed={active === a} onClick={() => { setTab(a); setOpen(null); }}>
-              {a === "dsa" ? "DSA" : a === "dev" ? "Dev" : "All"}
+              {a === "all" ? "All" : TOPIC_NAME[a]}
               <small>{count(a)}</small>
             </button>
           ))}
@@ -68,11 +58,11 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search notes: bfs, redis, memo…" aria-label="Search notes" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: RAG, login, BFS…" aria-label="Search notes" />
         </label>
       </div>
 
-      {active !== "dev" && !searching && !openGroup && (
+      {active === "dsa" && !searching && !openGroup && (
         <p className="d-viz-link">
           Algorithms ko chalte hue dekho: <Link href="/visualize">Visualizers →</Link>
         </p>
@@ -83,11 +73,11 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
           <section key={g.key} className="d-group">
             {openGroup && (
               <button className="d-back" onClick={() => setOpen(null)}>
-                ← All seasons
+                ← Back
               </button>
             )}
             <h2 className="d-group-h">
-              {g.label} <span>{g.rows.length}</span>
+              {g.name} <span>{g.rows.length}</span>
             </h2>
             <ul className="d-list">
               {g.rows.map((n) => (
@@ -113,7 +103,8 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
                 <span className="d-season-handle">{g.handle}</span>
                 <span className="d-season-name">{g.name}</span>
                 <span className="d-season-meta">
-                  {g.rows.length} notes · {g.range}
+                  {g.rows.length} {g.rows.length === 1 ? "note" : "notes"}
+                  {g.range}
                 </span>
               </button>
               <ul className="d-season-list">

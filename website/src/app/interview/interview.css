@@ -24,3 +24,6 @@
 .iq-areas h3 span { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .iq-areas p { margin: 0; line-height: 1.6; color: var(--muted); }
 .iq-qh { margin-top: 40px; }
+.iq {
+  scroll-margin-top: 76px;
+}

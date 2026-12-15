@@ -2,9 +2,10 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
-import { highlight } from "./CodeTyper";
-import { useTheme, type Theme } from "./ThemeProvider";
+import { highlight } from "./highlight";
 import { BANK } from "@/lib/questions";
+
+type Bank = keyof typeof BANK;
 
 /*
   "Output batao": read the code, run it in your head, pick the output.
@@ -12,11 +13,10 @@ import { BANK } from "@/lib/questions";
   the snippet (Python 3, Node, g++) before it went in.
 */
 
-const BEST_KEY = (t: Theme) => `cc-game-best-${t}`;
+const BEST_KEY = (t: Bank) => `cc-game-best-${t}`;
 
-export function OutputGame() {
-  const { theme } = useTheme();
-  const qs = BANK[theme];
+export function OutputGame({ bank = "cc" }: { bank?: Bank }) {
+  const qs = BANK[bank];
   const [order, setOrder] = useState(() => qs.map((_, i) => i));
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -39,18 +39,18 @@ export function OutputGame() {
   useEffect(() => {
     reset(false);
     try {
-      setBest(Number(localStorage.getItem(BEST_KEY(theme))) || 0);
+      setBest(Number(localStorage.getItem(BEST_KEY(bank))) || 0);
     } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme]);
+  }, [bank]);
 
   useEffect(() => {
     if (!done || score <= best) return;
     setBest(score);
     try {
-      localStorage.setItem(BEST_KEY(theme), String(score));
+      localStorage.setItem(BEST_KEY(bank), String(score));
     } catch {}
-  }, [done, score, best, theme]);
+  }, [done, score, best, bank]);
 
   const choose = (i: number) => {
     if (picked !== null) return;
@@ -82,7 +82,7 @@ export function OutputGame() {
 
   const verdict = useMemo(() => {
     const p = score / order.length;
-    if (p === 1) return "Full marks. Tum confused nahi, tum compiler ho. 🧠";
+    if (p === 1) return "Full marks. Tum confused nahi, tum compiler ho.";
     if (p >= 0.75) return "Solid! Bas ek-do trap mein fase.";
     if (p >= 0.5) return "Aadha rasta. Notes padho, phir try karo.";
     return "Koi baat nahi, confusion hi pehla step hai. Reels dekho, phir wapas aao.";
@@ -91,47 +91,22 @@ export function OutputGame() {
   const right = picked !== null && picked === q.answer;
 
   return (
-    <section id="game" className="section game">
-      <div className="glow" style={{ width: 520, height: 520, left: "-12%", top: "20%", background: "#ff5a00", opacity: 0.16 }} />
-      <div className="wrap game-grid">
-        <motion.div
-          className="game-intro"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
-        >
-          <span className="eyebrow">
-            <i>?</i>game · output batao
+    <section id="game" className="d-group">
+      <h2 className="d-group-h">
+        Output batao <span>code padho, output chuno</span>
+      </h2>
+      <div className="game-card">
+        <div className="scoreboard">
+          <span>
+            Score <b>{score}/{order.length}</b>
           </span>
-          <h2 className="display section-title">
-            Output
-            <br />
-            <span className="accent-text">batao.</span>
-          </h2>
-          <p className="section-sub">
-            Code padho, dimaag mein chalao, answer chuno. Na terminal, na compiler. Sirf tum aur tumhara dimaag.
-          </p>
-          <div className="scoreboard mono">
-            <div>
-              <span>score</span>
-              <b>
-                {score}/{order.length}
-              </b>
-            </div>
-            <div>
-              <span>streak</span>
-              <b>{streak >= 2 ? `🔥 ${streak}` : streak}</b>
-            </div>
-            <div>
-              <span>best</span>
-              <b>{best}</b>
-            </div>
-          </div>
-          <p className="mono keys">tip: keyboard pe 1–4 dabao, Enter = next</p>
-        </motion.div>
-
-        <div className="game-card card">
+          <span>
+            Streak <b>{streak}</b>
+          </span>
+          <span>
+            Best <b>{best}</b>
+          </span>
+        </div>
           <div className="progress" aria-hidden>
             {order.map((_, i) => (
               <i key={i} className={i < step ? "done" : i === step ? "now" : ""} />
@@ -141,7 +116,7 @@ export function OutputGame() {
           <AnimatePresence mode="wait">
             {!done ? (
               <motion.div
-                key={theme + step}
+                key={bank + step}
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
@@ -211,29 +186,17 @@ export function OutputGame() {
             )}
           </AnimatePresence>
         </div>
-      </div>
 
       <style>{`
-        .game-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start;position:relative}
-        .game-intro{position:sticky;top:110px}
-        .scoreboard{display:flex;gap:10px;margin-top:30px}
-        .scoreboard div{flex:1;border:var(--bw) solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;background:var(--card)}
-        [data-theme=dev] .scoreboard div{box-shadow:4px 4px 0 #111}
-        [data-theme=dev] .scoreboard div:nth-child(2){background:var(--accent)}
-        .scoreboard span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-        .scoreboard b{display:block;font-size:24px;margin-top:4px}
-        .keys{font-size:12px;color:var(--muted);margin-top:16px}
-        .game-card{padding:24px;overflow:hidden}
+        .game-card{padding:20px;overflow:hidden;border:1px solid var(--d-line);border-radius:12px;background:var(--d-soft)}
+        .scoreboard{display:flex;gap:18px;font-size:13.5px;color:var(--muted);margin-bottom:14px}
+        .scoreboard b{color:var(--fg)}
         .progress{display:flex;gap:6px;margin-bottom:20px}
         .progress i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
-        [data-theme=dev] .progress i{height:8px;border:2px solid #111;background:#fff;border-radius:3px}
         .progress i.done{background:var(--accent)}
         .progress i.now{background:color-mix(in srgb,var(--accent) 45%,transparent)}
-        [data-theme=dev] .progress i.now{background:var(--accent-2)}
         .q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
         .q-meta .lang{color:var(--accent)}
-        [data-theme=dev] .q-meta{color:#111}
-        [data-theme=dev] .q-meta .lang{background:#111;color:var(--accent);padding:2px 7px;border-radius:5px}
         .q-code{background:var(--code-bg);color:#e9e6df;border:var(--bw) solid var(--line);border-radius:var(--radius-sm);
           padding:16px 18px;margin:12px 0 0;font-size:14px;line-height:1.6;overflow-x:auto;white-space:pre}
         .q-code div{min-height:1.6em}
@@ -245,31 +208,22 @@ export function OutputGame() {
         .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         .opt kbd{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font:700 12px var(--font-mono);
           background:var(--bg-2);border:1px solid var(--line);color:var(--muted)}
-        [data-theme=dev] .opt{background:#fff;box-shadow:3px 3px 0 #111}
-        [data-theme=dev] .opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px 0 #111;border-color:#111}
-        [data-theme=dev] .opt kbd{background:var(--accent);border:2px solid #111;color:#111}
         .opt.correct{border-color:#22b07d;background:rgba(34,176,125,.14)}
         .opt.correct kbd{background:#22b07d;color:#fff;border-color:#22b07d}
         .opt.wrong{border-color:#ff4d4d;background:rgba(255,77,77,.12)}
         .opt.wrong kbd{background:#ff4d4d;color:#fff;border-color:#ff4d4d}
-        [data-theme=dev] .opt.correct{background:var(--accent-3);border-color:#111}
-        [data-theme=dev] .opt.wrong{background:#ff8a8a;border-color:#111}
         .opt.dim{opacity:.45}
         .why{overflow:hidden;margin-top:16px;padding:16px 18px;border-radius:var(--radius-sm);border:var(--bw) solid var(--line)}
         .why.why-ok{background:rgba(34,176,125,.1)}.why.why-no{background:rgba(255,77,77,.08)}
-        [data-theme=dev] .why.why-ok{background:var(--accent-3)}[data-theme=dev] .why.why-no{background:#ffd0d0}
         .why b{font-size:16px}
         .why p{margin:8px 0 16px;color:var(--muted);line-height:1.6;font-size:14.5px}
-        [data-theme=dev] .why p{color:#111}
         .result{text-align:center;padding:30px 0 10px;display:flex;flex-direction:column;align-items:center}
-        .big-score{font-size:clamp(90px,12vw,150px);color:var(--accent)}
+        .big-score{font-size:56px;color:var(--accent)}
         .big-score span{font-size:.4em;color:var(--muted)}
-        [data-theme=dev] .big-score{color:#111;text-shadow:6px 6px 0 var(--accent-2)}
         .result-line{font-size:20px;font-weight:600;margin:10px 0 0;max-width:460px}
         .result-cta{color:var(--muted);font-size:13px;margin:16px 0 26px}
         .result-cta b{color:var(--fg)}
-        @media (max-width:960px){.game-grid{grid-template-columns:1fr;gap:30px}.game-intro{position:static}}
-        @media (max-width:560px){.opts{grid-template-columns:1fr}.q-code{font-size:12.5px}.game-card{padding:18px}}
+                @media (max-width:560px){.opts{grid-template-columns:1fr}.q-code{font-size:12.5px}.game-card{padding:16px}}
       `}</style>
     </section>
   );

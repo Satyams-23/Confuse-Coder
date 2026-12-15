@@ -1,6 +1,6 @@
 // IT job list for /r/jobs (Instagram "JOBS" DM link). JOB DROP series on @confuse__coder.dev.
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
-// Remove an entry as soon as its link is dead or its last date has passed. Update UPDATED on every change.
+// Remove an entry as soon as its link is dead. A passed lastDate moves to "Closed" by itself (isClosed). Update UPDATED on every change.
 
 export const UPDATED = "14 Dec 2026";
 
@@ -17,6 +17,20 @@ export type Job = {
   url: string;
   via: string; // site the link opens
 };
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Last moment (India time) of "14 Dec 2026", or null for a rolling job. */
+export function deadline(j: Pick<Job, "lastDate">): number | null {
+  const m = j.lastDate?.match(/^(\d{1,2}) (\w{3}) (\d{4})$/);
+  if (!m) return null;
+  return Date.UTC(+m[3], MONTHS.indexOf(m[2]), +m[1] + 1) - 5.5 * 3600 * 1000;
+}
+
+export function isClosed(j: Pick<Job, "lastDate">, now: number): boolean {
+  const d = deadline(j);
+  return d !== null && now >= d;
+}
 
 // Exams, drives and campus programmes (freshers / 0-2 yrs)
 export const DRIVES: Job[] = [

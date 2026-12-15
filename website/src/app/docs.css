@@ -126,6 +126,7 @@
 
 /* grouped list */
 .d-group {
+  scroll-margin-top: 76px;
   margin-top: 36px;
 }
 .d-group-h {
@@ -288,6 +289,11 @@
   font-size: 14px;
   line-height: 1.5;
   flex: 1;
+}
+.d-card-cta {
+  color: var(--d-link);
+  font-size: 14px;
+  margin-top: 4px;
 }
 .d-card-top {
   display: flex;
@@ -751,4 +757,55 @@
 .d-viz-link a {
   color: var(--d-link);
   font-weight: 600;
+}
+
+/* output game code colours */
+.tk-kw {
+  color: #ff9a4d;
+}
+.tk-num {
+  color: #ffd9b0;
+}
+.tk-op {
+  color: #ffb547;
+}
+.tk-cm {
+  color: #8a8f9c;
+}
+
+/* search box on section pages (ListFilter) */
+.d-find {
+  margin-top: 24px;
+}
+.d-find .d-search {
+  padding: 11px 14px;
+}
+.d-find button {
+  all: unset;
+  cursor: pointer;
+  color: var(--d-link);
+  font-size: 14px;
+}
+.d-find button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.d-found {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.d-found:empty {
+  display: none;
+}
+[data-off],
+[data-searching] :is(.d-safe, .d-meta:not(.d-card *), .iq-jump, .iq-qh) {
+  display: none !important;
+}
+/* iPhones zoom into inputs smaller than 16px */
+@media (max-width: 720px) {
+  .d-search input {
+    font-size: 16px;
+    min-width: 0;
+  }
 }

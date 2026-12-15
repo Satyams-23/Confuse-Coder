@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
-import { CAREER_PAGES, DRIVES, EXPERIENCED, FRESHER, SEARCHES, UPDATED, type Job } from "@/lib/jobs";
+import { CAREER_PAGES, DRIVES, EXPERIENCED, FRESHER, SEARCHES, UPDATED, isClosed, type Job } from "@/lib/jobs";
 import "../../docs.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ const Ext = () => (
   </svg>
 );
 
-function JobRow({ j, drive }: { j: Job; drive?: boolean }) {
+// Rebuild hourly so a job moves to "Closed" the day after its last date, without a deploy.
+export const revalidate = 3600;
+
+function JobRow({ j, drive, closed }: { j: Job; drive?: boolean; closed?: boolean }) {
   const sub = [j.where, j.exp, j.pay].filter(Boolean).join(" · ");
   return (
     <li>
@@ -32,7 +36,9 @@ function JobRow({ j, drive }: { j: Job; drive?: boolean }) {
           </span>
         </span>
         <span className="d-job-when">
-          {drive ? (
+          {closed ? (
+            <span className="d-roll">Closed {j.lastDate}</span>
+          ) : drive ? (
             j.lastDate ? (
               <span className="d-due">Last date {j.lastDate}</span>
             ) : (
@@ -41,7 +47,7 @@ function JobRow({ j, drive }: { j: Job; drive?: boolean }) {
           ) : (
             <span className="d-row-tag">Posted {j.posted}</span>
           )}
-          {j.status && <span className={`d-status ${j.status}`}>{j.status === "confirmed" ? "Confirmed" : "Reported"}</span>}
+          {j.status && !closed && <span className={`d-status ${j.status}`}>{j.status === "confirmed" ? "Confirmed" : "Reported"}</span>}
         </span>
       </a>
     </li>
@@ -65,6 +71,9 @@ function LinkRow({ name, url, via }: { name: string; url: string; via: string })
 }
 
 export default function JobsPage() {
+  const now = Date.now();
+  const closed = [...DRIVES, ...FRESHER, ...EXPERIENCED].filter((j) => isClosed(j, now));
+  const open = (l: Job[]) => l.filter((j) => !isClosed(j, now));
   return (
     <>
       <Nav />
@@ -77,6 +86,7 @@ export default function JobsPage() {
           Fresher aur experienced, dono ke liye. Drives ki last date, live openings aur official apply links ek jagah. Naye openings aate hi ye
           page update hota hai.
         </p>
+        <ListFilter placeholder="Search: company, city, role…" />
         <div className="d-meta" style={{ marginTop: 14 }}>
           <span>Last updated: {UPDATED}</span>
           <span>Reel: No jobs in IT? Naukri pe 18,000+</span>
@@ -96,7 +106,7 @@ export default function JobsPage() {
             1. Drives aur exams <span>freshers · last date wale</span>
           </h2>
           <ul className="d-list">
-            {DRIVES.map((j) => (
+            {open(DRIVES).map((j) => (
               <JobRow key={j.company + j.role} j={j} drive />
             ))}
           </ul>
@@ -107,7 +117,7 @@ export default function JobsPage() {
             2. Fresher openings <span>0–2 yrs welcome · rolling</span>
           </h2>
           <ul className="d-list">
-            {FRESHER.map((j) => (
+            {open(FRESHER).map((j) => (
               <JobRow key={j.url} j={j} />
             ))}
           </ul>
@@ -118,7 +128,7 @@ export default function JobsPage() {
             3. Experienced openings <span>2+ yrs · rolling</span>
           </h2>
           <ul className="d-list">
-            {EXPERIENCED.map((j) => (
+            {open(EXPERIENCED).map((j) => (
               <JobRow key={j.url} j={j} />
             ))}
           </ul>
@@ -145,6 +155,19 @@ export default function JobsPage() {
             ))}
           </ul>
         </section>
+
+        {closed.length > 0 && (
+          <section className="d-group">
+            <h2 className="d-group-h">
+              6. Closed <span>last date nikal gayi</span>
+            </h2>
+            <ul className="d-list">
+              {closed.map((j) => (
+                <JobRow key={j.url} j={j} closed />
+              ))}
+            </ul>
+          </section>
+        )}
 
         <p className="d-job-foot">
           Rolling = koi fixed last date nahi, role bharte hi band ho jaata hai, isliye jaldi apply karo. &ldquo;Reported&rdquo; = news mein aaya

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { getNotes, noteHref } from "@/lib/content";
@@ -39,6 +40,7 @@ export default function RoadmapsPage() {
           Ek role, ek page: kya seekhna hai, kis order mein, kahan se (free pehle), kaise practice karna hai, kaunse projects banane hain aur
           interview ke liye kya taiyaar karna hai.
         </p>
+        <ListFilter placeholder="Search: data, backend, cloud…" />
 
         <section className="d-group">
           <h2 className="d-group-h">

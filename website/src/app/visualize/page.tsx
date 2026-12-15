@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { VIZ } from "@/lib/viz/registry";
@@ -17,13 +18,14 @@ export default function VisualizePage() {
       <Nav />
       <main className="d-page d-narrow">
         <nav className="d-crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link> / <span>Visualize</span>
+          <Link href="/">Home</Link> / <Link href="/learn/dsa">DSA</Link> / <span>Visualize</span>
         </nav>
         <h1 className="d-h1">Visualize DSA</h1>
         <p className="d-lead">
           Algorithm padho mat, chala ke dekho. Apna graph ya input do, step by step aage-peeche jao, aur dekho code ki kaunsi line chal rahi hai aur
           har variable mein kya hai.
         </p>
+        <ListFilter placeholder="Search: BFS, queens, sort…" />
         {groups.map((g) => (
           <section className="d-group" key={g}>
             <h2 className="d-group-h">{g}</h2>

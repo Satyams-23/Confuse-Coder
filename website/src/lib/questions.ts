@@ -1,5 +1,4 @@
 // Output-game questions. Every answer was verified by running the snippet (Python 3, Node, g++).
-import type { Theme } from "@/components/ThemeProvider";
 
 export type Q = {
   lang: string;
@@ -11,7 +10,7 @@ export type Q = {
   why: string;
 };
 
-export const BANK: Record<Theme, Q[]> = {
+export const BANK: Record<"cc" | "dev", Q[]> = {
   cc: [
     {
       lang: "python",

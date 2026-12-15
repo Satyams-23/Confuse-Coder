@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { getTopic, TOPICS } from "@/lib/interview";
@@ -36,6 +37,7 @@ export default async function TopicPage({ params }: Props) {
         </nav>
         <h1 className="d-h1">{t.name} Interview Questions</h1>
         <p className="d-lead">{t.concepts ? "What to study, in order, then " : ""}{all.length} questions, easy to hard. Answer it yourself first, then tap to check.</p>
+        <ListFilter placeholder={`Search ${t.name} questions…`} />
         {t.concepts && (
           <section id="concepts" className="d-group iq-level">
             <h2 className="d-group-h">
@@ -70,7 +72,7 @@ export default async function TopicPage({ params }: Props) {
             <h2 className="d-group-h">{l.name}</h2>
             <div className="iq-list">
               {l.items.map((x) => (
-                <details key={x.n} className="iq">
+                <details key={x.n} id={`q${x.n}`} className="iq">
                   <summary>
                     <span className="iq-n">{x.n}</span>
                     <span>{x.q}</span>

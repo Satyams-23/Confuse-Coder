@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { getProjects } from "@/lib/content";
@@ -24,6 +25,7 @@ export default function ProjectsPage() {
           Har project ek reel ke concept pe bana hai. Boilerplate ready hai, tum sirf core function likhte ho. Tests turant batate hain: PASSED ya
           FAILED.
         </p>
+        <ListFilter placeholder="Search: BFS, RAG, Python…" />
         <div className="d-cards">
           {projects.map((p) => (
             <Link key={p.slug} href={`/projects/${p.slug}`} className="d-card">
