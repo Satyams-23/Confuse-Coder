@@ -1,0 +1,152 @@
+[
+ {
+  "area": "DBMS basics",
+  "items": [
+   "DBMS vs file system",
+   "Database schema",
+   "Database instance",
+   "Data independence",
+   "Three schema architecture",
+   "Data models",
+   "DDL commands",
+   "DML commands",
+   "DCL commands",
+   "TCL commands"
+  ]
+ },
+ {
+  "area": "ER model",
+  "items": [
+   "Entity",
+   "Attributes",
+   "Relationship",
+   "Cardinality",
+   "Participation",
+   "Weak entity",
+   "Strong entity",
+   "Generalization",
+   "Specialization",
+   "Aggregation"
+  ]
+ },
+ {
+  "area": "Relational model",
+  "items": [
+   "Relation",
+   "Tuple",
+   "Attribute domain",
+   "Degree",
+   "Relational schema",
+   "NULL values",
+   "Relational algebra",
+   "Selection",
+   "Projection",
+   "Natural join"
+  ]
+ },
+ {
+  "area": "Keys and constraints",
+  "items": [
+   "Super key",
+   "Candidate key",
+   "Primary key",
+   "Alternate key",
+   "Foreign key",
+   "Composite key",
+   "Unique key",
+   "Surrogate key",
+   "Referential integrity",
+   "Check constraint"
+  ]
+ },
+ {
+  "area": "SQL essentials",
+  "items": [
+   "SELECT basics",
+   "WHERE clause",
+   "ORDER BY",
+   "GROUP BY",
+   "HAVING",
+   "Inner join",
+   "Left join",
+   "Subqueries",
+   "Views",
+   "Aggregate functions"
+  ]
+ },
+ {
+  "area": "Normalization",
+  "items": [
+   "Functional dependency",
+   "Attribute closure",
+   "Armstrong axioms",
+   "1NF",
+   "2NF",
+   "3NF",
+   "BCNF",
+   "4NF",
+   "Lossless decomposition",
+   "Denormalization"
+  ]
+ },
+ {
+  "area": "Transactions",
+  "items": [
+   "Transaction states",
+   "Atomicity",
+   "Consistency",
+   "Isolation",
+   "Durability",
+   "Commit",
+   "Rollback",
+   "Savepoint",
+   "Schedules",
+   "Serializability"
+  ]
+ },
+ {
+  "area": "Concurrency control",
+  "items": [
+   "Dirty read",
+   "Non repeatable read",
+   "Phantom read",
+   "Lost update",
+   "Isolation levels",
+   "Shared lock",
+   "Exclusive lock",
+   "Two phase locking",
+   "Deadlock",
+   "MVCC"
+  ]
+ },
+ {
+  "area": "Indexing and storage",
+  "items": [
+   "Primary index",
+   "Clustered index",
+   "Non clustered index",
+   "Dense index",
+   "Sparse index",
+   "B tree",
+   "B plus tree",
+   "Hashing",
+   "Composite index",
+   "Query execution plan"
+  ]
+ },
+ {
+  "area": "Recovery and scaling",
+  "items": [
+   "Log based recovery",
+   "Write ahead logging",
+   "Checkpoints",
+   "Undo and redo",
+   "Shadow paging",
+   "Replication",
+   "Sharding",
+   "Partitioning",
+   "CAP theorem",
+   "SQL vs NoSQL"
+  ]
+ }
+]

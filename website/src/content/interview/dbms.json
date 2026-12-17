@@ -1,0 +1,152 @@
+[
+ {
+  "level": "Easy",
+  "q": "What is a DBMS and why use it instead of plain files?",
+  "answer": "A DBMS is software that stores, manages and queries data. Over plain files it gives less duplication, data integrity rules, concurrent access, security, backup and recovery, and a query language like SQL."
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between a schema and an instance?",
+  "answer": "Schema is the design of the database (tables, columns, types, constraints) and changes rarely. Instance is the actual data stored at one moment and changes all the time."
+ },
+ {
+  "level": "Easy",
+  "q": "What are DDL, DML, DCL and TCL? Give one command each.",
+  "answer": "DDL defines structure (CREATE, ALTER, DROP). DML works with data (SELECT, INSERT, UPDATE, DELETE). DCL controls access (GRANT, REVOKE). TCL controls transactions (COMMIT, ROLLBACK, SAVEPOINT)."
+ },
+ {
+  "level": "Easy",
+  "q": "What are the three levels of the three schema architecture?",
+  "answer": "External level (what each user or app sees, views), conceptual level (logical design of the whole database) and internal level (how data is physically stored). It gives logical and physical data independence."
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between a primary key and a unique key?",
+  "answer": "Both prevent duplicates. A table has only one primary key and in standard SQL it cannot be NULL. A table can have many unique keys and a unique column may hold NULL (in SQLite and PostgreSQL several NULLs are allowed).",
+  "code": "CREATE TABLE users(id INTEGER PRIMARY KEY, email TEXT UNIQUE);\nINSERT INTO users VALUES (1, NULL);\nINSERT INTO users VALUES (2, NULL);\nINSERT INTO users VALUES (3, 'a@x.com');\nINSERT INTO users VALUES (4, 'a@x.com');\nSELECT COUNT(*) FROM users;",
+  "output": "Error: UNIQUE constraint failed: users.email\n3",
+  "source": "https://www.sqlite.org/lang_createtable.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What is a foreign key and what does referential integrity mean?",
+  "answer": "A foreign key is a column that refers to the primary key of another table. Referential integrity means the DBMS will not let a row point to a parent that does not exist.",
+  "code": "PRAGMA foreign_keys = ON;\nCREATE TABLE dept(id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE emp(id INTEGER PRIMARY KEY, dept_id INTEGER REFERENCES dept(id));\nINSERT INTO dept VALUES (1, 'IT');\nINSERT INTO emp VALUES (10, 1);\nINSERT INTO emp VALUES (11, 99);\nSELECT COUNT(*) FROM emp;",
+  "output": "Error: FOREIGN KEY constraint failed\n1",
+  "source": "https://www.sqlite.org/foreignkeys.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What are super key, candidate key and alternate key?",
+  "answer": "A super key is any set of columns that uniquely identifies a row. A candidate key is a minimal super key (remove any column and it stops being unique). The candidate key you choose is the primary key; the remaining candidate keys are alternate keys."
+ },
+ {
+  "level": "Easy",
+  "q": "In an ER diagram, what is a weak entity?",
+  "answer": "A weak entity cannot be identified by its own attributes alone. It depends on an owner (strong) entity through an identifying relationship and has a partial key, for example Dependent of an Employee."
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between WHERE and HAVING?",
+  "answer": "WHERE filters rows before grouping. HAVING filters groups after GROUP BY, so it can use aggregates like COUNT or SUM.",
+  "code": "CREATE TABLE emp(name TEXT, dept TEXT, salary INT);\nINSERT INTO emp VALUES ('A','IT',50),('B','IT',70),('C','HR',40),('D','HR',30),('E','Ops',90);\nSELECT dept, SUM(salary) FROM emp WHERE salary > 35 GROUP BY dept HAVING COUNT(*) >= 1 ORDER BY dept;",
+  "output": "HR|40\nIT|120\nOps|90"
+ },
+ {
+  "level": "Medium",
+  "q": "Why does WHERE col = NULL return no rows?",
+  "answer": "NULL means unknown, so any comparison with NULL using = gives NULL (unknown), not true. Use IS NULL instead.",
+  "code": "CREATE TABLE t(bonus INT);\nINSERT INTO t VALUES (NULL),(NULL),(100);\nSELECT COUNT(*) FROM t WHERE bonus = NULL;\nSELECT COUNT(*) FROM t WHERE bonus IS NULL;",
+  "output": "0\n2",
+  "source": "https://www.sqlite.org/nulls.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between INNER JOIN and LEFT JOIN?",
+  "answer": "INNER JOIN returns only rows that match in both tables. LEFT JOIN returns every row of the left table, with NULLs where the right table has no match.",
+  "code": "CREATE TABLE dept(id INT, name TEXT);\nCREATE TABLE emp(name TEXT, dept_id INT);\nINSERT INTO dept VALUES (1,'IT'),(2,'HR');\nINSERT INTO emp VALUES ('A',1),('B',3);\nSELECT COUNT(*) FROM emp e JOIN dept d ON e.dept_id = d.id;\nSELECT e.name, d.name FROM emp e LEFT JOIN dept d ON e.dept_id = d.id ORDER BY e.name;",
+  "output": "1\nA|IT\nB|"
+ },
+ {
+  "level": "Medium",
+  "q": "What is a functional dependency?",
+  "answer": "X -> Y means that if two rows have the same value of X, they must have the same value of Y. Example: roll_no -> student_name. Normalization is based on functional dependencies."
+ },
+ {
+  "level": "Medium",
+  "q": "Explain 1NF, 2NF and 3NF in one line each.",
+  "answer": "1NF: every column holds atomic values, no repeating groups. 2NF: 1NF plus no partial dependency of a non key column on part of a composite key. 3NF: 2NF plus no transitive dependency (non key column depending on another non key column)."
+ },
+ {
+  "level": "Medium",
+  "q": "How is BCNF different from 3NF?",
+  "answer": "In BCNF, for every non trivial dependency X -> Y, X must be a super key. 3NF also allows X -> Y when Y is a prime attribute (part of some candidate key). So every BCNF table is in 3NF, but not every 3NF table is in BCNF."
+ },
+ {
+  "level": "Medium",
+  "q": "What are the ACID properties?",
+  "answer": "Atomicity: all or nothing. Consistency: a transaction moves the database from one valid state to another. Isolation: concurrent transactions do not see each other's partial work. Durability: once committed, changes survive a crash."
+ },
+ {
+  "level": "Medium",
+  "q": "What does ROLLBACK do inside a transaction? Show it.",
+  "answer": "ROLLBACK undoes every change made since BEGIN, so the data goes back to how it was before the transaction.",
+  "code": "CREATE TABLE acc(id INT, bal INT);\nINSERT INTO acc VALUES (1,500),(2,100);\nBEGIN;\nUPDATE acc SET bal = bal - 200 WHERE id = 1;\nUPDATE acc SET bal = bal + 200 WHERE id = 2;\nROLLBACK;\nSELECT id, bal FROM acc ORDER BY id;",
+  "output": "1|500\n2|100",
+  "source": "https://www.sqlite.org/lang_transaction.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is a SAVEPOINT?",
+  "answer": "A named point inside a transaction. ROLLBACK TO a savepoint undoes only the work after it, and the transaction stays open.",
+  "code": "CREATE TABLE t(x INT);\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT sp1;\nINSERT INTO t VALUES (2);\nROLLBACK TO sp1;\nCOMMIT;\nSELECT x FROM t;",
+  "output": "1",
+  "source": "https://www.sqlite.org/lang_transaction.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between a clustered and a non clustered index?",
+  "answer": "A clustered index decides the physical order of rows in the table, so a table can have only one. A non clustered index is a separate structure with keys and pointers to the rows, and a table can have many."
+ },
+ {
+  "level": "Medium",
+  "q": "Why do most databases use B+ trees for indexes?",
+  "answer": "B+ trees stay balanced, are shallow (high fan out), keep all keys in sorted leaf nodes linked together, so equality lookups and range queries like BETWEEN and ORDER BY are fast. B-tree is the default index type in PostgreSQL and supports <, <=, =, >=, > and BETWEEN.",
+  "source": "https://www.postgresql.org/docs/current/indexes-types.html"
+ },
+ {
+  "level": "Hard",
+  "q": "Can a query use an index for LIKE '%bar'?",
+  "answer": "Usually no. A B-tree index can help LIKE only when the pattern is anchored at the start, like 'foo%'. A leading wildcard means a full scan.",
+  "source": "https://www.postgresql.org/docs/current/indexes-types.html"
+ },
+ {
+  "level": "Hard",
+  "q": "Name the read problems (anomalies) and which isolation level stops each.",
+  "answer": "Dirty read is stopped from Read Committed up. Non repeatable read is stopped from Repeatable Read up. Phantom read and serialization anomaly are stopped only by Serializable in the SQL standard. In PostgreSQL, Read Uncommitted behaves like Read Committed, so dirty reads never happen there.",
+  "source": "https://www.postgresql.org/docs/current/transaction-iso.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What is two phase locking (2PL)?",
+  "answer": "Each transaction has a growing phase where it only acquires locks and a shrinking phase where it only releases them. This guarantees conflict serializable schedules. Strict 2PL holds exclusive locks until commit to avoid cascading rollbacks. 2PL can still cause deadlocks."
+ },
+ {
+  "level": "Hard",
+  "q": "What is a deadlock and how do databases handle it?",
+  "answer": "Two or more transactions each wait for a lock held by the other, so none can continue. Databases prevent it (lock ordering, wait die, wound wait), or detect it with a wait for graph and abort one transaction as the victim, or use timeouts."
+ },
+ {
+  "level": "Hard",
+  "q": "Find the second highest salary.",
+  "answer": "Take the maximum of the salaries that are lower than the maximum. DISTINCT plus LIMIT OFFSET also works.",
+  "code": "CREATE TABLE emp(name TEXT, salary INT);\nINSERT INTO emp VALUES ('A',50),('B',90),('C',90),('D',70);\nSELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp);\nSELECT DISTINCT salary FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 1;",
+  "output": "70\n70"
+ },
+ {
+  "level": "Hard",
+  "q": "What is write ahead logging (WAL) and why does it help recovery?",
+  "answer": "Changes are first written to a log on disk before the data pages are changed. After a crash the DBMS replays (redo) committed changes and undoes uncommitted ones from the log, which gives atomicity and durability. Checkpoints limit how much log must be replayed.",
+  "source": "https://www.postgresql.org/docs/current/wal-intro.html"
+ }
+]
