@@ -2,7 +2,7 @@
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
 // Remove an entry as soon as its link is dead. A passed lastDate moves to "Closed" by itself (isClosed). Update UPDATED on every change.
 
-export const UPDATED = "14 Dec 2026";
+export const UPDATED = "17 Dec 2026";
 
 export type Job = {
   company: string;
@@ -115,6 +115,9 @@ export const DRIVES: Job[] = [
 
 // Live fresher openings (0–2 yrs welcome). Naukri listings: open, then use "Apply on company site" when shown.
 export const FRESHER: Job[] = [
+  {company: "Google", role: "Customer and Partner Solutions Engineering Intern, Summer 2027", where: "Bengaluru", exp: "Students in their second-last year (BTech 3rd year, or 1st year of a 2-year Master's) · CS / Software / IS or related", status: "confirmed", note: "10-12 weeks between May and August 2027. Coding in Java, C/C++ or Python; SQL and frontend preferred. No last date on the page. Checked 17 Dec 2026.", url: "https://www.google.com/about/careers/applications/jobs/results/139460656104383174-customer-and-partner-solutions-engineering-intern/", via: "google.com/about/careers"},
+  {company: "Qualcomm", role: "Associate Engineer - CAD AI/ML (Job ID 3097154)", where: "Bengaluru", exp: "0-1 year · Bachelor's in CS / IT / AI / ML or related", status: "confirmed", note: "Strong Python, DSA, OOP, ML basics, SQL and Linux. No last date on the page. Checked 17 Dec 2026.", url: "https://careers.qualcomm.com/careers/job/446721332822", via: "careers.qualcomm.com"},
+  {company: "Siemens", role: "Jr Application Services Engineer (Job ID 532359)", where: "Bengaluru · office", exp: "Graduate, up to 1 year", posted: "16 Dec", status: "confirmed", note: "Finance automation role: basic Java, Python and JavaScript, plus basic accounting and the Redwood tool. Read the full list before applying. Checked 17 Dec 2026.", url: "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532359", via: "jobs.siemens.com"},
   {company: "Bank of America", role: "Software Engineer (Job ID 26045561)", where: "Mumbai · Gurugram · Hyderabad", exp: "Final year students, Class of 2027 only · BTech / B.E / M.Tech / M.E · freshers only", posted: "12 Dec", status: "confirmed", note: "CGPA 60% (6/10) or above, no pending backlogs. Checked 14 Dec 2026.", url: "https://careers.bankofamerica.com/en-us/job-detail/26045561/software-engineer-multiple-locations", via: "careers.bankofamerica.com"},
   {company: "Citi", role: "Application Development Programmer Analyst (Python Applications)", where: "Pune · Chennai · hybrid", exp: "0-2 years · Bachelor's in CS / Data Science / Engineering or related", posted: "10 Dec", status: "confirmed", note: "Python with NumPy / Pandas; GenAI or LLM project exposure preferred. Checked 14 Dec 2026.", url: "https://jobs.citi.com/job/-/-/287/104434843040", via: "jobs.citi.com"},
   {company: "HCLTech", role: "Analyst - Generative AI (Job ID 167242)", where: "Noida · Hyderabad · Chennai · Bangalore · Pune", exp: "Engineering degree, 0-3 years (fresh graduates included)", status: "confirmed", note: "Needs Python and AI/ML or LLM project work. Page heading says Analyst (Support & Operations). Checked 14 Dec 2026.", url: "https://careers.hcltech.com/job/Analyst-%28Support-%26-Operations%29/167242-en_US", via: "careers.hcltech.com"},
