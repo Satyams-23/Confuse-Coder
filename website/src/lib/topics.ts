@@ -55,6 +55,7 @@ const GUIDES: Record<string, string> = {
   "27_tcs_ion_nqt_december": "Exams & student offers", // test 25 Dec 2026: remove after that
   "33_google_ai_student_offer": "Exams & student offers", // ends 31 Dec 2026: remove after that
   "42_github_student_pack": "Exams & student offers",
+  "45_google_ai_studio_10_free_apps": "Use AI better",
 };
 
 type NoteKey = Pick<Note, "account" | "series" | "slug">;
