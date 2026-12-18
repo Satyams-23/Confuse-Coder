@@ -1,0 +1,171 @@
+[
+ {
+  "level": "Easy",
+  "q": "What is REST?",
+  "answer": "REST (Representational State Transfer) is an architectural style for web APIs, defined by Roy Fielding. Everything is a resource with its own URI, and clients work with representations of it (usually JSON) using standard HTTP methods.",
+  "source": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+ },
+ {
+  "level": "Easy",
+  "q": "What are the REST constraints?",
+  "answer": "Client-server, stateless, cacheable, uniform interface, layered system, and optional code on demand.",
+  "source": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+ },
+ {
+  "level": "Easy",
+  "q": "What does stateless mean in REST?",
+  "answer": "Each request carries all the information the server needs to understand it (for example the auth token). The server keeps no client session between requests, so any server instance can handle any request.",
+  "source": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+ },
+ {
+  "level": "Easy",
+  "q": "Name the common HTTP methods and what each does in a REST API.",
+  "answer": "GET reads, POST creates (or triggers an action), PUT replaces, PATCH partly updates, DELETE removes. HEAD is GET without a body, OPTIONS asks which methods are allowed.",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between 200, 201 and 204?",
+  "answer": "200 OK: success with a body. 201 Created: a new resource was made, usually after POST. 204 No Content: success with no body, common after DELETE or PUT.",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+ },
+ {
+  "level": "Easy",
+  "q": "How should you name REST endpoints?",
+  "answer": "Use plural nouns for resources and let the HTTP method be the verb: GET /users, GET /users/42, POST /users, GET /users/42/orders. Avoid verbs like /getUsers or /deleteUser."
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between path parameters and query parameters?",
+  "answer": "Path parameters identify a specific resource (/users/42). Query parameters filter, sort or page a collection (/users?role=admin&sort=name&page=2)."
+ },
+ {
+  "level": "Easy",
+  "q": "What do the Content-Type and Accept headers do?",
+  "answer": "Content-Type says the format of the body being sent (for example application/json). Accept tells the server which formats the client wants back. Together they drive content negotiation.",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation"
+ },
+ {
+  "level": "Medium",
+  "q": "What should a server return after a successful POST that creates a user?",
+  "answer": "201 Created, a Location header pointing to the new resource, and usually the created object in the body.",
+  "code": "import http from \"node:http\";\nconst users = [];\nconst server = http.createServer((req, res) => {\n  if (req.method === \"POST\" && req.url === \"/users\") {\n    const user = { id: users.length + 1, name: \"Asha\" };\n    users.push(user);\n    res.writeHead(201, { \"Content-Type\": \"application/json\", Location: `/users/${user.id}` });\n    return res.end(JSON.stringify(user));\n  }\n  res.writeHead(404).end();\n});\nserver.listen(3000, async () => {\n  const r = await fetch(\"http://localhost:3000/users\", { method: \"POST\" });\n  console.log(r.status, r.headers.get(\"location\"), await r.text());\n  server.close();\n});",
+  "output": "201 /users/1 {\"id\":1,\"name\":\"Asha\"}",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between PUT and PATCH?",
+  "answer": "PUT replaces the whole resource with the body you send, so missing fields are lost. PATCH changes only the fields you send. PUT is idempotent; PATCH is not guaranteed to be.",
+  "code": "let user = { id: 1, name: \"Asha\", city: \"Pune\" };\n// PUT replaces the whole resource with the body\nconst put = (body) => ({ id: user.id, ...body });\n// PATCH changes only the fields sent\nconst patch = (body) => ({ ...user, ...body });\nconsole.log(\"PUT  :\", JSON.stringify(put({ name: \"Ravi\" })));\nconsole.log(\"PATCH:\", JSON.stringify(patch({ name: \"Ravi\" })));",
+  "output": "PUT  : {\"id\":1,\"name\":\"Ravi\"}\nPATCH: {\"id\":1,\"name\":\"Ravi\",\"city\":\"Pune\"}",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+ },
+ {
+  "level": "Medium",
+  "q": "What are safe and idempotent methods?",
+  "answer": "Safe methods do not change server state: GET, HEAD, OPTIONS, TRACE. Idempotent means sending the same request many times has the same effect as sending it once: all safe methods plus PUT and DELETE. POST and PATCH are not guaranteed idempotent.",
+  "source": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+ },
+ {
+  "level": "Medium",
+  "q": "DELETE is idempotent, so why does the second call return 404?",
+  "answer": "Idempotency is about the effect on the server, not the response. After the first DELETE the user is gone; later calls change nothing more, even though the status changes from 204 to 404.",
+  "code": "import http from \"node:http\";\nconst users = new Map([[\"7\", { id: 7 }]]);\nconst server = http.createServer((req, res) => {\n  const id = req.url.split(\"/\")[2];\n  if (req.method === \"DELETE\") {\n    if (!users.has(id)) return res.writeHead(404).end();\n    users.delete(id);\n    return res.writeHead(204).end();\n  }\n});\nserver.listen(3000, async () => {\n  for (let i = 0; i < 3; i++) {\n    const r = await fetch(\"http://localhost:3000/users/7\", { method: \"DELETE\" });\n    console.log(r.status);\n  }\n  server.close();\n});",
+  "output": "204\n404\n404",
+  "source": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between 401 and 403?",
+  "answer": "401 Unauthorized really means unauthenticated: no valid credentials were sent. 403 Forbidden means the server knows who you are but you are not allowed to access the resource.",
+  "code": "import http from \"node:http\";\nconst TOKENS = { \"token-asha\": { name: \"Asha\", role: \"user\" } };\nconst server = http.createServer((req, res) => {\n  const auth = req.headers.authorization ?? \"\";\n  const user = TOKENS[auth.replace(\"Bearer \", \"\")];\n  if (!user) return res.writeHead(401, { \"WWW-Authenticate\": \"Bearer\" }).end();\n  if (user.role !== \"admin\") return res.writeHead(403).end();\n  res.writeHead(200).end(\"admin data\");\n});\nserver.listen(3000, async () => {\n  const a = await fetch(\"http://localhost:3000/admin\");\n  const b = await fetch(\"http://localhost:3000/admin\", { headers: { Authorization: \"Bearer token-asha\" } });\n  console.log(\"no token:\", a.status);\n  console.log(\"user token:\", b.status);\n  server.close();\n});",
+  "output": "no token: 401\nuser token: 403",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+ },
+ {
+  "level": "Medium",
+  "q": "When do you return 405 Method Not Allowed?",
+  "answer": "When the URL exists but does not support that method, for example DELETE on a read-only resource. Send an Allow header listing the methods that work.",
+  "code": "import http from \"node:http\";\nconst server = http.createServer((req, res) => {\n  if (req.method !== \"GET\") return res.writeHead(405, { Allow: \"GET\" }).end();\n  res.writeHead(200).end(\"ok\");\n});\nserver.listen(3000, async () => {\n  const r = await fetch(\"http://localhost:3000/reports\", { method: \"DELETE\" });\n  console.log(r.status, r.statusText, \"Allow:\", r.headers.get(\"allow\"));\n  server.close();\n});",
+  "output": "405 Method Not Allowed Allow: GET",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+ },
+ {
+  "level": "Medium",
+  "q": "How do you implement pagination in a REST API?",
+  "answer": "Accept page and limit (or offset and limit, or a cursor) as query parameters and return the page of data plus metadata such as total count or a next link. Cursor pagination stays stable when rows are added.",
+  "code": "import http from \"node:http\";\nconst items = Array.from({ length: 10 }, (_, i) => i + 1);\nconst server = http.createServer((req, res) => {\n  const url = new URL(req.url, \"http://localhost\");\n  const page = Number(url.searchParams.get(\"page\") ?? 1);\n  const limit = Number(url.searchParams.get(\"limit\") ?? 5);\n  const data = items.slice((page - 1) * limit, page * limit);\n  res.writeHead(200, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify({ page, limit, total: items.length, data }));\n});\nserver.listen(3000, async () => {\n  const r = await fetch(\"http://localhost:3000/items?page=2&limit=3\");\n  console.log(await r.text());\n  server.close();\n});",
+  "output": "{\"page\":2,\"limit\":3,\"total\":10,\"data\":[4,5,6]}"
+ },
+ {
+  "level": "Medium",
+  "q": "What is a good error response format for a REST API?",
+  "answer": "Use a consistent JSON shape. RFC 9457 Problem Details defines one: Content-Type application/problem+json with type, title, status, detail and instance fields.",
+  "code": "import http from \"node:http\";\nconst server = http.createServer((req, res) => {\n  res.writeHead(400, { \"Content-Type\": \"application/problem+json\" });\n  res.end(JSON.stringify({\n    type: \"https://example.com/probs/invalid-email\",\n    title: \"Invalid email\",\n    status: 400,\n    detail: \"email must contain @\",\n    instance: \"/users\"\n  }));\n});\nserver.listen(3000, async () => {\n  const r = await fetch(\"http://localhost:3000/users\", { method: \"POST\" });\n  console.log(r.status, r.headers.get(\"content-type\"));\n  console.log(await r.text());\n  server.close();\n});",
+  "output": "400 application/problem+json\n{\"type\":\"https://example.com/probs/invalid-email\",\"title\":\"Invalid email\",\"status\":400,\"detail\":\"email must contain @\",\"instance\":\"/users\"}",
+  "source": "https://www.rfc-editor.org/rfc/rfc9457.html"
+ },
+ {
+  "level": "Medium",
+  "q": "How is a REST API usually secured?",
+  "answer": "Always HTTPS, then authentication: API keys, or a Bearer token (often a JWT) in the Authorization header, usually issued through OAuth 2.0. Add authorization checks per resource, input validation and rate limiting.",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication"
+ },
+ {
+  "level": "Medium",
+  "q": "What are the common ways to version a REST API?",
+  "answer": "URI versioning (/v1/users), a custom header or media type versioning in the Accept header, or a query parameter (?version=1). URI versioning is the simplest and most common; the key goal is not breaking existing clients."
+ },
+ {
+  "level": "Hard",
+  "q": "How do ETag and If-None-Match save bandwidth?",
+  "answer": "The server sends an ETag with the response. Next time the client sends If-None-Match with that value. If nothing changed, the server replies 304 Not Modified with an empty body and the client uses its cached copy.",
+  "code": "import http from \"node:http\";\nconst etag = '\"v1\"';\nconst server = http.createServer((req, res) => {\n  if (req.headers[\"if-none-match\"] === etag) return res.writeHead(304, { ETag: etag }).end();\n  res.writeHead(200, { ETag: etag, \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify({ id: 1, title: \"REST\" }));\n});\nserver.listen(3000, async () => {\n  const a = await fetch(\"http://localhost:3000/posts/1\");\n  console.log(a.status, a.headers.get(\"etag\"));\n  const b = await fetch(\"http://localhost:3000/posts/1\", { headers: { \"If-None-Match\": '\"v1\"' } });\n  console.log(b.status, (await b.text()).length);\n  server.close();\n});",
+  "output": "200 \"v1\"\n304 0",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests"
+ },
+ {
+  "level": "Hard",
+  "q": "Two users edit the same record. How do you stop one from silently overwriting the other?",
+  "answer": "Optimistic locking with conditional requests: the client sends PUT with If-Match set to the ETag it read. If the resource changed since then, the server rejects it with 412 Precondition Failed and the client must reload.",
+  "code": "import http from \"node:http\";\nlet version = 2; // someone already updated it from v1 to v2\nconst server = http.createServer((req, res) => {\n  if (req.method === \"PUT\") {\n    if (req.headers[\"if-match\"] !== `\"v${version}\"`) return res.writeHead(412).end();\n    version++;\n    return res.writeHead(200, { ETag: `\"v${version}\"` }).end();\n  }\n});\nserver.listen(3000, async () => {\n  const stale = await fetch(\"http://localhost:3000/posts/1\", { method: \"PUT\", headers: { \"If-Match\": '\"v1\"' } });\n  console.log(\"stale:\", stale.status);\n  const fresh = await fetch(\"http://localhost:3000/posts/1\", { method: \"PUT\", headers: { \"If-Match\": '\"v2\"' } });\n  console.log(\"fresh:\", fresh.status, fresh.headers.get(\"etag\"));\n  server.close();\n});",
+  "output": "stale: 412\nfresh: 200 \"v3\"",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests"
+ },
+ {
+  "level": "Hard",
+  "q": "A payment POST times out and the client retries. How do you avoid charging twice?",
+  "answer": "Use an idempotency key: the client sends a unique Idempotency-Key header, the server stores the first result for that key and returns the same result on retries instead of creating a new order.",
+  "code": "import http from \"node:http\";\nconst seen = new Map(); // Idempotency-Key -> saved response\nlet orders = 0;\nconst server = http.createServer((req, res) => {\n  const key = req.headers[\"idempotency-key\"];\n  if (key && seen.has(key)) return res.writeHead(201).end(seen.get(key));\n  orders++;\n  const body = JSON.stringify({ orderId: orders });\n  if (key) seen.set(key, body);\n  res.writeHead(201).end(body);\n});\nserver.listen(3000, async () => {\n  for (let i = 0; i < 3; i++) {\n    const r = await fetch(\"http://localhost:3000/orders\", { method: \"POST\", headers: { \"Idempotency-Key\": \"abc-123\" } });\n    console.log(await r.text());\n  }\n  console.log(\"orders created:\", orders);\n  server.close();\n});",
+  "output": "{\"orderId\":1}\n{\"orderId\":1}\n{\"orderId\":1}\norders created: 1"
+ },
+ {
+  "level": "Hard",
+  "q": "What is a CORS preflight request?",
+  "answer": "Before some cross-origin requests (like PUT, DELETE or custom headers), the browser sends an OPTIONS request with Origin and Access-Control-Request-Method. The server answers with Access-Control-Allow-* headers saying what is allowed.",
+  "code": "import http from \"node:http\";\nconst server = http.createServer((req, res) => {\n  if (req.method === \"OPTIONS\") {\n    res.writeHead(204, {\n      \"Access-Control-Allow-Origin\": \"https://app.example.com\",\n      \"Access-Control-Allow-Methods\": \"GET, POST, PUT, DELETE\",\n      \"Access-Control-Allow-Headers\": \"Content-Type, Authorization\",\n      \"Access-Control-Max-Age\": \"600\"\n    });\n    return res.end();\n  }\n});\nserver.listen(3000, async () => {\n  const r = await fetch(\"http://localhost:3000/users\", {\n    method: \"OPTIONS\",\n    headers: { Origin: \"https://app.example.com\", \"Access-Control-Request-Method\": \"PUT\" }\n  });\n  console.log(r.status);\n  console.log(r.headers.get(\"access-control-allow-methods\"));\n  server.close();\n});",
+  "output": "204\nGET, POST, PUT, DELETE",
+  "source": "https://developer.mozilla.org/en-US/docs/Glossary/preflight_request"
+ },
+ {
+  "level": "Hard",
+  "q": "How do you implement rate limiting and tell the client when to retry?",
+  "answer": "Count requests per client (API key, user or IP) in a time window. Over the limit, return 429 Too Many Requests with a Retry-After header in seconds or as a date. Clients should back off, ideally with exponential backoff.",
+  "code": "import http from \"node:http\";\nlet count = 0;\nconst LIMIT = 2;\nconst server = http.createServer((req, res) => {\n  count++;\n  if (count > LIMIT) return res.writeHead(429, { \"Retry-After\": \"60\" }).end();\n  res.writeHead(200).end(\"ok\");\n});\nserver.listen(3000, async () => {\n  for (let i = 0; i < 3; i++) {\n    const r = await fetch(\"http://localhost:3000/search\");\n    console.log(r.status, r.headers.get(\"retry-after\"));\n  }\n  server.close();\n});",
+  "output": "200 null\n200 null\n429 60",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After"
+ },
+ {
+  "level": "Hard",
+  "q": "How do you handle a long running task, like generating a big report, in REST?",
+  "answer": "Return 202 Accepted at once with a job resource URL (for example Location: /jobs/91). The client polls GET /jobs/91 for status, or the server calls a webhook when done.",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+ },
+ {
+  "level": "Hard",
+  "q": "What is HATEOAS?",
+  "answer": "Hypermedia as the engine of application state, one of REST's uniform interface constraints. Responses include links to related actions and resources (for example a next page link or a cancel link), so clients follow links instead of hard-coding URLs.",
+  "source": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+ }
+]

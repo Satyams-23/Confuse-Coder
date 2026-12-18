@@ -1,0 +1,152 @@
+[
+ {
+  "area": "REST basics",
+  "items": [
+   "Resource",
+   "URI",
+   "Representation",
+   "Client server",
+   "Stateless",
+   "Cacheable",
+   "Layered system",
+   "Uniform interface",
+   "HATEOAS",
+   "Code on demand"
+  ]
+ },
+ {
+  "area": "HTTP methods",
+  "items": [
+   "GET",
+   "POST",
+   "PUT",
+   "PATCH",
+   "DELETE",
+   "HEAD",
+   "OPTIONS",
+   "Safe methods",
+   "Idempotent methods",
+   "Cacheable methods"
+  ]
+ },
+ {
+  "area": "Status codes",
+  "items": [
+   "200 OK",
+   "201 Created",
+   "204 No Content",
+   "301 Moved Permanently",
+   "304 Not Modified",
+   "400 Bad Request",
+   "401 Unauthorized",
+   "403 Forbidden",
+   "404 Not Found",
+   "500 Internal Server Error"
+  ]
+ },
+ {
+  "area": "URL design",
+  "items": [
+   "Plural nouns",
+   "No verbs in URLs",
+   "Resource IDs",
+   "Path parameters",
+   "Query parameters",
+   "Nested resources",
+   "Sub-resources",
+   "Collection endpoints",
+   "Singleton resources",
+   "Lowercase hyphenated paths"
+  ]
+ },
+ {
+  "area": "Headers and content",
+  "items": [
+   "Content-Type",
+   "Accept",
+   "Content negotiation",
+   "JSON payloads",
+   "MIME types",
+   "Location header",
+   "Authorization header",
+   "Content-Length",
+   "User-Agent",
+   "Custom headers"
+  ]
+ },
+ {
+  "area": "Request and response design",
+  "items": [
+   "Request body",
+   "Response envelope",
+   "Error format",
+   "Problem Details",
+   "Field validation",
+   "Pagination",
+   "Filtering",
+   "Sorting",
+   "Partial responses",
+   "Bulk operations"
+  ]
+ },
+ {
+  "area": "Auth and security",
+  "items": [
+   "HTTPS",
+   "API keys",
+   "Basic auth",
+   "Bearer tokens",
+   "JWT",
+   "OAuth 2.0",
+   "CORS",
+   "Preflight request",
+   "Input validation",
+   "Rate limiting"
+  ]
+ },
+ {
+  "area": "Caching and performance",
+  "items": [
+   "Cache-Control",
+   "ETag",
+   "If-None-Match",
+   "Last-Modified",
+   "Conditional requests",
+   "CDN caching",
+   "Compression",
+   "Connection keep-alive",
+   "Payload size",
+   "Response time"
+  ]
+ },
+ {
+  "area": "Versioning and docs",
+  "items": [
+   "URI versioning",
+   "Header versioning",
+   "Query versioning",
+   "Backward compatibility",
+   "Deprecation",
+   "OpenAPI",
+   "Swagger UI",
+   "API contracts",
+   "Changelogs",
+   "Postman collections"
+  ]
+ },
+ {
+  "area": "Reliability patterns",
+  "items": [
+   "Idempotency keys",
+   "Optimistic locking",
+   "409 Conflict",
+   "412 Precondition Failed",
+   "429 Too Many Requests",
+   "Retry-After",
+   "Exponential backoff",
+   "202 Accepted jobs",
+   "Webhooks",
+   "Long running operations"
+  ]
+ }
+]

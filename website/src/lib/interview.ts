@@ -1,3 +1,5 @@
+import rest from "@/content/interview/rest.json";
+import restConcepts from "@/content/interview/rest.concepts.json";
 import dbms from "@/content/interview/dbms.json";
 import dbmsConcepts from "@/content/interview/dbms.concepts.json";
 import oop from "@/content/interview/oop.json";
@@ -14,6 +16,7 @@ export type Topic = { slug: string; name: string; lang: string; questions: Quest
 
 /** Newest first. To add a topic: drop src/content/interview/<slug>.json and add one line here. */
 export const TOPICS: Topic[] = [
+  { slug: "rest", name: "REST API", lang: "Node.js 22", questions: rest, concepts: restConcepts },
   { slug: "dbms", name: "DBMS", lang: "SQLite 3.45", questions: dbms, concepts: dbmsConcepts },
   { slug: "oop", name: "OOP", lang: "Java 17 / Python 3", questions: oop, concepts: oopConcepts },
   { slug: "sql", name: "SQL", lang: "SQLite 3.45", questions: sql, concepts: sqlConcepts, setup: sqlSetup },
