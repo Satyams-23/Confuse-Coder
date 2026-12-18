@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { INSTAGRAM, YOUTUBE } from "@/lib/links";
+import { T } from "./T";
 
 export function Footer() {
   return (
@@ -7,7 +8,9 @@ export function Footer() {
       <div className="wrap foot-grid">
         <div>
           <div className="foot-brand">Confuse Coder</div>
-          <p className="foot-small">Coding se job tak, simple Hinglish mein.</p>
+          <p className="foot-small">
+            <T hi="Coding se job tak, simple Hinglish mein." en="From coding to your first job, explained simply." />
+          </p>
         </div>
         <div>
           <h4>Learn</h4>

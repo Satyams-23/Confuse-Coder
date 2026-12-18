@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { T } from "./T";
 import { useMemo, useState } from "react";
 import { matches, toWords } from "@/lib/match";
 import { groupsIn, TOPIC_NAME, type TopicId } from "@/lib/topics";
@@ -64,7 +65,7 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
 
       {active === "dsa" && !searching && !openGroup && (
         <p className="d-viz-link">
-          Algorithms ko chalte hue dekho: <Link href="/visualize">Visualizers →</Link>
+          <T hi="Algorithms ko chalte hue dekho:" en="Watch algorithms run:" /> <Link href="/visualize">Visualizers →</Link>
         </p>
       )}
 
@@ -124,7 +125,9 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
           ))}
         </div>
       )}
-      {!total && <p className="d-empty">Is topic pe abhi notes nahi hain. Kisi reel pe comment karke batao.</p>}
+      {!total && <p className="d-empty">
+          <T hi="Is topic pe abhi notes nahi hain. Kisi reel pe comment karke batao." en="No notes on this topic yet. Tell us in a reel's comments." />
+        </p>}
     </>
   );
 }

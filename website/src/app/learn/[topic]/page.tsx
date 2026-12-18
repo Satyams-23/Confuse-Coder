@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { OutputGame } from "@/components/OutputGame";
+import { T } from "@/components/T";
 import { Playground } from "@/components/Playground";
 import { Footer } from "@/components/Sections";
 import { getNotes, noteHref, type Note } from "@/lib/content";
@@ -64,7 +65,12 @@ export default async function TopicPage({ params }: Params) {
           <Link href="/">Home</Link> / <Link href="/notes">Learn</Link> / <span>{page.title}</span>
         </nav>
         <h1 className="d-h1">{page.title}</h1>
-        <p className="d-lead">{page.lead}</p>
+        <p className="d-lead">
+          <T hi={page.lead} en={page.leadEn} />
+        </p>
+        <p className="d-lang-note" data-l="en">
+          Notes are in Hinglish for now. English versions are on the way.
+        </p>
         <ListFilter placeholder={page.search} />
 
         {page.id === "dsa" && (
@@ -76,7 +82,7 @@ export default async function TopicPage({ params }: Params) {
               Playground
             </a>
             <a className="d-btn" href="#game">
-              Output batao
+              <T hi="Output batao" en="Guess the output" />
             </a>
           </div>
         )}

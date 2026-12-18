@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
+import { T } from "@/components/T";
 import { getNotes, noteHref } from "@/lib/content";
 import "../docs.css";
 
@@ -37,14 +38,19 @@ export default function RoadmapsPage() {
         </nav>
         <h1 className="d-h1">Career Roadmaps</h1>
         <p className="d-lead">
-          Ek role, ek page: kya seekhna hai, kis order mein, kahan se (free pehle), kaise practice karna hai, kaunse projects banane hain aur
-          interview ke liye kya taiyaar karna hai.
+          <T
+            hi="Ek role, ek page: kya seekhna hai, kis order mein, kahan se (free pehle), kaise practice karna hai, kaunse projects banane hain aur interview ke liye kya taiyaar karna hai."
+            en="One role, one page: what to learn, in what order, where from (free first), how to practise, which projects to build and what to prepare for the interview."
+          />
         </p>
         <ListFilter placeholder="Search: data, backend, cloud…" />
 
         <section className="d-group">
           <h2 className="d-group-h">
-            Roles <span>ek-ek karke aa rahe hain</span>
+            Roles{" "}
+            <span>
+              <T hi="ek-ek karke aa rahe hain" en="coming one by one" />
+            </span>
           </h2>
           <ul className="d-list">
             {ROLES.map((r) => {

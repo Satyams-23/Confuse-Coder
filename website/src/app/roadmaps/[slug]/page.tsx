@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { T } from "@/components/T";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { DownloadIcon, GithubIcon, PlayIcon } from "@/components/Icons";
@@ -49,8 +50,15 @@ export default async function RoadmapPage({ params }: Params) {
         <RoadmapView r={r} />
 
         <section className="d-box rm-reel">
-          <h2>Ye roadmap ek reel se hai</h2>
-          <p>Short version reel mein hai. Poora roadmap yahi page hai, bookmark kar lo.</p>
+          <h2>
+            <T hi="Ye roadmap ek reel se hai" en="This roadmap comes from a reel" />
+          </h2>
+          <p>
+            <T
+              hi="Short version reel mein hai. Poora roadmap yahi page hai, bookmark kar lo."
+              en="The short version is in the reel. The full roadmap is this page, so bookmark it."
+            />
+          </p>
           <div className="d-actions">
             <a className="d-btn primary" href={links.instagram} target="_blank" rel="noreferrer">
               <PlayIcon /> {links.direct.instagram ? "Watch on Instagram" : "@confuse__coder.dev"}

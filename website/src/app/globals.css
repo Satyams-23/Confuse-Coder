@@ -3,6 +3,12 @@
 /* ───────── Tokens ─────────
    cc  = @confuse__coder      → noir + orange glow (Gcore video, pin 5)
    dev = @confuse__coder.dev  → cream + yellow neo-brutal (B9, B2)          */
+/* language switch: see components/T.tsx */
+html:not([data-lang="en"]) [data-l="en"],
+html[data-lang="en"] [data-l="hi"] {
+  display: none !important;
+}
+
 :root,
 [data-theme="cc"] {
   --bg: #07080c;

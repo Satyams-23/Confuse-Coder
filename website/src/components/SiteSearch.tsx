@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { matches, toWords } from "@/lib/match";
+import { T } from "./T";
 
 /** t = title, k = kind shown on the right, x = extra words to match */
 export type SearchItem = { t: string; href: string; k: string; x?: string };
@@ -50,7 +51,11 @@ export function SiteSearch({
               </Link>
             </li>
           ))}
-          {!hits.length && <li className="h-nohit">Iske liye abhi kuch nahi mila. Koi chhota word try karo.</li>}
+          {!hits.length && (
+            <li className="h-nohit">
+              <T hi="Iske liye abhi kuch nahi mila. Koi chhota word try karo." en="Nothing found yet. Try a shorter word." />
+            </li>
+          )}
         </ul>
       )}
     </div>

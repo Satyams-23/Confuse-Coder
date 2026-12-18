@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
+import { T } from "@/components/T";
 import { getProjects } from "@/lib/content";
 import "../docs.css";
 
@@ -22,8 +23,10 @@ export default function ProjectsPage() {
         </nav>
         <h1 className="d-h1">Projects</h1>
         <p className="d-lead">
-          Har project ek reel ke concept pe bana hai. Boilerplate ready hai, tum sirf core function likhte ho. Tests turant batate hain: PASSED ya
-          FAILED.
+          <T
+            hi="Har project ek reel ke concept pe bana hai. Boilerplate ready hai, tum sirf core function likhte ho. Tests turant batate hain: PASSED ya FAILED."
+            en="Every project is built on one reel's concept. The boilerplate is ready; you write only the core function. Tests tell you right away: PASSED or FAILED."
+          />
         </p>
         <ListFilter placeholder="Search: BFS, RAG, Python…" />
         <div className="d-cards">

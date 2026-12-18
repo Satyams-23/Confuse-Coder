@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { marked } from "marked";
+import { T } from "@/components/T";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { DownloadIcon, GithubIcon, PlayIcon } from "@/components/Icons";
@@ -80,12 +81,19 @@ export default async function NotePage({ params }: Params) {
           <PrintButton />
         </div>
 
+        <p className="d-lang-note" data-l="en">
+          This note is in Hinglish for now. An English version is on the way.
+        </p>
         <article className="d-md" dangerouslySetInnerHTML={{ __html: before }} />
         {Viz && (
           <>
             <div className="v-intro">
-              <b>Khud chala ke dekho</b>
-              <Link href={`/visualize/${viz?.slug}`}>Full page pe kholo →</Link>
+              <b>
+                <T hi="Khud chala ke dekho" en="Run it yourself" />
+              </b>
+              <Link href={`/visualize/${viz?.slug}`}>
+                <T hi="Full page pe kholo" en="Open full page" /> →
+              </Link>
             </div>
             <Viz note={note.slug} />
           </>
@@ -93,11 +101,15 @@ export default async function NotePage({ params }: Params) {
         {after !== undefined && <article className="d-md" dangerouslySetInnerHTML={{ __html: after }} />}
 
         <section className="d-box">
-          <h2>Ye notes ek reel se hain</h2>
+          <h2>
+            <T hi="Ye notes ek reel se hain" en="These notes come from a reel" />
+          </h2>
           <p>
-            {links.direct.youtube || links.direct.instagram
-              ? "Pehle video dekho, phir yahan se revise karo."
-              : `Poori series ${handle} aur YouTube pe hai.`}
+            {links.direct.youtube || links.direct.instagram ? (
+              <T hi="Pehle video dekho, phir yahan se revise karo." en="Watch the video first, then revise from here." />
+            ) : (
+              <T hi={`Poori series ${handle} aur YouTube pe hai.`} en={`The full series is on ${handle} and YouTube.`} />
+            )}
           </p>
           <div className="d-actions">
             <a className="d-btn primary" href={links.instagram} target="_blank" rel="noreferrer">

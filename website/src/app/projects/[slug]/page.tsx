@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
+import { T } from "@/components/T";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { GithubIcon } from "@/components/Icons";
@@ -68,7 +69,9 @@ export default async function ProjectPage({ params }: Params) {
                   </a>
                 </div>
               ) : (
-                <p style={{ margin: 0, color: "var(--muted)" }}>Code jaldi GitHub pe aayega.</p>
+                <p style={{ margin: 0, color: "var(--muted)" }}>
+                  <T hi="Code jaldi GitHub pe aayega." en="The code is coming to GitHub soon." />
+                </p>
               )}
             </div>
             <div className="d-files-wrap">

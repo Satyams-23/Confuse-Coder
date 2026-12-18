@@ -86,10 +86,10 @@ export function groupsIn(names: string[]): string[] {
 }
 
 /** Topics with their own page at /learn/<id>. */
-export const LEARN_PAGES: { id: TopicId; title: string; lead: string; search: string }[] = [
-  { id: "dsa", title: "DSA", lead: "Recursion, graphs aur DP. Pehle notes padho, phir algorithm ko chalte hue dekho, phir khud try karo.", search: "Search: BFS, merge sort, DP…" },
-  { id: "ai-ml", title: "AI / ML", lead: "Machine kaise seekhti hai se lekar apna PDF chatbot banane tak. Order mein padho, har part pichle pe bana hai.", search: "Search: RAG, memory, Claude…" },
-  { id: "backend", title: "Backend", lead: "Woh cheezein jo real app ko chahiye: secrets, errors, validation, logging, login. Vibe coder ho toh yahin se shuru karo.", search: "Search: login, secrets, Redis…" },
+export const LEARN_PAGES: { id: TopicId; title: string; lead: string; leadEn: string; search: string }[] = [
+  { id: "dsa", title: "DSA", lead: "Recursion, graphs aur DP. Pehle notes padho, phir algorithm ko chalte hue dekho, phir khud try karo.", leadEn: "Recursion, graphs and DP. Read the notes, watch the algorithm run, then try it yourself.", search: "Search: BFS, merge sort, DP…" },
+  { id: "ai-ml", title: "AI / ML", lead: "Machine kaise seekhti hai se lekar apna PDF chatbot banane tak. Order mein padho, har part pichle pe bana hai.", leadEn: "From how a machine learns to building your own PDF chatbot. Read in order; each part builds on the last.", search: "Search: RAG, memory, Claude…" },
+  { id: "backend", title: "Backend", lead: "Woh cheezein jo real app ko chahiye: secrets, errors, validation, logging, login. Vibe coder ho toh yahin se shuru karo.", leadEn: "What a real app needs: secrets, errors, validation, logging, login. If you are a vibe coder, start here.", search: "Search: login, secrets, Redis…" },
 ];
 
 /** Lists already show the episode, so drop it from the title:

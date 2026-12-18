@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ListFilter } from "@/components/ListFilter";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
+import { T } from "@/components/T";
 import { CAREER_PAGES, DRIVES, EXPERIENCED, FRESHER, SEARCHES, UPDATED, isClosed, type Job } from "@/lib/jobs";
 import "../../docs.css";
 
@@ -83,8 +84,10 @@ export default function JobsPage() {
         </nav>
         <h1 className="d-h1">IT Jobs List</h1>
         <p className="d-lead">
-          Fresher aur experienced, dono ke liye. Drives ki last date, live openings aur official apply links ek jagah. Naye openings aate hi ye
-          page update hota hai.
+          <T
+            hi="Fresher aur experienced, dono ke liye. Drives ki last date, live openings aur official apply links ek jagah. Naye openings aate hi ye page update hota hai."
+            en="For freshers and experienced people. Drive deadlines, live openings and official apply links in one place. The page is updated as new openings come in."
+          />
         </p>
         <ListFilter placeholder="Search: company, city, role…" />
         <div className="d-meta" style={{ marginTop: 14 }}>
@@ -93,17 +96,37 @@ export default function JobsPage() {
         </div>
 
         <div className="d-box d-safe">
-          <h2>Apply karne se pehle</h2>
+          <h2>
+            <T hi="Apply karne se pehle" en="Before you apply" />
+          </h2>
           <p>
-            1. Apply sirf company ki official careers site pe karo. Naukri listing khule toh &ldquo;Apply on company site&rdquo; button use karo.
-            <br />
-            2. Koi bhi &ldquo;registration fee&rdquo; ya &ldquo;job guarantee&rdquo; ke paise maange toh wo scam hai. Asli company paise nahi leti.
+            <T
+              hi={
+                <>
+                  1. Apply sirf company ki official careers site pe karo. Naukri listing khule toh &ldquo;Apply on company site&rdquo; button use karo.
+                  <br />
+                  2. Koi bhi &ldquo;registration fee&rdquo; ya &ldquo;job guarantee&rdquo; ke paise maange toh wo scam hai. Asli company paise nahi
+                  leti.
+                </>
+              }
+              en={
+                <>
+                  1. Apply only on the company&rsquo;s official careers site. If a Naukri listing opens, use the &ldquo;Apply on company site&rdquo;
+                  button.
+                  <br />
+                  2. Anyone asking money for a &ldquo;registration fee&rdquo; or a &ldquo;job guarantee&rdquo; is a scam. Real companies never charge.
+                </>
+              }
+            />
           </p>
         </div>
 
         <section className="d-group">
           <h2 className="d-group-h">
-            1. Drives aur exams <span>freshers · last date wale</span>
+            <T hi="1. Drives aur exams" en="1. Drives and exams" />{" "}
+            <span>
+              <T hi="freshers · last date wale" en="freshers · with a last date" />
+            </span>
           </h2>
           <ul className="d-list">
             {open(DRIVES).map((j) => (
@@ -136,7 +159,10 @@ export default function JobsPage() {
 
         <section className="d-group">
           <h2 className="d-group-h">
-            4. Official career pages <span>hamesha fresh</span>
+            4. Official career pages{" "}
+            <span>
+              <T hi="hamesha fresh" en="always fresh" />
+            </span>
           </h2>
           <ul className="d-list">
             {CAREER_PAGES.map((c) => (
@@ -147,7 +173,10 @@ export default function JobsPage() {
 
         <section className="d-group">
           <h2 className="d-group-h">
-            5. Ready searches <span>filters already set · roz naye jobs</span>
+            5. Ready searches{" "}
+            <span>
+              <T hi="filters already set · roz naye jobs" en="filters already set · new jobs daily" />
+            </span>
           </h2>
           <ul className="d-list">
             {SEARCHES.map((c) => (
@@ -159,7 +188,10 @@ export default function JobsPage() {
         {closed.length > 0 && (
           <section className="d-group">
             <h2 className="d-group-h">
-              6. Closed <span>last date nikal gayi</span>
+              6. Closed{" "}
+              <span>
+                <T hi="last date nikal gayi" en="last date has passed" />
+              </span>
             </h2>
             <ul className="d-list">
               {closed.map((j) => (
@@ -170,8 +202,20 @@ export default function JobsPage() {
         )}
 
         <p className="d-job-foot">
-          Rolling = koi fixed last date nahi, role bharte hi band ho jaata hai, isliye jaldi apply karo. &ldquo;Reported&rdquo; = news mein aaya
-          hai, official page pe confirm karo. Saare links {UPDATED} ko check kiye gaye. Hum kisi company se jude nahi hain.
+          <T
+            hi={
+              <>
+                Rolling = koi fixed last date nahi, role bharte hi band ho jaata hai, isliye jaldi apply karo. &ldquo;Reported&rdquo; = news mein aaya
+                hai, official page pe confirm karo. Saare links {UPDATED} ko check kiye gaye. Hum kisi company se jude nahi hain.
+              </>
+            }
+            en={
+              <>
+                Rolling = no fixed last date; it closes once the role is filled, so apply early. &ldquo;Reported&rdquo; = it was in the news, so confirm
+                on the official page. All links were checked on {UPDATED}. We are not linked to any company.
+              </>
+            }
+          />
         </p>
       </main>
       <Footer />

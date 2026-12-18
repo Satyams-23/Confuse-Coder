@@ -809,3 +809,16 @@
     min-width: 0;
   }
 }
+
+/* shown only in English mode, on pages whose notes are still Hinglish */
+.d-lang-note {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--d-line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.d-lang-note[data-l="en"] {
+  display: block;
+}
