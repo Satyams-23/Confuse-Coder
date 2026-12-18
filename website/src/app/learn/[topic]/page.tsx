@@ -38,8 +38,8 @@ function NoteList({ name, notes }: { name: string; notes: Note[] }) {
             <Link href={noteHref(n)} className="d-row">
               <span className="d-ep">{rowLabel(n)}</span>
               <span>
-                <span className="d-row-title">{cleanTitle(n.title)}</span>
-                {n.excerpt && <span className="d-row-sub">{n.excerpt}</span>}
+                <span className="d-row-title">{n.en ? <T hi={cleanTitle(n.title)} en={cleanTitle(n.en.title)} /> : cleanTitle(n.title)}</span>
+                {n.excerpt && <span className="d-row-sub">{n.en ? <T hi={n.excerpt} en={n.en.excerpt} /> : n.excerpt}</span>}
               </span>
             </Link>
           </li>

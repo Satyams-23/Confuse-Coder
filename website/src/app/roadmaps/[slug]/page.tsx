@@ -47,7 +47,18 @@ export default async function RoadmapPage({ params }: Params) {
           <Link href="/">Home</Link> / <Link href="/roadmaps">Roadmaps</Link> / <span>{r.role}</span>
         </nav>
 
-        <RoadmapView r={r} />
+        {r.en ? (
+          <>
+            <div data-l="hi">
+              <RoadmapView r={r} />
+            </div>
+            <div data-l="en">
+              <RoadmapView r={r.en} lang="en" />
+            </div>
+          </>
+        ) : (
+          <RoadmapView r={r} />
+        )}
 
         <section className="d-box rm-reel">
           <h2>

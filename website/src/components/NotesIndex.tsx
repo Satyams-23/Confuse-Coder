@@ -13,6 +13,8 @@ export type NoteRow = {
   ep: string;
   title: string;
   excerpt: string;
+  titleEn?: string;
+  excerptEn?: string;
   group: string;
   keyword: string;
 };
@@ -27,7 +29,7 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
   const groups = useMemo(() => {
     const words = toWords(q);
     const list = notes.filter(
-      (n) => (active === "all" || n.topic === active) && matches(`${n.title} ${n.excerpt} ${n.keyword}`, words),
+      (n) => (active === "all" || n.topic === active) && matches(`${n.title} ${n.excerpt} ${n.titleEn ?? ""} ${n.excerptEn ?? ""} ${n.keyword}`, words),
     );
     return groupsIn(list.map((n) => n.group)).map((name) => {
       const rows = list.filter((n) => n.group === name);
@@ -86,8 +88,10 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
                   <Link href={n.href} className="d-row">
                     <span className="d-ep">{n.ep}</span>
                     <span>
-                      <span className="d-row-title">{n.title}</span>
-                      {n.excerpt && <span className="d-row-sub">{n.excerpt}</span>}
+                      <span className="d-row-title">{n.titleEn ? <T hi={n.title} en={n.titleEn} /> : n.title}</span>
+                      {n.excerpt && (
+                        <span className="d-row-sub">{n.excerptEn ? <T hi={n.excerpt} en={n.excerptEn} /> : n.excerpt}</span>
+                      )}
                     </span>
                     <span className="d-row-tag">Read →</span>
                   </Link>
@@ -113,7 +117,7 @@ export function NotesIndex({ notes }: { notes: NoteRow[] }) {
                   <li key={n.href}>
                     <Link href={n.href}>
                       <span className="d-ep">{n.ep}</span>
-                      <span className="d-season-t">{n.title}</span>
+                      <span className="d-season-t">{n.titleEn ? <T hi={n.title} en={n.titleEn} /> : n.title}</span>
                     </Link>
                   </li>
                 ))}

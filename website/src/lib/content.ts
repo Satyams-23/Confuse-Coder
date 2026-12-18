@@ -20,6 +20,8 @@ export type Note = {
   order: number;
   /** path relative to notes/<account>/ */
   file: string;
+  /** English twin (<file>.en.md), when it exists */
+  en?: { title: string; excerpt: string; file: string };
 };
 
 /** Reels whose DM keyword isn't "NOTES" (notes files no longer carry the "Comment X" line). */
@@ -83,7 +85,7 @@ export function getNotes(): Note[] {
     // root .md files + one level of season sub-folders (graphs/, aiml/); only NN_*.md files
     const series = ["", ...readDir(root).filter((d) => !d.includes(".") && fs.statSync(path.join(root, d)).isDirectory())];
     for (const sub of series) {
-      for (const f of readDir(path.join(root, sub)).filter((f) => /^\d+_.*\.md$/.test(f))) {
+      for (const f of readDir(path.join(root, sub)).filter((f) => /^\d+_.*\.md$/.test(f) && !f.endsWith(".en.md"))) {
         const file = sub ? `${sub}/${f}` : f;
         const raw = fs.readFileSync(path.join(root, file), "utf8");
         const lines = raw.split(/\r?\n/);
@@ -91,6 +93,14 @@ export function getNotes(): Note[] {
         const title = stripMd(h1.replace(/^#\s+/, "").replace(/\s*[:—–-]\s*Notes$/i, ""));
         const kw = raw.match(/[Cc]omment (?:keyword: )?\**"?([A-Z]{3,})"?/);
         const ep = parseInt(f, 10) || 0;
+        const enFile = file.replace(/\.md$/, ".en.md");
+        const enPath = path.join(root, enFile);
+        let en: Note["en"];
+        if (fs.existsSync(enPath)) {
+          const enLines = fs.readFileSync(enPath, "utf8").split(/\r?\n/);
+          const enH1 = enLines.find((l) => l.startsWith("# ")) ?? h1;
+          en = { title: stripMd(enH1.replace(/^#\s+/, "").replace(/\s*[:—–-]\s*Notes$/i, "")), excerpt: firstParagraph(enLines), file: enFile };
+        }
         notes.push({
           account,
           slug: (sub ? `${sub}-` : "") + f.replace(/\.md$/, ""),
@@ -101,6 +111,7 @@ export function getNotes(): Note[] {
           series: sub,
           order: (SERIES_RANK[sub] ?? 1) * 1000 + ep,
           file,
+          en,
         });
       }
     }
@@ -152,13 +163,13 @@ export function noteHref(n: Pick<Note, "account" | "slug">): string {
 }
 
 /** Full markdown of one notes file, or null if it doesn't exist. */
-export function getNote(seg: string, slug: string): (Note & { markdown: string }) | null {
+export function getNote(seg: string, slug: string): (Note & { markdown: string; markdownEn: string | null }) | null {
   const account = SEG_ACCOUNT[seg];
   if (!account || !/^[\w.-]+$/.test(slug)) return null;
   const note = getNotes().find((n) => n.account === account && n.slug === slug);
   if (!note) return null;
-  const markdown = fs.readFileSync(path.join(REEL_ROOT, "notes", account, note.file), "utf8");
-  return { ...note, markdown };
+  const read = (file: string) => fs.readFileSync(path.join(REEL_ROOT, "notes", account, file), "utf8");
+  return { ...note, markdown: read(note.file), markdownEn: note.en ? read(note.en.file) : null };
 }
 
 /* ───────── GitHub links (public repo only) ───────── */

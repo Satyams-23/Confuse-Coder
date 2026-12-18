@@ -34,6 +34,8 @@ export type Roadmap = {
   allInOne?: { title: string; html: string };
   extras: Extra[];
   topicCount: number;
+  /** English twin (NN_<role>.en.md), ids aligned with the Hinglish one so progress is shared */
+  en?: Roadmap;
 };
 
 const md = (s: string) => marked.parse(s.trim(), { async: false, gfm: true }) as string;
@@ -62,9 +64,9 @@ function splitBy(text: string, re: RegExp): { head: string; body: string }[] {
 }
 
 const KIND: [RegExp, FieldKind][] = [
-  [/^kya seekhna/i, "learn"],
-  [/^kyun/i, "why"],
-  [/^kitna deep/i, "depth"],
+  [/^(kya seekhna|what to learn)/i, "learn"],
+  [/^(kyun|why)/i, "why"],
+  [/^(kitna deep|how deep)/i, "depth"],
   [/^(video|docs|book|free|repo|certification|paid)/i, "resource"],
   [/^practice/i, "practice"],
   [/^mini project/i, "project"],
@@ -99,8 +101,8 @@ function parseTopic(name: string, body: string, stepN: number): Topic {
   };
 }
 
-function parse(file: string): Roadmap {
-  const raw = fs.readFileSync(path.join(ROOT, file), "utf8");
+function parse(file: string, source = file): Roadmap {
+  const raw = fs.readFileSync(path.join(ROOT, source), "utf8");
   const lines = raw.split(/\r?\n/);
   const title = (lines.find((l) => l.startsWith("# ")) ?? "").replace(/^#\s+/, "");
   const meta = lines.find((l) => /^\*@/.test(l)) ?? "";
@@ -178,7 +180,7 @@ function parse(file: string): Roadmap {
 
 export function getRoadmapFiles(): string[] {
   try {
-    return fs.readdirSync(ROOT).filter((f) => /^\d+_.*\.md$/.test(f));
+    return fs.readdirSync(ROOT).filter((f) => /^\d+_.*\.md$/.test(f) && !f.endsWith(".en.md"));
   } catch {
     return [];
   }
@@ -186,5 +188,15 @@ export function getRoadmapFiles(): string[] {
 
 export function getRoadmap(slug: string): Roadmap | null {
   const file = getRoadmapFiles().find((f) => roadmapSlug(f) === slug);
-  return file ? parse(file) : null;
+  if (!file) return null;
+  const r = parse(file);
+  const enFile = file.replace(/\.md$/, ".en.md");
+  if (fs.existsSync(path.join(ROOT, enFile))) {
+    const en = parse(file, enFile);
+    // same ids as the Hinglish version (by position), so "done" ticks and #step links work in both languages
+    en.steps.forEach((s, i) => s.items.forEach((t, j) => (t.id = r.steps[i]?.items[j]?.id ?? t.id)));
+    en.extras.forEach((x, i) => (x.id = r.extras[i]?.id ?? x.id));
+    r.en = en;
+  }
+  return r;
 }

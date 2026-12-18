@@ -21,6 +21,8 @@ export default function NotesPage() {
     ep: rowLabel(n),
     title: cleanTitle(n.title),
     excerpt: n.excerpt,
+    titleEn: n.en && cleanTitle(n.en.title),
+    excerptEn: n.en?.excerpt,
     group: groupOf(n) ?? "",
     keyword: n.keyword,
   }));

@@ -37,11 +37,24 @@ export default async function NotePage({ params }: Params) {
   if (note.series === "roadmaps") redirect(noteHref(note)); // roadmaps live on /roadmaps/<slug>
 
   // Notes files are our own markdown, so rendering their HTML is safe.
-  const html = marked.parse(note.markdown, { async: false, gfm: true }) as string;
+  const render = (md: string) => marked.parse(md, { async: false, gfm: true }) as string;
   // A live visualizer goes at the "<!-- viz -->" marker in the notes file, else after the article.
   const viz = vizForNote(note.slug);
   const Viz = viz && VIZ_COMPONENTS[viz.slug];
-  const [before, after] = Viz ? html.split(/<!--\s*viz\s*-->/) : [html];
+  const split = (html: string) => (Viz ? html.split(/<!--\s*viz\s*-->/) : [html]) as [string, string?];
+  const html = render(note.markdown);
+  const [before, after] = split(html);
+  const [beforeEn, afterEn] = note.markdownEn ? split(render(note.markdownEn)) : [null, undefined];
+  // Each part in both languages when the English file exists; CSS shows the one picked in the menu.
+  const Part = ({ hi, en }: { hi: string; en: string | null | undefined }) =>
+    en == null ? (
+      <article className="d-md" dangerouslySetInnerHTML={{ __html: hi }} />
+    ) : (
+      <>
+        <article className="d-md" data-l="hi" dangerouslySetInnerHTML={{ __html: hi }} />
+        <article className="d-md" data-l="en" lang="en" dangerouslySetInnerHTML={{ __html: en }} />
+      </>
+    );
   const links = videoLinks(note.account, note.slug);
   const isDev = note.account === "confuse_coder.dev";
   const handle = isDev ? "@confuse__coder.dev" : "@confuse__coder";
@@ -81,10 +94,12 @@ export default async function NotePage({ params }: Params) {
           <PrintButton />
         </div>
 
-        <p className="d-lang-note" data-l="en">
-          This note is in Hinglish for now. An English version is on the way.
-        </p>
-        <article className="d-md" dangerouslySetInnerHTML={{ __html: before }} />
+        {!note.markdownEn && (
+          <p className="d-lang-note" data-l="en">
+            This note is in Hinglish for now. An English version is on the way.
+          </p>
+        )}
+        <Part hi={before} en={beforeEn} />
         {Viz && (
           <>
             <div className="v-intro">
@@ -98,7 +113,7 @@ export default async function NotePage({ params }: Params) {
             <Viz note={note.slug} />
           </>
         )}
-        {after !== undefined && <article className="d-md" dangerouslySetInnerHTML={{ __html: after }} />}
+        {after !== undefined && <Part hi={after} en={afterEn} />}
 
         <section className="d-box">
           <h2>

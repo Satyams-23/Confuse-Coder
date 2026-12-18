@@ -61,7 +61,7 @@ export default function RoadmapsPage() {
                     <Link className="d-row d-road" href={noteHref(n)}>
                       <span>
                         <span className="d-row-title">{r.name}</span>
-                        <span className="d-row-sub">{n.excerpt}</span>
+                        <span className="d-row-sub">{n.en ? <T hi={n.excerpt} en={n.en.excerpt} /> : n.excerpt}</span>
                       </span>
                       <span className="d-row-tag d-road-live">Live</span>
                     </Link>

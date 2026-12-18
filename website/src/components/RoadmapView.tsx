@@ -19,6 +19,68 @@ const Check = () => (
   </svg>
 );
 
+const UI = {
+  hi: {
+    learn: "Kya seekhna",
+    from: "Kahan se padhna hai",
+    done: "Done",
+    markDone: "Mark done",
+    eyebrow: "Career roadmap",
+    steps: "steps",
+    topics: "topics",
+    free: "Free resources",
+    self: "Self-paced",
+    progress: "Your progress",
+    reset: "Reset",
+    start: "Step 1 se shuru karo",
+    cont: "Continue",
+    allSet: "Saare steps done. Ab projects aur interview prep pe focus karo.",
+    hint: "Progress sirf isi browser mein save hota hai.",
+    about: "Role samjho",
+    glance: "Roadmap ek nazar mein",
+    startCap: "Start",
+    seeTopics: "Topics dekho →",
+    jobReady: "Job-ready",
+    stepsH: "Steps",
+    kit: "Job-ready kit",
+    stepByStep: "Step by step",
+    expand: "Expand all",
+    collapse: "Collapse all",
+    stepsSub: "Step pe click karo, uske topics khulenge. Har topic: kya seekhna, kyun, kahan se, practice aur mini project.",
+    kitSub: "Padhai ke saath ye bhi: kaise padhna hai, practice, projects, interview aur job apply karna.",
+  },
+  en: {
+    learn: "What to learn",
+    from: "Where to learn it",
+    done: "Done",
+    markDone: "Mark done",
+    eyebrow: "Career roadmap",
+    steps: "steps",
+    topics: "topics",
+    free: "Free resources",
+    self: "Self-paced",
+    progress: "Your progress",
+    reset: "Reset",
+    start: "Start with Step 1",
+    cont: "Continue",
+    allSet: "All steps done. Now focus on projects and interview prep.",
+    hint: "Progress is saved only in this browser.",
+    about: "Understand the role",
+    glance: "The roadmap at a glance",
+    startCap: "Start",
+    seeTopics: "See topics →",
+    jobReady: "Job-ready",
+    stepsH: "Steps",
+    kit: "Job-ready kit",
+    stepByStep: "Step by step",
+    expand: "Expand all",
+    collapse: "Collapse all",
+    stepsSub: "Click a step to open its topics. Every topic: what to learn, why, where from, practice and a mini project.",
+    kitSub: "Alongside studying: how to study, practice, projects, interviews and applying for jobs.",
+  },
+};
+type UIText = (typeof UI)["hi"];
+
 const RES_LABEL: Record<string, string> = {
   video: "Video",
   docs: "Docs",
@@ -34,13 +96,23 @@ function useProgress(slug: string) {
   const key = `cc-roadmap:${slug}`;
   const [done, setDone] = useState<Set<string>>(new Set());
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(key);
-      if (raw) setDone(new Set(JSON.parse(raw) as string[]));
-    } catch {
-      /* private mode / blocked storage: progress just isn't saved */
-    }
+    const load = () => {
+      try {
+        const raw = localStorage.getItem(key);
+        setDone(new Set(raw ? (JSON.parse(raw) as string[]) : []));
+      } catch {
+        /* private mode / blocked storage: progress just isn't saved */
+      }
+    };
+    load();
+    // the page renders a Hinglish and an English copy of this view; keep their ticks in step
+    const onSync = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === key) load();
+    };
+    window.addEventListener("cc-roadmap", onSync);
+    return () => window.removeEventListener("cc-roadmap", onSync);
   }, [key]);
+  const sync = useCallback(() => queueMicrotask(() => window.dispatchEvent(new CustomEvent("cc-roadmap", { detail: key }))), [key]);
   const toggle = useCallback(
     (id: string) =>
       setDone((prev) => {
@@ -52,9 +124,10 @@ function useProgress(slug: string) {
         } catch {
           /* ignore */
         }
+        sync();
         return next;
       }),
-    [key],
+    [key, sync],
   );
   const reset = useCallback(() => {
     setDone(new Set());
@@ -63,23 +136,24 @@ function useProgress(slug: string) {
     } catch {
       /* ignore */
     }
-  }, [key]);
+    sync();
+  }, [key, sync]);
   return { done, toggle, reset };
 }
 
-function TopicCard({ t, done, onToggle }: { t: Topic; done: boolean; onToggle: () => void }) {
+function TopicCard({ t, done, onToggle, L, pre }: { t: Topic; done: boolean; onToggle: () => void; L: UIText; pre: string }) {
   return (
-    <article className={`rm-topic${done ? " done" : ""}`} id={t.id}>
+    <article className={`rm-topic${done ? " done" : ""}`} id={pre + t.id}>
       <header className="rm-topic-head">
         <h4>{t.name}</h4>
         <button type="button" className="rm-done" aria-pressed={done} onClick={onToggle}>
           <span className="rm-box">{done && <Check />}</span>
-          {done ? "Done" : "Mark done"}
+          {done ? L.done : L.markDone}
         </button>
       </header>
       {t.learn && (
         <div className="rm-learn">
-          <span className="rm-label">Kya seekhna</span>
+          <span className="rm-label">{L.learn}</span>
           <div className="rm-rich" dangerouslySetInnerHTML={{ __html: t.learn.html }} />
         </div>
       )}
@@ -95,7 +169,7 @@ function TopicCard({ t, done, onToggle }: { t: Topic; done: boolean; onToggle: (
       </div>
       {t.resources.length > 0 && (
         <div className="rm-res">
-          <span className="rm-label">Kahan se padhna hai</span>
+          <span className="rm-label">{L.from}</span>
           <ul>
             {t.resources.map((r) => (
               <li key={r.label}>
@@ -126,18 +200,22 @@ function StepPanel({
   onOpen,
   done,
   toggle,
+  L,
+  pre,
 }: {
   s: Step;
   open: boolean;
   onOpen: () => void;
   done: Set<string>;
   toggle: (id: string) => void;
+  L: UIText;
+  pre: string;
 }) {
   const count = s.items.filter((t) => done.has(t.id)).length;
   const complete = count === s.items.length && s.items.length > 0;
   return (
-    <section className={`rm-step${open ? " open" : ""}${complete ? " complete" : ""}`} id={s.id}>
-      <button type="button" className="rm-step-head" aria-expanded={open} aria-controls={`${s.id}-body`} onClick={onOpen}>
+    <section className={`rm-step${open ? " open" : ""}${complete ? " complete" : ""}`} id={pre + s.id}>
+      <button type="button" className="rm-step-head" aria-expanded={open} aria-controls={`${pre}${s.id}-body`} onClick={onOpen}>
         <span className="rm-num">{complete ? <Check /> : s.n}</span>
         <span className="rm-step-text">
           <span className="rm-step-title">{s.title}</span>
@@ -149,9 +227,9 @@ function StepPanel({
         <Chevron open={open} />
       </button>
       {open && (
-        <div className="rm-step-body" id={`${s.id}-body`}>
+        <div className="rm-step-body" id={`${pre}${s.id}-body`}>
           {s.items.map((t) => (
-            <TopicCard key={t.id} t={t} done={done.has(t.id)} onToggle={() => toggle(t.id)} />
+            <TopicCard key={t.id} t={t} done={done.has(t.id)} onToggle={() => toggle(t.id)} L={L} pre={pre} />
           ))}
         </div>
       )}
@@ -159,9 +237,9 @@ function StepPanel({
   );
 }
 
-function ExtraPanel({ x, open, onOpen, done, toggle }: { x: Extra; open: boolean; onOpen: () => void; done: Set<string>; toggle: (id: string) => void }) {
+function ExtraPanel({ x, open, onOpen, done, toggle, pre }: { x: Extra; open: boolean; onOpen: () => void; done: Set<string>; toggle: (id: string) => void; pre: string }) {
   return (
-    <section className={`rm-extra${open ? " open" : ""}`} id={x.id}>
+    <section className={`rm-extra${open ? " open" : ""}`} id={pre + x.id}>
       <button type="button" className="rm-extra-head" aria-expanded={open} onClick={onOpen}>
         <span>{x.title}</span>
         {x.checklist && (
@@ -194,7 +272,10 @@ function ExtraPanel({ x, open, onOpen, done, toggle }: { x: Extra; open: boolean
   );
 }
 
-export function RoadmapView({ r }: { r: Roadmap }) {
+export function RoadmapView({ r, lang = "hi" }: { r: Roadmap; lang?: "hi" | "en" }) {
+  const L = UI[lang];
+  // the English copy sits on the same page as the Hinglish one, so its DOM ids get a prefix
+  const pre = lang === "en" ? "en-" : "";
   const { done, toggle, reset } = useProgress(r.slug);
   const [openSteps, setOpenSteps] = useState<Set<string>>(new Set());
   const [openExtras, setOpenExtras] = useState<Set<string>>(new Set());
@@ -214,9 +295,9 @@ export function RoadmapView({ r }: { r: Roadmap }) {
 
   const goTo = useCallback((id: string) => {
     setOpenSteps((p) => new Set(p).add(id));
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => document.getElementById(pre + id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
     history.replaceState(null, "", `#${id}`);
-  }, []);
+  }, [pre]);
 
   // open the step / kit section named in the URL hash (shared links)
   useEffect(() => {
@@ -226,12 +307,14 @@ export function RoadmapView({ r }: { r: Roadmap }) {
       if (h.startsWith("step-")) setOpenSteps((p) => new Set(p).add(h));
       else if (r.extras.some((x) => x.id === h)) setOpenExtras((p) => new Set(p).add(h));
       else return;
-      requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView({ block: "start" }));
+      // only the copy in the visible language scrolls
+      const el = document.getElementById(pre + h);
+      if (el && el.offsetParent !== null) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
     };
     open();
     window.addEventListener("hashchange", open);
     return () => window.removeEventListener("hashchange", open);
-  }, [r.extras]);
+  }, [r.extras, pre]);
 
   const allOpen = openSteps.size === r.steps.length;
 
@@ -239,29 +322,29 @@ export function RoadmapView({ r }: { r: Roadmap }) {
     <div className="rm">
       {/* ---------- hero ---------- */}
       <header className="rm-hero">
-        <p className="rm-eyebrow">Career roadmap {String(r.ep).padStart(2, "0")}</p>
+        <p className="rm-eyebrow">{L.eyebrow} {String(r.ep).padStart(2, "0")}</p>
         <h1 className="rm-h1">{r.role}</h1>
         <div className="rm-hero-text">
         <p className="rm-lead">{r.lead}</p>
         <ul className="rm-facts">
           <li>
-            <b>{r.steps.length}</b> steps
+            <b>{r.steps.length}</b> {L.steps}
           </li>
           <li>
-            <b>{r.topicCount}</b> topics
+            <b>{r.topicCount}</b> {L.topics}
           </li>
-          <li>Free resources</li>
-          <li>Self-paced</li>
+          <li>{L.free}</li>
+          <li>{L.self}</li>
         </ul>
         </div>
         <div className="rm-progress" aria-label="Your progress">
           <div className="rm-progress-top">
             <span>
-              Your progress: <b>{doneTopics}</b> / {allTopicIds.length} topics
+              {L.progress}: <b>{doneTopics}</b> / {allTopicIds.length} topics
             </span>
             {doneTopics > 0 && (
               <button type="button" className="rm-link" onClick={reset}>
-                Reset
+                {L.reset}
               </button>
             )}
           </div>
@@ -271,20 +354,20 @@ export function RoadmapView({ r }: { r: Roadmap }) {
           <div className="rm-progress-cta">
             {nextStep ? (
               <button type="button" className="d-btn primary" onClick={() => goTo(nextStep.id)}>
-                {doneTopics === 0 ? "Step 1 se shuru karo" : `Continue: Step ${nextStep.n} · ${nextStep.title}`}
+                {doneTopics === 0 ? L.start : `${L.cont}: Step ${nextStep.n} · ${nextStep.title}`}
               </button>
             ) : (
-              <span className="rm-allset">Saare steps done. Ab projects aur interview prep pe focus karo.</span>
+              <span className="rm-allset">{L.allSet}</span>
             )}
-            <span className="rm-hint">Progress sirf isi browser mein save hota hai.</span>
+            <span className="rm-hint">{L.hint}</span>
           </div>
         </div>
       </header>
 
       {/* ---------- about the role ---------- */}
-      <section className="rm-block" aria-labelledby="rm-about">
-        <h2 className="rm-h2" id="rm-about">
-          Role samjho
+      <section className="rm-block" aria-labelledby={`${pre}rm-about`}>
+        <h2 className="rm-h2" id={`${pre}rm-about`}>
+          {L.about}
         </h2>
         <div className="rm-tabs" role="tablist">
           {r.about.map((a, i) => (
@@ -297,13 +380,13 @@ export function RoadmapView({ r }: { r: Roadmap }) {
       </section>
 
       {/* ---------- timeline ---------- */}
-      <section className="rm-block" aria-labelledby="rm-glance">
-        <h2 className="rm-h2" id="rm-glance">
-          Roadmap ek nazar mein
+      <section className="rm-block" aria-labelledby={`${pre}rm-glance`}>
+        <h2 className="rm-h2" id={`${pre}rm-glance`}>
+          {L.glance}
         </h2>
         <p className="rm-sub" dangerouslySetInnerHTML={{ __html: r.glanceIntro }} />
         <ol className="rm-timeline">
-          <li className="rm-tl-cap">Start</li>
+          <li className="rm-tl-cap">{L.startCap}</li>
           {r.steps.map((s) => {
             const c = s.items.filter((t) => done.has(t.id)).length;
             const complete = c === s.items.length;
@@ -317,20 +400,20 @@ export function RoadmapView({ r }: { r: Roadmap }) {
                       <span key={t}>{t}</span>
                     ))}
                   </span>
-                  <span className="rm-tl-open">Topics dekho →</span>
+                  <span className="rm-tl-open">{L.seeTopics}</span>
                 </button>
               </li>
             );
           })}
-          <li className="rm-tl-cap end">Job-ready</li>
+          <li className="rm-tl-cap end">{L.jobReady}</li>
         </ol>
         <div className="rm-note d-md" dangerouslySetInnerHTML={{ __html: r.glanceAfter }} />
       </section>
 
       {/* ---------- steps + side nav ---------- */}
-      <div className="rm-layout" id="steps">
+      <div className="rm-layout" id={`${pre}steps`}>
         <aside className="rm-side" aria-label="Steps">
-          <p className="rm-side-h">Steps</p>
+          <p className="rm-side-h">{L.stepsH}</p>
           <ol>
             {r.steps.map((s) => {
               const complete = s.items.every((t) => done.has(t.id));
@@ -344,7 +427,7 @@ export function RoadmapView({ r }: { r: Roadmap }) {
               );
             })}
           </ol>
-          <p className="rm-side-h">Job-ready kit</p>
+          <p className="rm-side-h">{L.kit}</p>
           <ol>
             {r.extras.map((x) => (
               <li key={x.id}>
@@ -361,15 +444,15 @@ export function RoadmapView({ r }: { r: Roadmap }) {
 
         <div className="rm-main">
           <div className="rm-block-head">
-            <h2 className="rm-h2">Step by step</h2>
+            <h2 className="rm-h2">{L.stepByStep}</h2>
             <button type="button" className="rm-link" onClick={() => setOpenSteps(allOpen ? new Set() : new Set(r.steps.map((s) => s.id)))}>
-              {allOpen ? "Collapse all" : "Expand all"}
+              {allOpen ? L.collapse : L.expand}
             </button>
           </div>
-          <p className="rm-sub">Step pe click karo, uske topics khulenge. Har topic: kya seekhna, kyun, kahan se, practice aur mini project.</p>
+          <p className="rm-sub">{L.stepsSub}</p>
           <div className="rm-steps">
             {r.steps.map((s) => (
-              <StepPanel key={s.id} s={s} open={openSteps.has(s.id)} onOpen={() => setOpenSteps((p) => flip(p, s.id))} done={done} toggle={toggle} />
+              <StepPanel key={s.id} s={s} open={openSteps.has(s.id)} onOpen={() => setOpenSteps((p) => flip(p, s.id))} done={done} toggle={toggle} L={L} pre={pre} />
             ))}
           </div>
 
@@ -381,12 +464,12 @@ export function RoadmapView({ r }: { r: Roadmap }) {
           )}
 
           <div className="rm-block-head" style={{ marginTop: 56 }}>
-            <h2 className="rm-h2">Job-ready kit</h2>
+            <h2 className="rm-h2">{L.kit}</h2>
           </div>
-          <p className="rm-sub">Padhai ke saath ye bhi: kaise padhna hai, practice, projects, interview aur job apply karna.</p>
+          <p className="rm-sub">{L.kitSub}</p>
           <div className="rm-extras">
             {r.extras.map((x) => (
-              <ExtraPanel key={x.id} x={x} open={openExtras.has(x.id)} onOpen={() => setOpenExtras((p) => flip(p, x.id))} done={done} toggle={toggle} />
+              <ExtraPanel key={x.id} x={x} open={openExtras.has(x.id)} onOpen={() => setOpenExtras((p) => flip(p, x.id))} done={done} toggle={toggle} pre={pre} />
             ))}
           </div>
         </div>
