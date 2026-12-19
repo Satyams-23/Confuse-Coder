@@ -2,7 +2,7 @@
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
 // Remove an entry as soon as its link is dead. A passed lastDate moves to "Closed" by itself (isClosed). Update UPDATED on every change.
 
-export const UPDATED = "17 Dec 2026";
+export const UPDATED = "19 Dec 2026";
 
 export type Job = {
   company: string;
@@ -115,6 +115,9 @@ export const DRIVES: Job[] = [
 
 // Live fresher openings (0–2 yrs welcome). Naukri listings: open, then use "Apply on company site" when shown.
 export const FRESHER: Job[] = [
+  {company: "Amazon", role: "SDE I Intern, University Talent Acquisition (Job ID 10627794)", where: "Bengaluru · Hyderabad · New Delhi · Pune · Chennai", exp: "Graduating in 2028 · enrolled in a Bachelor's or Master's in CS / CE or related", posted: "14 Dec", status: "confirmed", note: "Full-time, 24-26 weeks, starting July to December 2027. Needs a declaration of availability from your university. No last date on the page. Checked 19 Dec 2026.", url: "https://www.amazon.jobs/en/jobs/10627794/sde-i-intern-amazon-university-talent-acquisition", via: "amazon.jobs"},
+  {company: "Academian", role: "Trainee Software Engineer", where: "Pune", exp: "Freshers, 0-1 year · BE / BTech / BCA / MCA in CS, IT or related", status: "confirmed", note: "Basics of Java, JavaScript or Python, plus HTML/CSS, SQL databases, REST APIs and Git. Internships or personal projects preferred. No last date on the page. Checked 19 Dec 2026.", url: "https://academian.keka.com/careers/jobdetails/174397", via: "academian.keka.com (official)"},
+  {company: "Ingersoll Rand", role: "Cybersecurity Engineer (Req ID 21813)", where: "Bengaluru", exp: "0-3 years · BE / BTech in CS, IT, Electronics or equivalent", status: "confirmed", note: "Structured training for up to six months, then an assessment. Hands-on practice like TryHackMe is an added advantage. No last date on the page. Checked 19 Dec 2026.", url: "https://careers.irco.com/job/Bangalore-Cybersecurity-Engineer-KA-560-029/1456709800/", via: "careers.irco.com"},
   {company: "Google", role: "Customer and Partner Solutions Engineering Intern, Summer 2027", where: "Bengaluru", exp: "Students in their second-last year (BTech 3rd year, or 1st year of a 2-year Master's) · CS / Software / IS or related", status: "confirmed", note: "10-12 weeks between May and August 2027. Coding in Java, C/C++ or Python; SQL and frontend preferred. No last date on the page. Checked 17 Dec 2026.", url: "https://www.google.com/about/careers/applications/jobs/results/139460656104383174-customer-and-partner-solutions-engineering-intern/", via: "google.com/about/careers"},
   {company: "Qualcomm", role: "Associate Engineer - CAD AI/ML (Job ID 3097154)", where: "Bengaluru", exp: "0-1 year · Bachelor's in CS / IT / AI / ML or related", status: "confirmed", note: "Strong Python, DSA, OOP, ML basics, SQL and Linux. No last date on the page. Checked 17 Dec 2026.", url: "https://careers.qualcomm.com/careers/job/446721332822", via: "careers.qualcomm.com"},
   {company: "Siemens", role: "Jr Application Services Engineer (Job ID 532359)", where: "Bengaluru · office", exp: "Graduate, up to 1 year", posted: "16 Dec", status: "confirmed", note: "Finance automation role: basic Java, Python and JavaScript, plus basic accounting and the Redwood tool. Read the full list before applying. Checked 17 Dec 2026.", url: "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532359", via: "jobs.siemens.com"},
