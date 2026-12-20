@@ -418,6 +418,28 @@
   font-size: 13.5px;
   color: inherit;
 }
+/* A prompt to paste into an AI: wraps on phones, with a Copy button on top */
+.d-md .d-prompt pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+.d-prompt button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #f4f4ef;
+  color: #08090c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media print {
+  .d-prompt button {
+    display: none;
+  }
+}
 .d-md table {
   width: 100%;
   border-collapse: collapse;

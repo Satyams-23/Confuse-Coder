@@ -6,6 +6,7 @@ import { T } from "@/components/T";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { DownloadIcon, GithubIcon, PlayIcon } from "@/components/Icons";
+import { CopyPrompt } from "@/components/CopyPrompt";
 import { PrintButton } from "@/components/PrintButton";
 import { ACCOUNT_SEG, epLabel, getNote, getNotes, noteGithub, noteHref } from "@/lib/content";
 import { cleanTitle, groupOf, LEARN_PAGES, TOPIC_NAME, topicOf } from "@/lib/topics";
@@ -37,7 +38,12 @@ export default async function NotePage({ params }: Params) {
   if (note.series === "roadmaps") redirect(noteHref(note)); // roadmaps live on /roadmaps/<slug>
 
   // Notes files are our own markdown, so rendering their HTML is safe.
-  const render = (md: string) => marked.parse(md, { async: false, gfm: true }) as string;
+  // A ```prompt box wraps on phones and gets a Copy button.
+  const render = (md: string) =>
+    (marked.parse(md, { async: false, gfm: true }) as string).replace(
+      /<pre><code class="language-prompt">[\s\S]*?<\/pre>/g,
+      (box) => `<div class="d-prompt"><button type="button" data-copy aria-live="polite">Copy prompt</button>${box}</div>`,
+    );
   // A live visualizer goes at the "<!-- viz -->" marker in the notes file, else after the article.
   const viz = vizForNote(note.slug);
   const Viz = viz && VIZ_COMPONENTS[viz.slug];
@@ -100,6 +106,7 @@ export default async function NotePage({ params }: Params) {
           </p>
         )}
         <Part hi={before} en={beforeEn} />
+        {html.includes("data-copy") && <CopyPrompt />}
         {Viz && (
           <>
             <div className="v-intro">
