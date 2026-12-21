@@ -1,0 +1,152 @@
+[
+ {
+  "area": "REACT BASICS",
+  "items": [
+   "What is React",
+   "Components",
+   "JSX",
+   "Virtual DOM",
+   "Reconciliation",
+   "React DOM",
+   "createRoot",
+   "Fragments",
+   "Strict Mode",
+   "Keeping components pure"
+  ]
+ },
+ {
+  "area": "PROPS AND RENDERING",
+  "items": [
+   "Props",
+   "Children prop",
+   "Default prop values",
+   "Conditional rendering",
+   "Rendering lists",
+   "Keys",
+   "One-way data flow",
+   "Prop drilling",
+   "Spread props",
+   "Component composition"
+  ]
+ },
+ {
+  "area": "EVENTS AND STATE",
+  "items": [
+   "Event handlers",
+   "Synthetic events",
+   "useState",
+   "State as snapshot",
+   "Batching",
+   "Updater functions",
+   "Objects in state",
+   "Arrays in state",
+   "Immutability",
+   "Render and commit"
+  ]
+ },
+ {
+  "area": "FORMS",
+  "items": [
+   "Controlled inputs",
+   "Uncontrolled inputs",
+   "onChange handling",
+   "Form submission",
+   "preventDefault",
+   "Checkbox and select",
+   "Form actions",
+   "useActionState",
+   "useFormStatus",
+   "Input validation"
+  ]
+ },
+ {
+  "area": "MANAGING STATE",
+  "items": [
+   "Lifting state up",
+   "Derived state",
+   "State structure",
+   "Preserving state",
+   "Resetting with key",
+   "useReducer",
+   "Reducer actions",
+   "Context API",
+   "useContext",
+   "Reducer plus context"
+  ]
+ },
+ {
+  "area": "REFS AND EFFECTS",
+  "items": [
+   "useRef",
+   "DOM refs",
+   "ref as prop",
+   "useImperativeHandle",
+   "useEffect",
+   "Dependency array",
+   "Cleanup function",
+   "useLayoutEffect",
+   "useEffectEvent",
+   "Avoiding unnecessary Effects"
+  ]
+ },
+ {
+  "area": "HOOKS IN DEPTH",
+  "items": [
+   "Rules of Hooks",
+   "Custom Hooks",
+   "use prefix naming",
+   "Sharing logic",
+   "useId",
+   "useSyncExternalStore",
+   "useDebugValue",
+   "use API",
+   "Hooks lint rules",
+   "Stale closures"
+  ]
+ },
+ {
+  "area": "PERFORMANCE",
+  "items": [
+   "memo",
+   "useMemo",
+   "useCallback",
+   "React Compiler",
+   "lazy",
+   "Code splitting",
+   "useTransition",
+   "useDeferredValue",
+   "Profiler",
+   "Avoiding re-renders"
+  ]
+ },
+ {
+  "area": "DATA AND ERRORS",
+  "items": [
+   "Fetching in Effects",
+   "Loading states",
+   "Race conditions",
+   "AbortController",
+   "Error boundaries",
+   "Suspense",
+   "use with promises",
+   "useOptimistic",
+   "Client-side caching",
+   "Retry on error"
+  ]
+ },
+ {
+  "area": "MODERN REACT",
+  "items": [
+   "Vite setup",
+   "Next.js framework",
+   "Server Components",
+   "Server Functions",
+   "use client directive",
+   "Hydration",
+   "Activity component",
+   "React DevTools",
+   "TypeScript with React",
+   "Testing Library"
+  ]
+ }
+]

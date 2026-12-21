@@ -1,0 +1,178 @@
+[
+ {
+  "level": "Easy",
+  "q": "What is React and why do companies use it?",
+  "answer": "React is a JavaScript library for building user interfaces out of components. You describe what the UI should look like for the current data, and React updates the DOM for you when that data changes. Reusable components and a huge ecosystem make big apps easier to build and maintain.",
+  "source": "https://react.dev/learn"
+ },
+ {
+  "level": "Easy",
+  "q": "What is JSX? Is it HTML?",
+  "answer": "JSX is a syntax extension that lets you write HTML-like markup inside JavaScript. It is not HTML: it compiles to JavaScript function calls, attributes use camelCase (className instead of class), and you put any JS expression inside curly braces.",
+  "code": "import { renderToStaticMarkup } from 'react-dom/server';\n\nconst name = 'fresher';\nconst el = <h1 className=\"title\">Hello, {name.toUpperCase()}!</h1>;\nconsole.log(renderToStaticMarkup(el));",
+  "output": "<h1 class=\"title\">Hello, FRESHER!</h1>",
+  "source": "https://react.dev/learn/writing-markup-with-jsx"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between props and state?",
+  "answer": "Props are inputs a parent passes to a child; the child must treat them as read-only. State is a component's own memory that changes over time, updated with a setter like setCount, and changing it re-renders the component.",
+  "source": "https://react.dev/learn/passing-props-to-a-component"
+ },
+ {
+  "level": "Easy",
+  "q": "Why does React need a key when rendering a list?",
+  "answer": "A key tells React which array item each component belongs to, so it can keep the right state and DOM when items are added, removed or reordered. Keys must be stable and unique among siblings, like a database id. Using the array index can cause bugs when the order changes.",
+  "source": "https://react.dev/learn/rendering-lists"
+ },
+ {
+  "level": "Easy",
+  "q": "What does this component show when count is 0?",
+  "answer": "It shows 0 on the screen. With &&, if the left side is 0 the whole expression is 0, and React renders the number 0. Use count > 0 && ... or a ternary instead.",
+  "code": "import { renderToStaticMarkup } from 'react-dom/server';\n\nfunction Cart({ count }) {\n  return <div>{count && <p>{count} items</p>}</div>;\n}\nconsole.log(renderToStaticMarkup(<Cart count={0} />));\nconsole.log(renderToStaticMarkup(<Cart count={2} />));",
+  "output": "<div>0</div>\n<div><p>2 items</p></div>",
+  "source": "https://react.dev/learn/conditional-rendering"
+ },
+ {
+  "level": "Easy",
+  "q": "What is a Fragment and when do you use it?",
+  "answer": "A Fragment, written <>...</>, groups several elements without adding an extra DOM node. A component must return one root, so Fragments let you return siblings without a wrapper div. Use <Fragment key={id}> when you need a key in a list.",
+  "source": "https://react.dev/reference/react/Fragment"
+ },
+ {
+  "level": "Easy",
+  "q": "What is wrong with onClick={handleClick()}?",
+  "answer": "It calls handleClick during render instead of on click, and passes its return value as the handler. Pass the function itself: onClick={handleClick}, or wrap it: onClick={() => handleClick(id)}.",
+  "source": "https://react.dev/learn/responding-to-events"
+ },
+ {
+  "level": "Easy",
+  "q": "What is a controlled input?",
+  "answer": "An input whose value comes from React state and updates through onChange, for example <input value={name} onChange={e => setName(e.target.value)} />. React is the single source of truth. An uncontrolled input keeps its own value in the DOM and you read it with a ref or defaultValue.",
+  "source": "https://react.dev/reference/react-dom/components/input"
+ },
+ {
+  "level": "Medium",
+  "q": "A click handler calls setCount(count + 1) three times. What is the new count? What about setCount(c => c + 1) three times?",
+  "answer": "The first gives 1, the second gives 3. State is a snapshot: during that render count is 0, so each call queues 'set to 1'. React batches updates until the handler ends. An updater function gets the latest queued value, so the three calls go 0 to 1 to 2 to 3.",
+  "code": "import { useState, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nfunction Counter({ useUpdater }) {\n  const [count, setCount] = useState(0);\n  function handleClick() {\n    if (useUpdater) {\n      setCount(c => c + 1); setCount(c => c + 1); setCount(c => c + 1);\n    } else {\n      setCount(count + 1); setCount(count + 1); setCount(count + 1);\n    }\n  }\n  return <button onClick={handleClick}>{count}</button>;\n}\nfor (const useUpdater of [false, true]) {\n  const box = document.createElement('div');\n  await act(() => createRoot(box).render(<Counter useUpdater={useUpdater} />));\n  await act(() => box.querySelector('button').click());\n  console.log(useUpdater ? 'setCount(c => c + 1) x3:' : 'setCount(count + 1) x3:', box.textContent);\n}",
+  "output": "setCount(count + 1) x3: 1\nsetCount(c => c + 1) x3: 3",
+  "source": "https://react.dev/learn/queueing-a-series-of-state-updates"
+ },
+ {
+  "level": "Medium",
+  "q": "Why should you never mutate state directly?",
+  "answer": "React compares the old and new state with Object.is. If you push into the same array and pass it back, the reference is unchanged, so React skips the re-render and the screen goes stale. Always create a new array or object, for example with spread or map/filter.",
+  "code": "import { useState, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nlet renders = 0;\nfunction List() {\n  const [items, setItems] = useState(['a']);\n  renders++;\n  return (\n    <>\n      <button id=\"bad\" onClick={() => { items.push('b'); setItems(items); }} />\n      <button id=\"good\" onClick={() => setItems([...items, 'c'])} />\n      <p>{items.join(',')}</p>\n    </>\n  );\n}\nconst box = document.createElement('div');\nawait act(() => createRoot(box).render(<List />));\nawait act(() => box.querySelector('#bad').click());\nconsole.log('mutate + same array:', box.querySelector('p').textContent, '| renders:', renders);\nawait act(() => box.querySelector('#good').click());\nconsole.log('new array:', box.querySelector('p').textContent, '| renders:', renders);",
+  "output": "mutate + same array: a | renders: 1\nnew array: a,b,c | renders: 2",
+  "source": "https://react.dev/learn/updating-arrays-in-state"
+ },
+ {
+  "level": "Medium",
+  "q": "How does the dependency array change when useEffect runs?",
+  "answer": "No array: after every render. Empty array []: only after the first render (mount). [a]: after mount and whenever a changes.",
+  "code": "import { useState, useEffect, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nfunction Demo() {\n  const [a, setA] = useState(0);\n  const [b, setB] = useState(0);\n  useEffect(() => console.log('  no array: runs'));\n  useEffect(() => console.log('  []: runs'), []);\n  useEffect(() => console.log('  [a]: runs'), [a]);\n  return (\n    <>\n      <button id=\"a\" onClick={() => setA(a + 1)} />\n      <button id=\"b\" onClick={() => setB(b + 1)} />\n    </>\n  );\n}\nconst box = document.createElement('div');\nconsole.log('mount');\nawait act(() => createRoot(box).render(<Demo />));\nconsole.log('change a');\nawait act(() => box.querySelector('#a').click());\nconsole.log('change b');\nawait act(() => box.querySelector('#b').click());",
+  "output": "mount\n  no array: runs\n  []: runs\n  [a]: runs\nchange a\n  no array: runs\n  [a]: runs\nchange b\n  no array: runs",
+  "source": "https://react.dev/reference/react/useEffect"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the cleanup function in useEffect, and why does the effect run twice in development?",
+  "answer": "The function you return from an effect is the cleanup; React calls it before the effect runs again and when the component unmounts. In development, Strict Mode runs setup, cleanup, setup once extra on mount to help you find missing cleanups. This does not happen in production.",
+  "code": "import { StrictMode, useEffect, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nfunction Chat() {\n  useEffect(() => {\n    console.log('connect');\n    return () => console.log('disconnect');\n  }, []);\n  return <p>chat</p>;\n}\nconst box = document.createElement('div');\nconst root = createRoot(box);\nawait act(() => root.render(<StrictMode><Chat /></StrictMode>));\nconsole.log('-- unmount --');\nawait act(() => root.unmount());",
+  "output": "connect\ndisconnect\nconnect\n-- unmount --\ndisconnect",
+  "source": "https://react.dev/learn/synchronizing-with-effects"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between useRef and useState?",
+  "answer": "Changing a ref (ref.current) does not re-render the component, and the value is kept between renders. Changing state does re-render. Use refs for values that do not affect the UI, such as timer ids or DOM nodes.",
+  "code": "import { useState, useRef, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nlet renders = 0;\nfunction Clicks() {\n  const ref = useRef(0);\n  const [state, setState] = useState(0);\n  renders++;\n  return (\n    <>\n      <button id=\"r\" onClick={() => { ref.current++; }} />\n      <button id=\"s\" onClick={() => setState(state + 1)} />\n      <p>ref={ref.current} state={state}</p>\n    </>\n  );\n}\nconst box = document.createElement('div');\nawait act(() => createRoot(box).render(<Clicks />));\nfor (let i = 0; i < 3; i++) await act(() => box.querySelector('#r').click());\nconsole.log(box.querySelector('p').textContent, '| renders:', renders);\nawait act(() => box.querySelector('#s').click());\nconsole.log(box.querySelector('p').textContent, '| renders:', renders);",
+  "output": "ref=0 state=0 | renders: 1\nref=3 state=1 | renders: 2",
+  "source": "https://react.dev/learn/referencing-values-with-refs"
+ },
+ {
+  "level": "Medium",
+  "q": "What does 'lifting state up' mean?",
+  "answer": "When two components need the same data, you move the state to their closest common parent and pass it down as props, along with a function to change it. That way there is one source of truth and both children stay in sync.",
+  "source": "https://react.dev/learn/sharing-state-between-components"
+ },
+ {
+  "level": "Medium",
+  "q": "When would you use useReducer instead of useState?",
+  "answer": "When state has many related update cases, like a todo list with add, toggle and delete. All the update logic moves into one pure reducer function (state, action) => newState, which is easy to read and test. You call dispatch({ type: 'added', ... }) from event handlers.",
+  "code": "function reducer(state, action) {\n  switch (action.type) {\n    case 'added': return [...state, { id: action.id, text: action.text, done: false }];\n    case 'toggled': return state.map(t => t.id === action.id ? { ...t, done: !t.done } : t);\n    case 'deleted': return state.filter(t => t.id !== action.id);\n    default: throw new Error('Unknown action: ' + action.type);\n  }\n}\n// useReducer(reducer, []) calls the same pure function for each dispatch\nlet todos = [];\ntodos = reducer(todos, { type: 'added', id: 1, text: 'Learn hooks' });\ntodos = reducer(todos, { type: 'added', id: 2, text: 'Build project' });\ntodos = reducer(todos, { type: 'toggled', id: 1 });\ntodos = reducer(todos, { type: 'deleted', id: 2 });\nconsole.log(JSON.stringify(todos));",
+  "output": "[{\"id\":1,\"text\":\"Learn hooks\",\"done\":true}]",
+  "source": "https://react.dev/learn/extracting-state-logic-into-a-reducer"
+ },
+ {
+  "level": "Medium",
+  "q": "How does Context solve prop drilling? Which value does each Button read here?",
+  "answer": "Context lets a parent provide a value to every component below it, however deep, without passing props through each level. useContext reads the value from the nearest provider above; with no provider it gets the default from createContext. In React 19 you can render <ThemeContext value=...> directly as the provider.",
+  "code": "import { createContext, useContext } from 'react';\nimport { renderToStaticMarkup } from 'react-dom/server';\n\nconst ThemeContext = createContext('light');\n\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button>{theme}</button>;\n}\nconst html = renderToStaticMarkup(\n  <>\n    <Button />\n    <ThemeContext value=\"dark\">\n      <Button />\n      <ThemeContext value=\"blue\">\n        <Button />\n      </ThemeContext>\n    </ThemeContext>\n  </>\n);\nconsole.log(html);",
+  "output": "<button>light</button><button>dark</button><button>blue</button>",
+  "source": "https://react.dev/reference/react/useContext"
+ },
+ {
+  "level": "Medium",
+  "q": "How do you reset a component's state, for example a form when the selected user changes?",
+  "answer": "Give the component a different key: <Form key={userId} />. When the key changes, React treats it as a new component, throws away the old state and creates fresh state. Otherwise React keeps state for the same component at the same position in the tree.",
+  "source": "https://react.dev/learn/preserving-and-resetting-state"
+ },
+ {
+  "level": "Medium",
+  "q": "What are the Rules of Hooks?",
+  "answer": "Only call Hooks at the top level of a component or custom Hook, never inside loops, conditions or nested functions, and only call them from React function components or custom Hooks. React relies on Hooks being called in the same order on every render.",
+  "source": "https://react.dev/reference/rules/rules-of-hooks"
+ },
+ {
+  "level": "Hard",
+  "q": "How do memo and useCallback work together? Which memo child re-renders when the parent updates?",
+  "answer": "memo skips re-rendering a component when its props are the same as last time (compared with Object.is). An inline function is a new object on every render, so ChildA re-renders anyway. useCallback returns the same function between renders, so ChildB is skipped. useMemo does the same for a calculated value. The React Compiler can add this memoization for you automatically.",
+  "code": "import { useState, useCallback, memo, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nconst log = [];\nconst ChildA = memo(function ChildA({ onClick }) { log.push('A'); return null; });\nconst ChildB = memo(function ChildB({ onClick }) { log.push('B'); return null; });\n\nfunction Parent() {\n  const [n, setN] = useState(0);\n  const inline = () => {};                     // new function every render\n  const stable = useCallback(() => {}, []);    // same function every render\n  return (\n    <>\n      <button onClick={() => setN(n + 1)} />\n      <ChildA onClick={inline} />\n      <ChildB onClick={stable} />\n    </>\n  );\n}\nconst box = document.createElement('div');\nawait act(() => createRoot(box).render(<Parent />));\nconsole.log('first render:', log.join(' '));\nlog.length = 0;\nawait act(() => box.querySelector('button').click());\nconsole.log('after parent update:', log.join(' '));",
+  "output": "first render: A B\nafter parent update: A",
+  "source": "https://react.dev/reference/react/useCallback"
+ },
+ {
+  "level": "Hard",
+  "q": "What is a custom Hook? Do two components using the same Hook share state?",
+  "answer": "A custom Hook is a function whose name starts with use and which calls other Hooks, so you can reuse stateful logic. Each component that calls it gets its own separate state; Hooks share logic, not state.",
+  "code": "import { useState, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nfunction useToggle(initial = false) {\n  const [on, setOn] = useState(initial);\n  const toggle = () => setOn(v => !v);\n  return [on, toggle];\n}\n\nfunction Panel({ id }) {\n  const [open, toggle] = useToggle();\n  return <button id={id} onClick={toggle}>{id}:{open ? 'open' : 'closed'}</button>;\n}\nconst box = document.createElement('div');\nawait act(() => createRoot(box).render(<><Panel id=\"x\" /><Panel id=\"y\" /></>));\nawait act(() => box.querySelector('#x').click());\nconsole.log([...box.querySelectorAll('button')].map(b => b.textContent).join(' '));",
+  "output": "x:open y:closed",
+  "source": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+ },
+ {
+  "level": "Hard",
+  "q": "What is the difference between useTransition and useDeferredValue?",
+  "answer": "Both mark some updates as low priority so typing and clicks stay responsive. useTransition wraps the state update you control: startTransition(() => setTab(next)) and gives you isPending. useDeferredValue is for a value you receive, like a prop or search text: it gives you a copy that lags behind while urgent updates render first.",
+  "source": "https://react.dev/reference/react/useTransition"
+ },
+ {
+  "level": "Hard",
+  "q": "What is an Error Boundary, and can you write one as a function component?",
+  "answer": "An Error Boundary catches errors thrown while rendering its children and shows a fallback UI instead of a blank screen. It must be a class component with static getDerivedStateFromError (and optionally componentDidCatch); there is no Hook for it. It does not catch errors in event handlers or async code.",
+  "code": "import { Component, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nclass ErrorBoundary extends Component {\n  state = { hasError: false };\n  static getDerivedStateFromError() { return { hasError: true }; }\n  componentDidCatch(error) { console.log('caught:', error.message); }\n  render() {\n    return this.state.hasError ? <p>Something went wrong</p> : this.props.children;\n  }\n}\nfunction Profile() { throw new Error('user is undefined'); }\n\nconst box = document.createElement('div');\nawait act(() => createRoot(box).render(\n  <ErrorBoundary><Profile /></ErrorBoundary>\n));\nconsole.log('screen:', box.textContent);",
+  "output": "caught: user is undefined\nscreen: Something went wrong",
+  "source": "https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary"
+ },
+ {
+  "level": "Hard",
+  "q": "What is a race condition when fetching data in useEffect, and how do you fix it?",
+  "answer": "If the id changes quickly, an older slower request can finish last and overwrite the newer result. Fix it with cleanup: set an ignore flag (or abort the request) in the cleanup function, and only set state if the effect is still current. Frameworks and data libraries handle this for you.",
+  "code": "import { useState, useEffect, act } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nconst delay = { 1: 300, 2: 50 };   // user 1 answers slower than user 2\nconst fetchUser = id => new Promise(r => setTimeout(() => r('User ' + id), delay[id]));\n\nfunction Profile({ id }) {\n  const [name, setName] = useState('loading');\n  useEffect(() => {\n    let ignore = false;\n    fetchUser(id).then(result => { if (!ignore) setName(result); });\n    return () => { ignore = true; };\n  }, [id]);\n  return <p>{name}</p>;\n}\nconst box = document.createElement('div');\nconst root = createRoot(box);\nawait act(() => root.render(<Profile id={1} />));\nawait act(() => root.render(<Profile id={2} />));   // switch before user 1 arrives\nawait act(() => new Promise(r => setTimeout(r, 400)));\nconsole.log('shown:', box.textContent);",
+  "output": "shown: User 2",
+  "source": "https://react.dev/learn/synchronizing-with-effects#fetching-data"
+ },
+ {
+  "level": "Hard",
+  "q": "What do useActionState and useFormStatus do in React 19?",
+  "answer": "useActionState(action, initialState) wraps a form action and gives you the latest result, a formAction to pass to <form action={...}>, and an isPending flag. useFormStatus, from react-dom, is called inside a component rendered in a form and tells you whether that form is submitting, for example to disable a submit button.",
+  "source": "https://react.dev/reference/react/useActionState"
+ },
+ {
+  "level": "Hard",
+  "q": "What are Server Components, and what does 'use client' do?",
+  "answer": "Server Components render ahead of time on the server (or at build time), can read data directly, and send no JavaScript for themselves to the browser. They cannot use state or effects. 'use client' at the top of a file marks the boundary: that module and what it imports run on the client, so it can use useState, effects and event handlers. You use them through a framework such as Next.js.",
+  "source": "https://react.dev/reference/rsc/server-components"
+ }
+]
