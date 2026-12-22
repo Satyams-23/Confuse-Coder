@@ -76,6 +76,13 @@ const FAQ: { q: [string, string]; a: [string, string] }[] = [
       "You get both. Read whichever is easier for you.",
     ],
   },
+  {
+    q: ["Pasand na aaye toh?", "What if I don’t like it?"],
+    a: [
+      "Khareedne ke 7 din ke andar Topmate par message karo. Poora paisa wapas milega.",
+      "Message me on Topmate within 7 days of buying and you get a full refund.",
+    ],
+  },
 ];
 
 /** Six nodes = six levels, same drawing as the PDF cover. Each node jumps to its level. */
