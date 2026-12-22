@@ -2,7 +2,7 @@ import type { Buy, Level } from "@/lib/courses";
 
 /** Same rules as RECURSION_BUY in lib/courses.ts. Sold on its own, no bundle. */
 export const GRAPHS_BUY: Buy = {
-  url: null,
+  url: "https://topmate.io/confuse_coder/2474152",
   price: 99,
   next: { price: 199, after: 50 },
 };
