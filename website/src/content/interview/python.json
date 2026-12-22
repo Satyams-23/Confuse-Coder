@@ -1,0 +1,198 @@
+[
+ {
+  "level": "Easy",
+  "q": "Is Python statically or dynamically typed?",
+  "answer": "Dynamically typed. A name has no fixed type; the type belongs to the object it points to, so the same variable can hold an int and later a str. It is also strongly typed: 1 + '1' raises TypeError.",
+  "code": "x = 10\nprint(type(x).__name__)\nx = \"ten\"\nprint(type(x).__name__)\ntry:\n    print(1 + \"1\")\nexcept TypeError as e:\n    print(\"TypeError:\", e)",
+  "output": "int\nstr\nTypeError: unsupported operand type(s) for +: 'int' and 'str'",
+  "source": "https://docs.python.org/3/reference/datamodel.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between / and // in Python 3?",
+  "answer": "/ is true division and always gives a float. // is floor division: it rounds down toward minus infinity, so -7 // 2 is -4, not -3.",
+  "code": "print(7 / 2)\nprint(7 // 2)\nprint(-7 // 2)\nprint(-7 % 2)",
+  "output": "3.5\n3\n-4\n1",
+  "source": "https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations"
+ },
+ {
+  "level": "Easy",
+  "q": "Which values are falsy in Python?",
+  "answer": "None, False, zero of any number type (0, 0.0, 0j) and empty collections ('', [], (), {}, set(), range(0)). Everything else is truthy by default.",
+  "code": "for v in [None, 0, 0.0, \"\", [], {}, set(), \"0\", [0]]:\n    print(repr(v), bool(v))",
+  "output": "None False\n0 False\n0.0 False\n'' False\n[] False\n{} False\nset() False\n'0' True\n[0] True",
+  "source": "https://docs.python.org/3/library/stdtypes.html#truth-value-testing"
+ },
+ {
+  "level": "Easy",
+  "q": "What does the else block on a for loop do?",
+  "answer": "It runs when the loop finishes normally, without hitting break. It is handy for search loops: else means 'not found'.",
+  "code": "for n in [3, 5, 7]:\n    if n % 2 == 0:\n        print(\"found even\", n)\n        break\nelse:\n    print(\"no even number\")",
+  "output": "no even number",
+  "source": "https://docs.python.org/3/tutorial/controlflow.html#else-clauses-on-loops"
+ },
+ {
+  "level": "Easy",
+  "q": "Are strings mutable in Python?",
+  "answer": "No. Strings are immutable: you cannot change a character in place. Methods like upper() or replace() return a new string.",
+  "code": "s = \"hello\"\ntry:\n    s[0] = \"H\"\nexcept TypeError as e:\n    print(\"TypeError:\", e)\nt = s.replace(\"h\", \"H\")\nprint(s, t)",
+  "output": "TypeError: 'str' object does not support item assignment\nhello Hello",
+  "source": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+ },
+ {
+  "level": "Easy",
+  "q": "What do s[::-1] and s[1:4] return for s = 'python'?",
+  "answer": "Slicing is s[start:stop:step]; stop is excluded. s[1:4] gives characters at index 1, 2, 3. A step of -1 walks backwards, so s[::-1] reverses the string.",
+  "code": "s = \"python\"\nprint(s[1:4])\nprint(s[::-1])\nprint(s[-3:])",
+  "output": "yth\nnohtyp\nhon",
+  "source": "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between a list and a tuple?",
+  "answer": "A list is mutable (you can append, remove, change items). A tuple is immutable. Because of that, a tuple of hashable items can be a dict key or set member, and a list cannot. The error text is from Python 3.13; newer versions word it a little differently.",
+  "code": "t = (1, 2)\nd = {t: \"ok\"}\nprint(d[(1, 2)])\ntry:\n    d[[1, 2]] = \"no\"\nexcept TypeError as e:\n    print(\"TypeError:\", e)",
+  "output": "ok\nTypeError: unhashable type: 'list'",
+  "source": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"
+ },
+ {
+  "level": "Easy",
+  "q": "Write a list comprehension for the squares of even numbers from 0 to 9.",
+  "answer": "A list comprehension is [expression for item in iterable if condition]. The if part is optional and filters items.",
+  "code": "print([x * x for x in range(10) if x % 2 == 0])",
+  "output": "[0, 4, 16, 36, 64]",
+  "source": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between d[key] and d.get(key)?",
+  "answer": "d[key] raises KeyError when the key is missing. d.get(key) returns None (or the default you pass) instead.",
+  "code": "d = {\"a\": 1}\nprint(d.get(\"b\"))\nprint(d.get(\"b\", 0))\ntry:\n    d[\"b\"]\nexcept KeyError as e:\n    print(\"KeyError:\", e)",
+  "output": "None\n0\nKeyError: 'b'",
+  "source": "https://docs.python.org/3/library/stdtypes.html#dict.get"
+ },
+ {
+  "level": "Medium",
+  "q": "Do Python dictionaries keep insertion order?",
+  "answer": "Yes. Since Python 3.7 the language guarantees that dicts keep keys in insertion order. Updating an existing key does not move it.",
+  "code": "d = {}\nd[\"b\"] = 1\nd[\"a\"] = 2\nd[\"c\"] = 3\nd[\"b\"] = 9\nprint(list(d))",
+  "output": "['b', 'a', 'c']",
+  "source": "https://docs.python.org/3/library/stdtypes.html#dict"
+ },
+ {
+  "level": "Medium",
+  "q": "Find the most common characters in a string using the standard library.",
+  "answer": "collections.Counter counts hashable items; most_common(n) returns the n highest counts.",
+  "code": "from collections import Counter\nc = Counter(\"mississippi\")\nprint(c.most_common(2))\nprint(c[\"s\"])",
+  "output": "[('i', 4), ('s', 4)]\n4",
+  "source": "https://docs.python.org/3/library/collections.html#collections.Counter"
+ },
+ {
+  "level": "Medium",
+  "q": "Show set union, intersection and difference.",
+  "answer": "| is union, & is intersection, - is difference, ^ is symmetric difference. Sets hold unique hashable items, with no order.",
+  "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(sorted(a | b))\nprint(sorted(a & b))\nprint(sorted(a - b))\nprint(sorted(a ^ b))",
+  "output": "[1, 2, 3, 4]\n[2, 3]\n[1]\n[1, 4]",
+  "source": "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the mutable default argument trap?",
+  "answer": "Default values are evaluated once, when the def runs, not on every call. A list default is shared across calls. Use None as the default and create the list inside the function.",
+  "code": "def add(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add(1))\nprint(add(2))\n\ndef add_safe(item, items=None):\n    if items is None:\n        items = []\n    items.append(item)\n    return items\n\nprint(add_safe(1))\nprint(add_safe(2))",
+  "output": "[1]\n[1, 2]\n[1]\n[2]",
+  "source": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions"
+ },
+ {
+  "level": "Medium",
+  "q": "What are *args and **kwargs?",
+  "answer": "*args collects extra positional arguments into a tuple. **kwargs collects extra keyword arguments into a dict. The names are just a convention; the * and ** matter.",
+  "code": "def f(a, *args, **kwargs):\n    print(a, args, kwargs)\n\nf(1, 2, 3, x=4, y=5)",
+  "output": "1 (2, 3) {'x': 4, 'y': 5}",
+  "source": "https://docs.python.org/3/tutorial/controlflow.html#arbitrary-argument-lists"
+ },
+ {
+  "level": "Medium",
+  "q": "What does LEGB mean, and when do you need nonlocal?",
+  "answer": "Python looks up names in Local, Enclosing function, Global, then Built-in scope. Assigning to a name makes it local, so to change a variable of an enclosing function you declare it nonlocal (global for module level).",
+  "code": "def counter():\n    count = 0\n    def inc():\n        nonlocal count\n        count += 1\n        return count\n    return inc\n\nc = counter()\nc()\nc()\nprint(c())",
+  "output": "3",
+  "source": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between a class attribute and an instance attribute?",
+  "answer": "A class attribute is shared by all instances. An instance attribute (set on self) belongs to one object. Assigning through an instance creates an instance attribute that hides the class one.",
+  "code": "class Dog:\n    kind = \"canine\"\n    def __init__(self, name):\n        self.name = name\n\na, b = Dog(\"Tom\"), Dog(\"Max\")\na.kind = \"wolf\"\nprint(a.kind, b.kind, Dog.kind)",
+  "output": "wolf canine canine",
+  "source": "https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between @classmethod and @staticmethod?",
+  "answer": "A classmethod gets the class as its first argument (cls), so it is often used for alternate constructors. A staticmethod gets no automatic first argument; it is a plain function kept inside the class.",
+  "code": "class Date:\n    def __init__(self, y, m, d):\n        self.y, self.m, self.d = y, m, d\n    @classmethod\n    def from_string(cls, s):\n        return cls(*map(int, s.split(\"-\")))\n    @staticmethod\n    def is_leap(y):\n        return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)\n\ndt = Date.from_string(\"2024-02-29\")\nprint(dt.y, dt.m, dt.d)\nprint(Date.is_leap(1900), Date.is_leap(2000))",
+  "output": "2024 2 29\nFalse True",
+  "source": "https://docs.python.org/3/library/functions.html#classmethod"
+ },
+ {
+  "level": "Medium",
+  "q": "What do __str__ and __repr__ do?",
+  "answer": "__repr__ gives an unambiguous developer view (used by repr() and in the REPL and inside containers). __str__ gives a readable view (used by print() and str()). If only __repr__ is defined, str() falls back to it.",
+  "code": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __repr__(self):\n        return f\"Point({self.x}, {self.y})\"\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\np = Point(1, 2)\nprint(p)\nprint(repr(p))\nprint([p])",
+  "output": "(1, 2)\nPoint(1, 2)\n[Point(1, 2)]",
+  "source": "https://docs.python.org/3/reference/datamodel.html#object.__repr__"
+ },
+ {
+  "level": "Medium",
+  "q": "In what order do try, except, else and finally run?",
+  "answer": "try runs first. except runs only if a matching exception happened. else runs only if no exception happened. finally always runs, last.",
+  "code": "def run(x):\n    try:\n        r = 10 / x\n    except ZeroDivisionError:\n        print(\"except\")\n    else:\n        print(\"else\", r)\n    finally:\n        print(\"finally\")\n\nrun(2)\nrun(0)",
+  "output": "else 5.0\nfinally\nexcept\nfinally",
+  "source": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+ },
+ {
+  "level": "Medium",
+  "q": "Why use the with statement to open files?",
+  "answer": "with uses a context manager: the file is closed automatically when the block ends, even if an exception is raised. You can write your own context manager with __enter__/__exit__ or contextlib.contextmanager.",
+  "code": "from contextlib import contextmanager\n\n@contextmanager\ndef tag(name):\n    print(f\"<{name}>\")\n    yield\n    print(f\"</{name}>\")\n\nwith tag(\"b\"):\n    print(\"hello\")\n\nwith open(\"demo.txt\", \"w\") as f:\n    f.write(\"hi\")\nprint(f.closed)",
+  "output": "<b>\nhello\n</b>\nTrue",
+  "source": "https://docs.python.org/3/reference/compound_stmts.html#the-with-statement"
+ },
+ {
+  "level": "Medium",
+  "q": "What does if __name__ == '__main__' do?",
+  "answer": "When a file is run directly, its __name__ is '__main__'. When it is imported, __name__ is the module name. The check lets code run only when the file is executed as a script, not on import.",
+  "source": "https://docs.python.org/3/library/__main__.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What is a generator and why is it memory efficient?",
+  "answer": "A function with yield returns a generator. It produces values one at a time and pauses between them, so it never builds the whole list in memory. Once exhausted, it yields nothing more.",
+  "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\ng = countdown(3)\nprint(next(g))\nprint(list(g))\nprint(list(g))\nimport sys\nprint(sys.getsizeof(x for x in range(10**6)) < sys.getsizeof([x for x in range(10**6)]))",
+  "output": "3\n[2, 1]\n[]\nTrue",
+  "source": "https://docs.python.org/3/tutorial/classes.html#generators"
+ },
+ {
+  "level": "Hard",
+  "q": "Write a decorator that times a function, and why use functools.wraps?",
+  "answer": "A decorator is a function that takes a function and returns a new one; @deco is short for f = deco(f). functools.wraps copies the original name and docstring onto the wrapper, otherwise f.__name__ would be 'wrapper'. The time shown changes on every run.",
+  "code": "import functools, time\n\ndef timer(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        elapsed = time.perf_counter() - start\n        print(f\"{func.__name__} took {elapsed:.6f}s\")\n        return result\n    return wrapper\n\n@timer\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))\nprint(add.__name__)",
+  "output": "add took 0.000001s\n5\nadd",
+  "source": "https://docs.python.org/3/library/functools.html#functools.wraps"
+ },
+ {
+  "level": "Hard",
+  "q": "What is the difference between a shallow copy and a deep copy?",
+  "answer": "A shallow copy makes a new outer object but shares the inner objects. A deep copy (copy.deepcopy) copies the inner objects too, so changing a nested list in the copy does not affect the original.",
+  "code": "import copy\na = [[1, 2], [3, 4]]\ns = copy.copy(a)\nd = copy.deepcopy(a)\na[0].append(99)\nprint(s)\nprint(d)\nprint(s is a, s[0] is a[0])",
+  "output": "[[1, 2, 99], [3, 4]]\n[[1, 2], [3, 4]]\nFalse True",
+  "source": "https://docs.python.org/3/library/copy.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What is the GIL, and when do threads still help in CPython?",
+  "answer": "The Global Interpreter Lock lets only one thread run Python bytecode at a time in CPython. So threads do not speed up CPU-bound Python code, but they still help with I/O-bound work (network, disk) because the lock is released while waiting. For CPU-bound work use multiprocessing. Since 3.13 an optional free-threaded build can run without the GIL.",
+  "source": "https://docs.python.org/3/glossary.html#term-global-interpreter-lock"
+ }
+]

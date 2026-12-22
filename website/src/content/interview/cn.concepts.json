@@ -1,0 +1,152 @@
+[
+ {
+  "area": "NETWORK BASICS",
+  "items": [
+   "LAN MAN WAN",
+   "Network topologies",
+   "Bandwidth",
+   "Latency",
+   "Throughput",
+   "Hub",
+   "Switch",
+   "Router",
+   "Gateway",
+   "Client server model"
+  ]
+ },
+ {
+  "area": "OSI AND TCP/IP MODELS",
+  "items": [
+   "OSI seven layers",
+   "Physical layer",
+   "Data link layer",
+   "Network layer",
+   "Transport layer",
+   "Session layer",
+   "Presentation layer",
+   "Application layer",
+   "TCP/IP model",
+   "Encapsulation"
+  ]
+ },
+ {
+  "area": "DATA LINK LAYER",
+  "items": [
+   "Transmission media",
+   "Ethernet",
+   "MAC address",
+   "Frames",
+   "ARP",
+   "Error detection",
+   "CRC",
+   "Flow control",
+   "Sliding window",
+   "VLAN"
+  ]
+ },
+ {
+  "area": "IP ADDRESSING",
+  "items": [
+   "IPv4 address",
+   "IPv6 address",
+   "Address classes",
+   "Subnet mask",
+   "CIDR notation",
+   "Subnetting",
+   "Private IP ranges",
+   "Public IP",
+   "Loopback address",
+   "Broadcast address"
+  ]
+ },
+ {
+  "area": "ROUTING",
+  "items": [
+   "Routing table",
+   "Default gateway",
+   "Static routing",
+   "Dynamic routing",
+   "Distance vector",
+   "Link state",
+   "RIP",
+   "OSPF",
+   "BGP",
+   "TTL and hops"
+  ]
+ },
+ {
+  "area": "NETWORK SERVICES",
+  "items": [
+   "NAT",
+   "DHCP",
+   "ICMP",
+   "Ping",
+   "Traceroute",
+   "Fragmentation",
+   "MTU",
+   "IP header",
+   "Port forwarding",
+   "Packet switching"
+  ]
+ },
+ {
+  "area": "TRANSPORT LAYER",
+  "items": [
+   "Ports",
+   "Sockets",
+   "TCP",
+   "UDP",
+   "Three way handshake",
+   "Connection termination",
+   "TIME WAIT state",
+   "Sequence numbers",
+   "Retransmission",
+   "Congestion control"
+  ]
+ },
+ {
+  "area": "APPLICATION LAYER",
+  "items": [
+   "DNS",
+   "DNS records",
+   "Recursive resolution",
+   "HTTP methods",
+   "HTTP status codes",
+   "Cookies",
+   "FTP",
+   "SMTP",
+   "WebSockets",
+   "HTTP versions"
+  ]
+ },
+ {
+  "area": "NETWORK SECURITY",
+  "items": [
+   "TLS handshake",
+   "HTTPS",
+   "Symmetric encryption",
+   "Asymmetric encryption",
+   "Digital certificates",
+   "Firewalls",
+   "VPN",
+   "Man in the middle",
+   "DDoS attack",
+   "Hashing"
+  ]
+ },
+ {
+  "area": "REAL WORLD FLOW",
+  "items": [
+   "What happens on URL",
+   "Load balancer",
+   "Proxy server",
+   "Reverse proxy",
+   "CDN",
+   "Caching",
+   "Socket programming",
+   "Keep alive",
+   "Network commands",
+   "Wireshark basics"
+  ]
+ }
+]

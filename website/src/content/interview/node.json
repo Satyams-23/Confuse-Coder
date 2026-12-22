@@ -1,0 +1,187 @@
+[
+ {
+  "level": "Easy",
+  "q": "What is Node.js?",
+  "answer": "A JavaScript runtime built on Chrome's V8 engine that runs JS outside the browser. It uses an event loop with non-blocking I/O, so one thread can handle many connections.",
+  "source": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+ },
+ {
+  "level": "Easy",
+  "q": "Is there a window object in Node.js?",
+  "answer": "No. Node has no DOM or window. The global object is called global, and globalThis works in both browser and Node.",
+  "code": "console.log(typeof window);\nconsole.log(typeof globalThis);\nconsole.log(globalThis === global);",
+  "output": "undefined\nobject\ntrue",
+  "source": "https://nodejs.org/api/globals.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between module.exports and exports?",
+  "answer": "exports is only a shortcut that points to module.exports. Adding properties works on both, but reassigning exports breaks the link, so require() still returns module.exports.",
+  "code": "exports.a = 1;\nexports = { b: 2 };\nconsole.log(module.exports);",
+  "output": "{ a: 1 }",
+  "source": "https://nodejs.org/api/modules.html"
+ },
+ {
+  "level": "Easy",
+  "q": "dependencies vs devDependencies in package.json?",
+  "answer": "dependencies are needed to run the app (for example express). devDependencies are only needed while developing or testing (for example jest, nodemon) and are skipped with npm install --omit=dev.",
+  "source": "https://docs.npmjs.com/cli/configuring-npm/package-json"
+ },
+ {
+  "level": "Easy",
+  "q": "What is npx?",
+  "answer": "npx runs a command from an npm package, downloading it if it is not installed locally, for example npx create-vite. npm installs packages, npx runs them.",
+  "source": "https://docs.npmjs.com/cli/commands/npx"
+ },
+ {
+  "level": "Easy",
+  "q": "CommonJS vs ES modules?",
+  "answer": "CommonJS uses require and module.exports and loads synchronously. ES modules use import and export, load asynchronously and support top-level await. Use .mjs or \"type\": \"module\" in package.json for ESM.",
+  "source": "https://nodejs.org/api/esm.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What is an error-first callback?",
+  "answer": "Node's callback style where the first argument is an error (or null) and the result comes after it. Always check the error first.",
+  "code": "const fs = require('fs');\nfs.readFile('/no/such/file.txt', 'utf8', (err, data) => {\n  if (err) {\n    console.log('Error code:', err.code);\n    return;\n  }\n  console.log(data);\n});",
+  "output": "Error code: ENOENT",
+  "source": "https://nodejs.org/api/fs.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the event loop and what are its phases?",
+  "answer": "The event loop lets single-threaded Node do non-blocking I/O by handing work to the OS or libuv and running callbacks when ready. Phases in order: timers, pending callbacks, idle/prepare, poll, check (setImmediate), close callbacks.",
+  "source": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+ },
+ {
+  "level": "Medium",
+  "q": "Predict the output: sync code, nextTick, promise and setImmediate.",
+  "answer": "Synchronous code runs first, then the process.nextTick queue, then promise microtasks, then setImmediate in the check phase.",
+  "code": "setImmediate(() => console.log('immediate'));\nPromise.resolve().then(() => console.log('promise'));\nprocess.nextTick(() => console.log('nextTick'));\nconsole.log('sync');",
+  "output": "sync\nnextTick\npromise\nimmediate",
+  "source": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+ },
+ {
+  "level": "Medium",
+  "q": "Promise.all vs Promise.allSettled?",
+  "answer": "Promise.all rejects as soon as one promise rejects. Promise.allSettled waits for all and gives each result's status.",
+  "code": "const ok = Promise.resolve(1);\nconst bad = Promise.reject(new Error('fail'));\nPromise.all([ok, bad]).catch(e => console.log('all:', e.message));\nPromise.allSettled([ok, bad]).then(r => console.log('allSettled:', r.map(x => x.status)));",
+  "output": "all: fail\nallSettled: [ 'fulfilled', 'rejected' ]",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled"
+ },
+ {
+  "level": "Medium",
+  "q": "How do you handle errors with async/await?",
+  "answer": "Wrap await in try/catch. A rejected promise becomes a thrown error at the await line.",
+  "code": "async function getUser() {\n  throw new Error('User not found');\n}\nasync function main() {\n  try {\n    await getUser();\n  } catch (err) {\n    console.log('Caught:', err.message);\n  }\n}\nmain();",
+  "output": "Caught: User not found"
+ },
+ {
+  "level": "Medium",
+  "q": "What does util.promisify do?",
+  "answer": "It turns a function that takes an error-first callback into one that returns a promise, so you can await it.",
+  "code": "const util = require('util');\nfunction add(a, b, cb) { setTimeout(() => cb(null, a + b), 10); }\nconst addAsync = util.promisify(add);\naddAsync(2, 3).then(sum => console.log('sum =', sum));",
+  "output": "sum = 5",
+  "source": "https://nodejs.org/api/util.html"
+ },
+ {
+  "level": "Medium",
+  "q": "Are EventEmitter listeners called synchronously and in order?",
+  "answer": "Yes. emit() calls listeners synchronously in the order they were added. prependListener() puts a listener at the front.",
+  "code": "const EventEmitter = require('events');\nconst e = new EventEmitter();\ne.on('go', () => console.log('a'));\ne.prependListener('go', () => console.log('b'));\ne.emit('go');\nconsole.log('after emit');",
+  "output": "b\na\nafter emit",
+  "source": "https://nodejs.org/api/events.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What does emitter.once() do?",
+  "answer": "It adds a listener that runs only for the next emit and is then removed.",
+  "code": "const EventEmitter = require('events');\nconst e = new EventEmitter();\nlet n = 0;\ne.once('hit', () => console.log('hit', ++n));\ne.emit('hit');\ne.emit('hit');\nconsole.log('listeners left:', e.listenerCount('hit'));",
+  "output": "hit 1\nlisteners left: 0",
+  "source": "https://nodejs.org/api/events.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What happens if an 'error' event is emitted with no listener?",
+  "answer": "The error is thrown, and if nothing catches it the process crashes. Always add an 'error' listener on emitters and streams.",
+  "code": "const EventEmitter = require('events');\nconst e = new EventEmitter();\ntry {\n  e.emit('error', new Error('whoops'));\n} catch (err) {\n  console.log('Thrown:', err.message);\n}\ne.on('error', err => console.log('Handled:', err.message));\ne.emit('error', new Error('whoops'));",
+  "output": "Thrown: whoops\nHandled: whoops",
+  "source": "https://nodejs.org/api/events.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is a Buffer? Why can string length differ from byte length?",
+  "answer": "A Buffer is a fixed-size chunk of raw bytes. String length counts characters, Buffer length counts bytes, and some UTF-8 characters take more than one byte.",
+  "code": "const s = 'héllo';\nconsole.log(s.length);\nconsole.log(Buffer.from(s).length);\nconsole.log(Buffer.from('hi'));",
+  "output": "5\n6\n<Buffer 68 69>",
+  "source": "https://nodejs.org/api/buffer.html"
+ },
+ {
+  "level": "Medium",
+  "q": "path.join vs path.resolve?",
+  "answer": "path.join joins segments and normalizes them. path.resolve builds an absolute path, working right to left until it hits an absolute segment. The output is from Linux; on Windows the paths use backslashes.",
+  "code": "const path = require('path');\nconsole.log(path.join('/a', 'b', '../c', 'file.txt'));\nconsole.log(path.resolve('/a', 'b', '/x', 'y'));",
+  "output": "/a/c/file.txt\n/x/y",
+  "source": "https://nodejs.org/api/path.html"
+ },
+ {
+  "level": "Medium",
+  "q": "Does require() run a module's code every time?",
+  "answer": "No. Modules are cached after the first load by their resolved filename, so later require() calls return the same object without re-running the code.",
+  "code": "const fs = require('fs');\nconst os = require('os');\nconst path = require('path');\nconst file = path.join(os.tmpdir(), 'counter_demo.js');\nfs.writeFileSync(file, \"console.log('module code ran'); module.exports = { n: 0 };\");\nconst a = require(file);\nconst b = require(file);\na.n++;\nconsole.log('same object:', a === b, 'b.n =', b.n);",
+  "output": "module code ran\nsame object: true b.n = 1",
+  "source": "https://nodejs.org/api/modules.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What is backpressure in streams?",
+  "answer": "When a writable stream's buffer reaches highWaterMark, write() returns false. The producer should pause and resume on the 'drain' event, otherwise memory keeps growing.",
+  "code": "const { Writable } = require('stream');\nconst w = new Writable({\n  highWaterMark: 4,\n  write(chunk, enc, cb) { setTimeout(cb, 10); }\n});\nconsole.log('write returned:', w.write('hello'));\nw.once('drain', () => console.log('drain: safe to write again'));",
+  "output": "write returned: false\ndrain: safe to write again",
+  "source": "https://nodejs.org/api/stream.html"
+ },
+ {
+  "level": "Hard",
+  "q": "Name the four stream types and show a Transform with pipeline.",
+  "answer": "Readable, Writable, Duplex and Transform. stream.pipeline connects them, forwards errors and cleans up all streams, which pipe() does not do.",
+  "code": "const { Readable, Transform, Writable } = require('stream');\nconst { pipeline } = require('stream/promises');\nconst upper = new Transform({\n  transform(chunk, enc, cb) { cb(null, chunk.toString().toUpperCase()); }\n});\nconst out = new Writable({\n  write(chunk, enc, cb) { console.log(chunk.toString()); cb(); }\n});\npipeline(Readable.from(['node ', 'streams']), upper, out)\n  .then(() => console.log('pipeline done'));",
+  "output": "NODE \nSTREAMS\npipeline done",
+  "source": "https://nodejs.org/api/stream.html"
+ },
+ {
+  "level": "Hard",
+  "q": "Inside an I/O callback, which runs first: setTimeout 0 or setImmediate?",
+  "answer": "setImmediate, always. After the poll phase the loop goes to the check phase before looping back to timers. In the main module the order of the two is not guaranteed.",
+  "code": "const fs = require('fs');\nfs.readFile(__filename, () => {\n  setTimeout(() => console.log('timeout'), 0);\n  setImmediate(() => console.log('immediate'));\n});",
+  "output": "immediate\ntimeout",
+  "source": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+ },
+ {
+  "level": "Hard",
+  "q": "How do you create an HTTP server without Express?",
+  "answer": "Use http.createServer with a (req, res) handler, set the status and headers, and end the response. Express adds routing and middleware on top of this.",
+  "code": "const http = require('http');\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'application/json' });\n  res.end(JSON.stringify({ path: req.url }));\n});\nserver.listen(0, async () => {\n  const port = server.address().port;\n  const r = await fetch(`http://localhost:${port}/hello`);\n  console.log(r.status, await r.text());\n  server.close();\n});",
+  "output": "200 {\"path\":\"/hello\"}",
+  "source": "https://nodejs.org/api/http.html"
+ },
+ {
+  "level": "Hard",
+  "q": "Worker threads vs cluster vs child_process?",
+  "answer": "worker_threads run JS in threads inside one process and can share memory, good for CPU-heavy work. cluster forks several Node processes that share one server port, good for using all CPU cores. child_process runs any other program or script as a separate process.",
+  "source": "https://nodejs.org/api/worker_threads.html"
+ },
+ {
+  "level": "Hard",
+  "q": "How does Express middleware work?",
+  "answer": "Middleware is a function (req, res, next) that runs in the order it is added. It can change req or res, end the response, or call next() to pass on. Error middleware has four arguments (err, req, res, next) and is added last.",
+  "source": "https://expressjs.com/en/guide/using-middleware.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What happens on an unhandled promise rejection, and how do you shut down gracefully?",
+  "answer": "Since Node 15 an unhandled rejection crashes the process by default. Log it with process.on('unhandledRejection'), then close servers and connections and exit. On SIGTERM, stop taking new requests, finish current ones, then exit.",
+  "code": "process.on('unhandledRejection', (reason) => {\n  console.log('Unhandled rejection:', reason.message);\n  console.log('Closing server and DB, then exiting');\n  process.exitCode = 1;\n});\nPromise.reject(new Error('DB down'));",
+  "output": "Unhandled rejection: DB down\nClosing server and DB, then exiting",
+  "source": "https://nodejs.org/api/process.html"
+ }
+]

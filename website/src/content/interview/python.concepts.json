@@ -1,0 +1,152 @@
+[
+ {
+  "area": "PYTHON BASICS",
+  "items": [
+   "Variables",
+   "Data types",
+   "Dynamic typing",
+   "Operators",
+   "Input and output",
+   "Type casting",
+   "f-strings",
+   "Indentation",
+   "Comments",
+   "None"
+  ]
+ },
+ {
+  "area": "CONTROL FLOW",
+  "items": [
+   "if elif else",
+   "for loop",
+   "while loop",
+   "range function",
+   "break and continue",
+   "Loop else",
+   "pass statement",
+   "match statement",
+   "Ternary expression",
+   "Truthy and falsy"
+  ]
+ },
+ {
+  "area": "STRINGS",
+  "items": [
+   "String slicing",
+   "String immutability",
+   "String methods",
+   "split and join",
+   "String formatting",
+   "Escape characters",
+   "Raw strings",
+   "Membership test",
+   "String comparison",
+   "Unicode basics"
+  ]
+ },
+ {
+  "area": "LISTS AND TUPLES",
+  "items": [
+   "List methods",
+   "List slicing",
+   "List copying",
+   "Nested lists",
+   "List comprehension",
+   "Sorting lists",
+   "Tuple packing",
+   "Tuple unpacking",
+   "Named tuples",
+   "Mutable vs immutable"
+  ]
+ },
+ {
+  "area": "DICTS AND SETS",
+  "items": [
+   "Dictionary methods",
+   "Dict comprehension",
+   "get vs indexing",
+   "Hashable keys",
+   "Iterating dicts",
+   "Set operations",
+   "Frozenset",
+   "defaultdict",
+   "Counter",
+   "Insertion order"
+  ]
+ },
+ {
+  "area": "FUNCTIONS",
+  "items": [
+   "def and return",
+   "Default arguments",
+   "Mutable default trap",
+   "*args",
+   "**kwargs",
+   "Keyword-only arguments",
+   "Lambda functions",
+   "LEGB scope",
+   "global and nonlocal",
+   "Closures"
+  ]
+ },
+ {
+  "area": "OOP IN PYTHON",
+  "items": [
+   "Classes and objects",
+   "__init__ method",
+   "self keyword",
+   "Class vs instance attributes",
+   "Inheritance",
+   "super function",
+   "Method overriding",
+   "Dunder methods",
+   "classmethod and staticmethod",
+   "property decorator"
+  ]
+ },
+ {
+  "area": "ERRORS AND FILES",
+  "items": [
+   "try except",
+   "else and finally",
+   "raise statement",
+   "Custom exceptions",
+   "Exception chaining",
+   "with statement",
+   "Context managers",
+   "File modes",
+   "Reading files",
+   "Writing files"
+  ]
+ },
+ {
+  "area": "MODULES AND PACKAGES",
+  "items": [
+   "import statement",
+   "from import",
+   "__name__ main check",
+   "Packages",
+   "__init__.py",
+   "pip",
+   "Virtual environments",
+   "Standard library",
+   "sys.path",
+   "requirements.txt"
+  ]
+ },
+ {
+  "area": "ADVANCED PYTHON",
+  "items": [
+   "Iterators",
+   "Generators",
+   "yield keyword",
+   "Generator expressions",
+   "Decorators",
+   "functools.wraps",
+   "map filter reduce",
+   "Shallow vs deep copy",
+   "is vs ==",
+   "GIL and threading"
+  ]
+ }
+]

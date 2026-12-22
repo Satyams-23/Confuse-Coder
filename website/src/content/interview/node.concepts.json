@@ -1,0 +1,152 @@
+[
+ {
+  "area": "NODE BASICS",
+  "items": [
+   "Node.js runtime",
+   "V8 engine",
+   "REPL",
+   "node command",
+   "package.json",
+   "global object",
+   "globalThis",
+   "process object",
+   "process.argv",
+   "process.env"
+  ]
+ },
+ {
+  "area": "MODULES",
+  "items": [
+   "CommonJS",
+   "require",
+   "module.exports",
+   "exports shortcut",
+   "module wrapper",
+   "require cache",
+   "ES modules",
+   "import and export",
+   "__dirname",
+   "built-in modules"
+  ]
+ },
+ {
+  "area": "NPM AND PACKAGES",
+  "items": [
+   "npm install",
+   "dependencies",
+   "devDependencies",
+   "semantic versioning",
+   "package-lock.json",
+   "npm scripts",
+   "npx",
+   "global packages",
+   "node_modules",
+   "npm audit"
+  ]
+ },
+ {
+  "area": "ASYNC PROGRAMMING",
+  "items": [
+   "callbacks",
+   "error-first callbacks",
+   "callback hell",
+   "promises",
+   "async await",
+   "Promise.all",
+   "Promise.allSettled",
+   "Promise.race",
+   "util.promisify",
+   "try catch"
+  ]
+ },
+ {
+  "area": "EVENT LOOP",
+  "items": [
+   "call stack",
+   "libuv",
+   "timers phase",
+   "poll phase",
+   "check phase",
+   "process.nextTick",
+   "setImmediate",
+   "microtask queue",
+   "thread pool",
+   "blocking code"
+  ]
+ },
+ {
+  "area": "EVENTS",
+  "items": [
+   "EventEmitter",
+   "on and emit",
+   "once",
+   "error event",
+   "removeListener",
+   "prependListener",
+   "listener order",
+   "setMaxListeners",
+   "events.once",
+   "custom emitter class"
+  ]
+ },
+ {
+  "area": "FILE SYSTEM AND BUFFERS",
+  "items": [
+   "fs module",
+   "readFile",
+   "writeFile",
+   "fs promises",
+   "sync vs async",
+   "path module",
+   "path.join",
+   "Buffer",
+   "character encoding",
+   "fs.watch"
+  ]
+ },
+ {
+  "area": "STREAMS",
+  "items": [
+   "Readable",
+   "Writable",
+   "Duplex",
+   "Transform",
+   "pipe",
+   "pipeline",
+   "backpressure",
+   "highWaterMark",
+   "drain event",
+   "object mode"
+  ]
+ },
+ {
+  "area": "HTTP AND EXPRESS",
+  "items": [
+   "http module",
+   "createServer",
+   "request object",
+   "response object",
+   "status codes",
+   "Express basics",
+   "routing",
+   "middleware",
+   "error middleware",
+   "REST endpoints"
+  ]
+ },
+ {
+  "area": "SCALING AND PERFORMANCE",
+  "items": [
+   "worker threads",
+   "cluster module",
+   "child_process",
+   "spawn vs exec",
+   "CPU-bound tasks",
+   "memory leaks",
+   "garbage collection",
+   "profiling",
+   "unhandled rejections",
+   "graceful shutdown"
+  ]
+ }
+]

@@ -1,3 +1,9 @@
+import cn from "@/content/interview/cn.json";
+import cnConcepts from "@/content/interview/cn.concepts.json";
+import python from "@/content/interview/python.json";
+import pythonConcepts from "@/content/interview/python.concepts.json";
+import node from "@/content/interview/node.json";
+import nodeConcepts from "@/content/interview/node.concepts.json";
 import rest from "@/content/interview/rest.json";
 import restConcepts from "@/content/interview/rest.concepts.json";
 import react from "@/content/interview/react.json";
@@ -18,6 +24,9 @@ export type Topic = { slug: string; name: string; lang: string; questions: Quest
 
 /** Newest first. To add a topic: drop src/content/interview/<slug>.json and add one line here. */
 export const TOPICS: Topic[] = [
+  { slug: "cn", name: "Computer Networks", lang: "Python 3.13", questions: cn, concepts: cnConcepts },
+  { slug: "python", name: "Python", lang: "Python 3.13", questions: python, concepts: pythonConcepts },
+  { slug: "node", name: "Node.js", lang: "Node.js 22", questions: node, concepts: nodeConcepts },
   { slug: "react", name: "React", lang: "React 19 (Node 22)", questions: react, concepts: reactConcepts },
   { slug: "rest", name: "REST API", lang: "Node.js 22", questions: rest, concepts: restConcepts },
   { slug: "dbms", name: "DBMS", lang: "SQLite 3.45", questions: dbms, concepts: dbmsConcepts },

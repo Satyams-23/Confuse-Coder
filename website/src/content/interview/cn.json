@@ -1,0 +1,165 @@
+[
+ {
+  "level": "Easy",
+  "q": "What is the difference between LAN, MAN and WAN?",
+  "answer": "LAN covers a small area like a home or office, MAN covers a city, WAN covers countries (the internet is the biggest WAN). Bigger area usually means more latency and cost."
+ },
+ {
+  "level": "Easy",
+  "q": "What does a hub, a switch and a router each do?",
+  "answer": "A hub repeats every signal to all ports. A switch learns MAC addresses and sends a frame only to the right port (layer 2). A router forwards packets between different networks using IP addresses (layer 3)."
+ },
+ {
+  "level": "Easy",
+  "q": "Name the 7 OSI layers in order.",
+  "answer": "Physical, Data link, Network, Transport, Session, Presentation, Application. The TCP/IP model merges them into 4: Link, Internet, Transport, Application."
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between bandwidth, throughput and latency?",
+  "answer": "Bandwidth is the maximum data rate of a link, throughput is the rate you actually get, and latency is the time one bit takes to reach the other side."
+ },
+ {
+  "level": "Easy",
+  "q": "What is a MAC address and how is it different from an IP address?",
+  "answer": "A MAC address is a 48-bit hardware address used inside one local network (layer 2). An IP address is a logical address used to route across networks (layer 3). ARP maps an IP to a MAC on the local network."
+ },
+ {
+  "level": "Easy",
+  "q": "Which IPv4 ranges are private?",
+  "answer": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. They are not routed on the public internet, so NAT is used to go out.",
+  "code": "import ipaddress\nfor ip in [\"10.0.0.5\", \"172.20.1.1\", \"172.32.0.1\", \"192.168.1.1\", \"8.8.8.8\"]:\n    print(ip, ipaddress.ip_address(ip).is_private)",
+  "output": "10.0.0.5 True\n172.20.1.1 True\n172.32.0.1 False\n192.168.1.1 True\n8.8.8.8 False",
+  "source": "https://www.rfc-editor.org/rfc/rfc1918.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the loopback address and why is IPv6 needed?",
+  "answer": "127.0.0.1 (IPv4) and ::1 (IPv6) point to your own machine. IPv6 uses 128-bit addresses because 32-bit IPv4 addresses ran out.",
+  "code": "import ipaddress\nprint(ipaddress.ip_address(\"127.0.0.1\").is_loopback)\nprint(ipaddress.ip_address(\"::1\").is_loopback)\nprint(ipaddress.ip_address(\"2001:db8::1\").version)",
+  "output": "True\nTrue\n6",
+  "source": "https://docs.python.org/3/library/ipaddress.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What does DNS do?",
+  "answer": "DNS turns a domain name into records such as an IP address (A/AAAA). It is a distributed tree of name servers; resolvers cache answers for the record's TTL.",
+  "source": "https://www.rfc-editor.org/rfc/rfc1034.html"
+ },
+ {
+  "level": "Medium",
+  "q": "For 192.168.1.0/26, find the subnet mask, total addresses, usable hosts and broadcast address.",
+  "answer": "/26 leaves 6 host bits: 2^6 = 64 addresses, 62 usable (minus network and broadcast). Mask 255.255.255.192, broadcast 192.168.1.63.",
+  "code": "import ipaddress\nnet = ipaddress.ip_network(\"192.168.1.0/26\")\nprint(net.netmask)\nprint(net.num_addresses)\nprint(len(list(net.hosts())))\nprint(net.network_address, net.broadcast_address)",
+  "output": "255.255.255.192\n64\n62\n192.168.1.0 192.168.1.63",
+  "source": "https://docs.python.org/3/library/ipaddress.html"
+ },
+ {
+  "level": "Medium",
+  "q": "Split 10.0.0.0/24 into 4 equal subnets.",
+  "answer": "Borrow 2 bits: /26. Each subnet has 64 addresses and 62 usable hosts.",
+  "code": "import ipaddress\nnet = ipaddress.ip_network(\"10.0.0.0/24\")\nfor sub in net.subnets(new_prefix=26):\n    print(sub, sub.num_addresses - 2, \"hosts\")",
+  "output": "10.0.0.0/26 62 hosts\n10.0.0.64/26 62 hosts\n10.0.0.128/26 62 hosts\n10.0.0.192/26 62 hosts",
+  "source": "https://docs.python.org/3/library/ipaddress.html"
+ },
+ {
+  "level": "Medium",
+  "q": "How do you quickly count hosts for a CIDR prefix?",
+  "answer": "Total = 2^(32 - prefix). Usable hosts = total - 2 for normal subnets (network and broadcast are reserved). /32 is a single host.",
+  "code": "for prefix in [24, 26, 30, 32]:\n    total = 2 ** (32 - prefix)\n    usable = total - 2 if prefix <= 30 else total\n    print(f\"/{prefix}\", total, usable)",
+  "output": "/24 256 254\n/26 64 62\n/30 4 2\n/32 1 1"
+ },
+ {
+  "level": "Medium",
+  "q": "Are 192.168.10.100 and 192.168.10.200 in the same /25 subnet?",
+  "answer": "No. 192.168.10.0/25 covers .0 to .127, so .200 is in the next subnet and traffic must go through a router.",
+  "code": "import ipaddress\nnet = ipaddress.ip_network(\"192.168.10.0/25\")\nfor ip in [\"192.168.10.100\", \"192.168.10.200\"]:\n    print(ip, ipaddress.ip_address(ip) in net)",
+  "output": "192.168.10.100 True\n192.168.10.200 False",
+  "source": "https://docs.python.org/3/library/ipaddress.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the TCP three way handshake?",
+  "answer": "Client sends SYN, server replies SYN-ACK, client sends ACK. Both sides agree on starting sequence numbers before data flows.",
+  "source": "https://www.rfc-editor.org/rfc/rfc9293.html"
+ },
+ {
+  "level": "Medium",
+  "q": "TCP vs UDP: when would you use each?",
+  "answer": "TCP gives a reliable, in-order byte stream with handshake, retransmission and congestion control (web, mail, files). UDP has an 8-byte header and no delivery guarantee, so it is faster for DNS, video calls and games.",
+  "code": "import socket\nrx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nrx.bind((\"127.0.0.1\", 0))\ntx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ntx.sendto(b\"one\", rx.getsockname())\ntx.sendto(b\"two\", rx.getsockname())\nprint(rx.recvfrom(1024)[0])\nprint(rx.recvfrom(1024)[0])\nprint(tx.type == socket.SOCK_DGRAM)",
+  "output": "b'one'\nb'two'\nTrue",
+  "source": "https://www.rfc-editor.org/rfc/rfc768.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What do NAT and DHCP do?",
+  "answer": "DHCP gives a device its IP, mask, gateway and DNS server automatically. NAT lets many private IPs share one public IP by rewriting addresses and ports at the router."
+ },
+ {
+  "level": "Medium",
+  "q": "What are common HTTP status code classes?",
+  "answer": "1xx info, 2xx success (200 OK, 201 Created), 3xx redirect (301, 304), 4xx client error (400, 401, 403, 404), 5xx server error (500, 503). HTTP itself is stateless; cookies add sessions.",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+ },
+ {
+  "level": "Medium",
+  "q": "Break this URL into parts: https://example.com:8443/search?q=cn#top",
+  "answer": "Scheme https, host example.com, port 8443, path /search, query q=cn, fragment top. The fragment is never sent to the server.",
+  "code": "from urllib.parse import urlsplit\nu = urlsplit(\"https://example.com:8443/search?q=cn#top\")\nprint(u.scheme, u.hostname, u.port)\nprint(u.path, u.query, u.fragment)",
+  "output": "https example.com 8443\n/search q=cn top"
+ },
+ {
+  "level": "Medium",
+  "q": "What do ping and traceroute use?",
+  "answer": "Ping uses ICMP: it sends an echo request and waits for the echo reply, which shows reachability and round-trip time. Traceroute sends probes with a growing TTL (UDP by default on Linux and macOS, ICMP in Windows tracert). Each router that drops a probe at TTL 0 replies with ICMP Time Exceeded, which reveals the path."
+ },
+ {
+  "level": "Hard",
+  "q": "Write a tiny TCP echo server and client using sockets.",
+  "answer": "Server: socket, bind, listen, accept, recv, send. Client: connect, send, recv. Port 0 lets the OS pick a free port.",
+  "code": "import socket, threading\nsrv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsrv.bind((\"127.0.0.1\", 0))\nsrv.listen()\nport = srv.getsockname()[1]\ndef serve():\n    conn, _ = srv.accept()\n    data = conn.recv(1024)\n    conn.sendall(data.upper())\n    conn.close()\nt = threading.Thread(target=serve)\nt.start()\ncli = socket.create_connection((\"127.0.0.1\", port))\ncli.sendall(b\"hello tcp\")\nprint(cli.recv(1024))\ncli.close()\nt.join()\nsrv.close()",
+  "output": "b'HELLO TCP'",
+  "source": "https://docs.python.org/3/library/socket.html"
+ },
+ {
+  "level": "Hard",
+  "q": "Why can two TCP sends arrive in one recv call?",
+  "answer": "TCP is a byte stream with no message boundaries, so the receiver may get bytes merged or split. Apps add their own framing, like a length prefix or newline. The code uses socketpair(), two connected local stream sockets, which show the same behaviour.",
+  "code": "import socket\na, b = socket.socketpair()\na.sendall(b\"abc\")\na.sendall(b\"def\")\nprint(b.recv(1024))\na.close(); b.close()",
+  "output": "b'abcdef'",
+  "source": "https://www.rfc-editor.org/rfc/rfc9293.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What is network byte order?",
+  "answer": "Big-endian. Multi-byte fields like ports are sent most significant byte first, so code converts from the host order (often little-endian) with htons or struct '!'.",
+  "code": "import struct, sys\nprint(sys.byteorder)\nprint(struct.pack(\"!H\", 443).hex())\nprint(struct.pack(\"<H\", 443).hex())",
+  "output": "little\n01bb\nbb01",
+  "source": "https://docs.python.org/3/library/socket.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What happens when you connect to a port where nothing is listening?",
+  "answer": "The other side replies with a TCP RST, so connect fails with 'connection refused' (errno 111 on Linux). A firewall that silently drops packets causes a timeout instead. The code output is from Linux; Windows uses a different error number and may show a timeout here.",
+  "code": "import socket\ns = socket.socket()\ns.bind((\"127.0.0.1\", 0))\nport = s.getsockname()[1]\ns.close()\ntry:\n    socket.create_connection((\"127.0.0.1\", port), timeout=2)\nexcept ConnectionRefusedError as e:\n    print(\"ConnectionRefusedError:\", e.errno)",
+  "output": "ConnectionRefusedError: 111",
+  "source": "https://docs.python.org/3/library/socket.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What is TIME_WAIT and why does it exist?",
+  "answer": "The side that closes first waits 2 x MSL after the last ACK, so a lost final ACK can be resent and old duplicate segments die before the same port pair is reused.",
+  "source": "https://www.rfc-editor.org/rfc/rfc9293.html"
+ },
+ {
+  "level": "Hard",
+  "q": "How does TLS make HTTPS secure?",
+  "answer": "In the TLS handshake the client checks the server's certificate, both sides agree on keys using asymmetric crypto, then data is encrypted with fast symmetric keys. This stops reading and tampering (man in the middle)."
+ },
+ {
+  "level": "Hard",
+  "q": "What happens when you type a URL in the browser and press Enter?",
+  "answer": "URL is parsed, DNS resolves the name (cache, then resolver), a TCP connection opens (three way handshake), TLS handshake for HTTPS, the HTTP request is sent, the server (often behind a load balancer or CDN) responds, and the browser renders the page and fetches more resources."
+ }
+]
