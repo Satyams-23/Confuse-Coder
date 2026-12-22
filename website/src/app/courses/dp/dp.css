@@ -1,0 +1,53 @@
+/* DP course. Prefixed "dp-"; everything else comes from recursion.css. */
+.dp-map {
+  width: min(100%, 380px);
+  justify-self: center;
+}
+.dp-map line {
+  stroke: #ff6a1a;
+  stroke-width: 7;
+}
+.dp-map rect {
+  stroke: var(--bg);
+  stroke-width: 4;
+}
+.dp-map text,
+.dp-coin {
+  font: 700 32px/1 var(--font-grotesk);
+  fill: #15110e;
+}
+.dp-map a:hover rect,
+.dp-map a:focus-visible rect {
+  stroke: var(--fg);
+}
+.dp-map a:focus-visible {
+  outline: none;
+}
+.dp-quiz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+.dp-quiz rect {
+  stroke: #15110e;
+  stroke-width: 2;
+}
+.dp-quiz path {
+  fill: none;
+  stroke: #ff6a1a;
+  stroke-width: 3;
+}
+.dp-num {
+  font: 700 24px/1 var(--font-grotesk);
+  fill: #15110e;
+}
+.dp-small {
+  font: 500 15px/1 var(--font-grotesk);
+  fill: var(--fg);
+}
+@media (max-width: 900px) {
+  .dp-map {
+    width: min(100%, 320px);
+  }
+}

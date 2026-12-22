@@ -5,6 +5,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Sections";
 import { T } from "@/components/T";
 import { LESSON_COUNT, LEVELS } from "@/lib/courses";
+import { DP_LESSONS, DP_LEVELS, DP_LIVE } from "@/lib/dp-course";
 import { GRAPH_LESSONS, GRAPH_LEVELS } from "./graphs/levels";
 import "../docs.css";
 import "./course.css";
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
 const COURSES = [
   { href: "/courses/recursion", cover: "subsets", name: "Recursion + Backtracking", levels: LEVELS.length, lessons: LESSON_COUNT, hi: "Pizza ke sawaal se shuru, Sudoku solver tak.", en: "Start with a pizza question, end with a Sudoku solver." },
   { href: "/courses/graphs", cover: "bfs", name: "Graphs", levels: GRAPH_LEVELS.length, lessons: GRAPH_LESSONS, hi: "Metro map se shuru, Dijkstra aur Word Ladder tak.", en: "Start with a metro map, end with Dijkstra, bridges and Word Ladder." },
+  // shows up once DP_LIVE is true (the page and its files are kept out of sync-public.sh until then)
+  ...(DP_LIVE ? [{ href: "/courses/dp", cover: "coins", name: "Dynamic Programming", levels: DP_LEVELS.length, lessons: DP_LESSONS, hi: "Ek dohraye hue sawaal se shuru, tree aur bitmask tak.", en: "Start with one repeated question, end with trees and bitmasks." }] : []),
 ];
 
 export default function CoursesPage() {
