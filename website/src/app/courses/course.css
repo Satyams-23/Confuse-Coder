@@ -1,0 +1,553 @@
+/* Course pages. Uses d- pieces from docs.css; everything here is prefixed "c-". Flat colours only, no glow. */
+.c-page {
+  --m1: var(--accent);
+  --m2: var(--accent-2);
+  --m3: #7fb3ff;
+  --m4: #9be7c4;
+  --m5: #f28da8;
+  --m6: var(--fg);
+}
+.c-kicker {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font: 600 13px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.c-block {
+  margin-top: 72px;
+  scroll-margin-top: 80px;
+}
+.c-h2 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.c-sub {
+  margin: -8px 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* hero */
+.c-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  margin-top: 8px;
+}
+.c-title {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.c-title em {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* interview pass: an admit-card look */
+.c-pass {
+  position: relative;
+  border-radius: 14px;
+  background: var(--fg);
+  color: #121212;
+  transform: rotate(1.5deg);
+}
+.c-pass-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 14px 14px 0 0;
+  background: var(--accent);
+  font: 700 12px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.c-pass-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+  margin: 0;
+  padding: 20px;
+}
+.c-pass-body .wide {
+  grid-column: 1 / -1;
+}
+.c-pass-body dt {
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+.c-pass-body dd {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.c-pass-kit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #121212;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.c-pass-kit span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.c-pass-kit b {
+  color: var(--accent);
+  font-size: 16px;
+  white-space: nowrap;
+}
+.c-pass-kit:hover b,
+.c-pass-kit:focus-visible b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.c-pass-kit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.c-pass-tear {
+  position: relative;
+  margin: 0 18px;
+  border-top: 2px dashed #c9c4b8;
+}
+.c-pass-tear::before,
+.c-pass-tear::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.c-pass-tear::before {
+  left: -30px;
+}
+.c-pass-tear::after {
+  right: -30px;
+}
+.c-pass-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px 18px;
+  font: 700 13px/1 var(--font-mono);
+}
+.c-code {
+  flex: 1;
+  height: 34px;
+  background: repeating-linear-gradient(
+    90deg,
+    #121212 0 2px,
+    transparent 2px 5px,
+    #121212 5px 6px,
+    transparent 6px 9px,
+    #121212 9px 12px,
+    transparent 12px 14px
+  );
+}
+
+/* 14 days strip */
+.c-days {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 48px;
+  list-style: none;
+}
+.c-days li {
+  position: relative;
+}
+.c-days a {
+  display: block;
+  color: var(--fg);
+  text-decoration: none;
+}
+.c-days b {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mc) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mc) 45%, transparent);
+  font: 700 15px/1 var(--font-mono);
+  transition: background 0.15s, color 0.15s;
+}
+.c-days a:hover b,
+.c-days a:focus-visible b {
+  background: var(--mc);
+  color: #121212;
+}
+.c-days a:focus-visible {
+  outline: none;
+}
+.c-days span {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  width: max-content;
+  max-width: 150px;
+  padding-left: 9px;
+  border-left: 2px solid var(--mc);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.c-days .m1 {
+  --mc: var(--m1);
+}
+.c-days .m2 {
+  --mc: var(--m2);
+}
+.c-days .m3 {
+  --mc: var(--m3);
+}
+.c-days .m4 {
+  --mc: var(--m4);
+}
+.c-days .m5 {
+  --mc: var(--m5);
+}
+.c-days .m6 {
+  --mc: var(--m6);
+}
+
+/* what you'll learn + kit list */
+.c-learn ul,
+.c-ticks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-learn li,
+.c-ticks li {
+  position: relative;
+  padding-left: 28px;
+  line-height: 1.5;
+}
+.c-learn li::before,
+.c-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+/* syllabus */
+.c-modules {
+  display: grid;
+  gap: 10px;
+}
+.c-modules details {
+  border: 1px solid var(--d-line);
+  border-radius: 14px;
+  background: var(--d-soft);
+  overflow: hidden;
+  scroll-margin-top: 80px;
+}
+.c-modules details[open] {
+  border-color: color-mix(in srgb, var(--fg) 22%, transparent);
+}
+.c-modules summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 52px 18px 20px;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+.c-modules summary::-webkit-details-marker,
+.c-faq summary::-webkit-details-marker {
+  display: none;
+}
+.c-modules summary::after,
+.c-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font: 400 24px/1 var(--font-mono);
+}
+.c-modules details[open] > summary::after,
+.c-faq details[open] > summary::after {
+  content: "\2212";
+}
+.c-modules summary:focus-visible,
+.c-faq summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.c-mod-n {
+  font: 700 30px/1 var(--font-mono);
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+.c-mod-t {
+  font-weight: 700;
+  font-size: 18px;
+}
+.c-mod-t small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 400;
+}
+.c-modules ol {
+  margin: 0;
+  padding: 4px 0 10px;
+  list-style: none;
+  border-top: 1px solid var(--d-line);
+}
+.c-modules li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 20px;
+  line-height: 1.45;
+}
+.c-modules li a:not(.c-kit-tag) {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  text-underline-offset: 4px;
+}
+.c-modules li a:not(.c-kit-tag):hover {
+  color: var(--accent);
+}
+.c-kind {
+  font: 12px/1.6 var(--font-mono);
+  color: var(--muted);
+}
+.c-kind.k-prompt,
+.c-kind.k-practice {
+  color: var(--accent-2);
+}
+.c-off {
+  color: var(--muted);
+}
+.c-soon {
+  color: var(--muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.c-kit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font: 600 12px/1.5 var(--font-mono);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+/* before / after */
+.c-two {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 12px;
+}
+.c-say {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--d-line);
+  border-radius: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.c-say small {
+  display: block;
+  margin-bottom: 8px;
+  font: 600 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.c-say.good {
+  border-color: var(--accent);
+  color: var(--fg);
+  font-size: 17px;
+}
+.c-say.good small {
+  color: var(--accent);
+}
+
+/* kit card: the one place a price appears */
+.c-kit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 40px;
+  padding: 36px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 18px;
+  background: var(--d-soft);
+}
+.c-kit h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.c-kit-lead {
+  margin: 12px 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.c-ticks {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.c-buy {
+  align-self: start;
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--fg);
+  color: #121212;
+}
+.c-price {
+  margin: 0 0 18px;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.c-price small {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #6b6b6b;
+}
+.c-buy .d-btn {
+  display: flex;
+  justify-content: center;
+}
+.c-wait {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.c-buy-notes {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: #444;
+}
+.c-buy-notes li {
+  padding: 7px 0;
+  border-top: 1px solid #d9d4c8;
+}
+
+/* faq */
+.c-faq details {
+  border-top: 1px solid var(--d-line);
+}
+.c-faq details:last-child {
+  border-bottom: 1px solid var(--d-line);
+}
+.c-faq summary {
+  position: relative;
+  padding: 18px 44px 18px 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.c-faq summary::after {
+  right: 4px;
+}
+.c-faq p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .c-hero,
+  .c-kit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .c-pass {
+    max-width: 420px;
+  }
+  .c-days {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+}
+@media (max-width: 600px) {
+  .c-block {
+    margin-top: 56px;
+  }
+  .c-pass {
+    transform: none;
+  }
+  .c-days {
+    row-gap: 58px;
+    padding-bottom: 52px;
+  }
+  .c-days span {
+    max-width: 104px;
+    font-size: 12px;
+  }
+  .c-learn ul,
+  .c-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c-kit {
+    padding: 22px;
+  }
+  .c-modules summary {
+    gap: 14px;
+    padding: 16px 44px 16px 16px;
+  }
+  .c-mod-n {
+    font-size: 24px;
+  }
+  .c-modules li {
+    grid-template-columns: 70px minmax(0, 1fr);
+    padding: 10px 16px;
+  }
+  .c-modules li > :nth-child(3) {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -4px;
+  }
+}

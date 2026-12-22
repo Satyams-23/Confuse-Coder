@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { SHOW_COURSES } from "@/lib/courses";
 import { LangSwitch } from "./LangSwitch";
 
-const LINKS = [
+const LINKS: { href: string; label: string; also?: string[] }[] = [
   { href: "/notes", label: "Learn", also: ["/learn"] },
-  { href: "/interview", label: "Interview", also: ["/courses"] },
+  { href: "/interview", label: "Interview", also: ["/courses/fresher-software-engineer"] },
+  ...(SHOW_COURSES ? [{ href: "/courses", label: "Courses" }] : []),
   { href: "/r/jobs", label: "Jobs" },
   { href: "/projects", label: "Projects" },
   { href: "/roadmaps", label: "Roadmaps" },
@@ -19,6 +21,7 @@ export function Nav() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const here = (l: (typeof LINKS)[number]) =>
+    !(l.href === "/courses" && path.startsWith("/courses/fresher")) &&
     [l.href, ...(l.also ?? [])].some(
       (p) => path === p || path.startsWith(p + "/"),
     );

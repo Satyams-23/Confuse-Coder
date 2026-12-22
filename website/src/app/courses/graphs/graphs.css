@@ -1,0 +1,51 @@
+/* Graphs course. Prefixed "g-"; everything else comes from recursion.css. */
+.g-map {
+  width: min(100%, 380px);
+  justify-self: center;
+}
+.g-map line {
+  stroke: color-mix(in srgb, var(--fg) 30%, transparent);
+  stroke-width: 4;
+}
+.g-map line.on {
+  stroke: #ff6a1a;
+  stroke-width: 7;
+}
+.g-map circle {
+  stroke: var(--bg);
+  stroke-width: 6;
+}
+.g-map text,
+.g-room {
+  font: 700 28px/1 var(--font-grotesk);
+  fill: #15110e;
+}
+.g-map a:hover circle,
+.g-map a:focus-visible circle {
+  stroke: var(--fg);
+}
+.g-map a:focus-visible {
+  outline: none;
+}
+.g-quiz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+.g-quiz line {
+  stroke: color-mix(in srgb, var(--fg) 40%, transparent);
+  stroke-width: 3;
+}
+.g-room {
+  font-size: 21px;
+}
+.g-day {
+  font: 500 15px/1 var(--font-grotesk);
+  fill: var(--fg);
+}
+@media (max-width: 900px) {
+  .g-map {
+    width: min(100%, 320px);
+  }
+}
