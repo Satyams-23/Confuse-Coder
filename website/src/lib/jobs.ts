@@ -2,7 +2,7 @@
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
 // Remove an entry as soon as its link is dead. A passed lastDate moves to "Closed" by itself (isClosed). Update UPDATED on every change.
 
-export const UPDATED = "21 Dec 2026";
+export const UPDATED = "22 Dec 2026";
 
 export type Job = {
   company: string;
@@ -115,6 +115,9 @@ export const DRIVES: Job[] = [
 
 // Live fresher openings (0–2 yrs welcome). Naukri listings: open, then use "Apply on company site" when shown.
 export const FRESHER: Job[] = [
+  {company: "Autodesk", role: "Software Engineer - Intelligent Experiences (26WD102347)", where: "Bengaluru", exp: "Entry level · little or no prior professional experience required · Bachelor's in CS, IT, software engineering or related", status: "confirmed", note: "Basics of one programming language, DSA, OOP and APIs. Academic projects or internships preferred. Checked 22 Dec 2026.", url: "https://jobs.autodesk.com/careers/job/1443154935815", via: "jobs.autodesk.com"},
+  {company: "Oracle", role: "Software Developer Engineer (Job 352946)", where: "Bengaluru", exp: "0 to 2+ years", status: "confirmed", note: "Work on distributed systems with guidance from senior engineers. Checked 22 Dec 2026.", url: "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/352946/", via: "Oracle Careers (oraclecloud.com)"},
+  {company: "Deloitte", role: "Business Analyst, AI & Data (62350944)", where: "Gurugram", exp: "0-2 years · BTech / MBA", status: "confirmed", note: "Jira, Confluence and Excel; Power BI or Tableau is a plus. Checked 22 Dec 2026.", url: "https://southasiacareers.deloitte.com/job/Gurugram-Analyst-Business-Analysis-Gurugram-Artificial-Intelligence-&-Data-Robotics-Process-Automatio/62350944/", via: "southasiacareers.deloitte.com"},
   {company: "Citi", role: "Java Full Stack Developer - Spring Boot & Angular (Job Req 261013933)", where: "Chennai · hybrid", exp: "0-2 years · Bachelor's degree or equivalent", posted: "18 Dec", status: "confirmed", note: "Hands-on Java, Spring Boot and Angular. Checked 21 Dec 2026.", url: "https://jobs.citi.com/job/-/-/287/104755437920", via: "jobs.citi.com"},
   {company: "Cashfree Payments", role: "Technical Solution Engineer 1", where: "Bengaluru · on-site", exp: "0-1 years", status: "confirmed", note: "Java, Unix/Linux, and SQL queries for debugging. Checked 21 Dec 2026.", url: "https://careers.kula.ai/cashfree/70889-technical-solution-engineer-1", via: "careers.kula.ai (official)"},
   {company: "10decoders", role: "Full Stack Developer (Fresher)", where: "Madurai · work from office", exp: "0-1 year · final-year students or 2025/2026 graduates · BE / BTech / MCA / BCA / BSc in CS, IT or related", status: "confirmed", note: "Any one backend (Node.js / Java / Python / .NET), SQL or MongoDB, and a portfolio / GitHub link. Checked 21 Dec 2026.", url: "https://10decoders.keka.com/careers/jobdetails/149847", via: "10decoders.keka.com"},
