@@ -78,6 +78,7 @@ The projects in [`Project/`](Project/) put each concept into a small real-world 
 | 33 | [Hidden Line](Project/33_hidden_line/) | System prompt: write the one hidden line (ROLE + RULES + FORMAT) and put it in the request; same question, 3 personas, different answers; tests run offline | Python |
 | 35 | [Ten Line PDF Bot](Project/35_ten_line_pdf_bot/) | LangChain: join three ready-made parts (store, search, ask) into a bot that answers from a PDF; offline tests, plus the 10-line Gemini version | Python |
 | 36 | [Messy Take](Project/36_messy_take/) | Claude skill: messy face-cam recording → finished vertical reel (drops wrong takes, cuts pauses, mixed-font captions), 3 themes | Claude skill (Node + Python) |
+| 38 | [Code Made Video](Project/38_code_made_video/) | An 8 second 3D video made only from code: a chai glass character on a code editor; change one line and the colour changes | Remotion + Three.js (TypeScript) |
 | 00 | [Diwali Card Generator](Project/00_diwali_card_generator/) | Client-side canvas rendering | HTML, JavaScript |
 
 **How to use a project**

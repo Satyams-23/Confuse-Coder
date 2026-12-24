@@ -1,0 +1,15 @@
+{
+  "name": "code-made-video",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio src/index.tsx --gl=angle",
+    "render": "remotion render src/index.tsx lab3d out/video.mp4 --gl=angle --concurrency=1"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.540",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.540",
+    "three": "0.178.0"
+  }
+}
