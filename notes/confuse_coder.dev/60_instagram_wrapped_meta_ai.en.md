@@ -1,43 +1,39 @@
 # Instagram Wrapped 2026 with Meta AI
-*@confuse__coder.dev · DEV 60 · Reel: Reels from morning to 2 AM, how many hours in a year?*
+*@confuse__coder.dev · DEV 60 · Reel: How many reels did you watch this year?*
 
 ---
 
 ## 1. Idea in one line
-Make your Instagram Wrapped with Meta AI, but calculate the hours from your own Time spent number instead of a guess.
+Paste one prompt and Meta AI makes your Instagram Wrapped: how many reels you watched, how many per day, and a roast.
 
-## 2. Find your daily average
-1. Open your Instagram profile and tap ☰ at the top.
-2. Open **Your activity**, then **Time spent**.
-3. You will see your daily average for the last 7 days. Write it in minutes: 1h 36m = 96 minutes.
-
-Menu names can differ a little between app versions.
+## 2. How to make it
+1. Open Meta AI (the app or meta.ai) and log in with your Instagram account.
+2. Paste the prompt below.
+3. You get 6 cards. Put the one you like on your story.
 
 ## 3. Prompt
-Open Meta AI, replace `___` with your minutes, and paste.
 
 ```prompt
-Make my Instagram Wrapped 2026. Don't ask questions.
-My daily average from Instagram's Time spent page: ___ minutes a day.
-Use only this number for time: hours in the year = minutes x 365 / 60, full days = hours / 24. Show the working under the number.
-Make 4 tall story cards, one bold colour each: 1) Instagram Wrapped 2026. 2) Hours + full days. 3) My scroller personality title + a savage but friendly 2-line roast. 4) All numbers on one card for a screenshot.
-Do not invent any other number. If you don't have real data for something, leave it out.
-At the end tell me in one line which numbers came from my data.
+Make my Instagram Wrapped 2026 using my connected Instagram account. Don't ask questions.
+Make 6 tall story cards. Each card: one bold colour, one huge number or title, one short funny line.
+1) My name + Instagram Wrapped 2026. 2) Reels I watched this year + reels per day. 3) Hours I scrolled + how many full days that is. 4) My top 5 topics in percent, total 100. 5) My scroller personality title + a savage but friendly 2-line roast. 6) All the main numbers on one card, made for a screenshot.
+Base it on my real interests and activity. Where you don't have the exact number, estimate it and write "estimated" in small text.
+Also tell me in one line which numbers are real data and which are estimates.
+Don't show private messages or other people's names.
 ```
 
-## 4. What I tested
-I tried it three times from one account on 24 December 2026.
+## 4. My result
+I ran this prompt on 24 December 2026:
 
-| Prompt | Hours | Days |
-|---|---|---|
-| Viral style, first time | 412 | 17.2 |
-| Same prompt again | 912 | 38 |
-| Prompt above, example of 96 min | 584 | 24.3 |
+- **18,250 reels** in the year, which is 50 a day
+- Personality: **Professional Doomscroller Supreme**
+- Roast: "You don't watch reels, reels watch you back."
 
-Both of the first two times, Meta AI itself wrote: "Real data: none of the numbers". It could not find recent activity for my account, so it estimated. Your account may give a different result.
+## 5. Is the number real?
+Not in my case. Meta AI itself wrote: "Real data: none of the numbers". It could not find my recent activity, so it guessed. That is why the cards say "estimated". Your account may give a different result.
 
-## 5. Keep in mind
-- The yearly number is a **projection**: a 7-day average × 365. It is not a record of the whole year.
-- Time spent covers all of Instagram, not only reels.
-- For any AI recap, ask one line: "Which numbers are real data and which are estimates?"
+- Treat it as a fun story, not an exact record.
 - This is not an official Instagram feature. Never give an app your password.
+
+## 6. If you want your real time
+Open **Your activity → Time spent** on Instagram. It shows your daily average for the last 7 days.
