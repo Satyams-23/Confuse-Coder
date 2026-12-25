@@ -2,7 +2,7 @@
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
 // Remove an entry as soon as its link is dead. A passed lastDate moves to "Closed" by itself (isClosed). Update UPDATED on every change.
 
-export const UPDATED = "24 Dec 2026";
+export const UPDATED = "25 Dec 2026";
 
 export type Job = {
   company: string;
@@ -57,13 +57,13 @@ export const DRIVES: Job[] = [
   },
   {
     company: "Infosys",
-    role: "Graduate hiring (Systems Engineer)",
+    role: "Systems Engineer, 2027 batch registration",
     where: "India",
-    exp: "Freshers · 2027 batch reported",
+    exp: "2027 batch",
     status: "reported",
-    note: "Infosys hired ~8,000 freshers in Jul–Sep 2026, FY27 target 20,000.",
-    url: "https://www.infosys.com/careers/graduates.html",
-    via: "infosys.com",
+    note: "Campus registration form on Infosys's own survey site; opens with an email OTP. Tell your placement cell too. No last date shown. Checked 25 Dec 2026.",
+    url: "https://surveys.infosysapps.com/r/a/SEcampusregistration2027batch",
+    via: "surveys.infosysapps.com",
   },
   {
     company: "Cognizant",
@@ -115,6 +115,12 @@ export const DRIVES: Job[] = [
 
 // Live fresher openings (0–2 yrs welcome). Naukri listings: open, then use "Apply on company site" when shown.
 export const FRESHER: Job[] = [
+  {company: "Infosys", role: "Specialist Programmer (Trainee)", where: "Hyderabad / Bengaluru / Delhi NCR", exp: "0-2 yrs · 2024, 2025 or 2026 batch", pay: "₹10 / 16 / 21 LPA", note: "2,000 openings on the listing. No last date shown. Checked 25 Dec 2026.", url: "https://www.naukri.com/job-listings-specialist-programmer-trainee-infosys-hyderabad-bengaluru-delhi-ncr-0-to-2-years-151026016759", via: "naukri.com"},
+  {company: "Infosys", role: "Digital Specialist Engineer (Trainee)", where: "Hyderabad / Bengaluru / Delhi NCR", exp: "0-2 yrs · 2024, 2025 or 2026 batch", pay: "₹6.25 LPA + ₹75,000 bonus", note: "1,000 openings on the listing. No last date shown. Checked 25 Dec 2026.", url: "https://www.naukri.com/job-listings-digital-specialist-engineer-trainee-infosys-hyderabad-bengaluru-delhi-ncr-0-to-2-years-151026022319", via: "naukri.com"},
+  {company: "Cisco", role: "Software Engineer (004), Webex Developer Platform (2034667)", where: "Bengaluru · hybrid", exp: "No prior professional experience required · Bachelor's degree", status: "confirmed", note: "Backend code in Java, Python or Node.js, shown through coursework or projects; unit tests; be able to explain a backend feature. The page says Cisco replies after the holidays, from 4 January. Checked 25 Dec 2026.", url: "https://careers.cisco.com/global/en/job/CISCISGLOBAL2034667EXTERNALENGLOBAL/Software-Engineer-004", via: "careers.cisco.com"},
+  {company: "Amazon", role: "System Development Engineer I, Kindle Ingestion eXperience (10637187)", where: "Bengaluru", exp: "New-graduate-level coding skills · Bachelor's in CS, engineering or related, or equivalent experience", posted: "24 Dec", status: "confirmed", note: "One language such as Java, Python, Go, JavaScript or Ruby, plus Shell or Python scripting and Linux and networking basics. Checked 25 Dec 2026.", url: "https://www.amazon.jobs/en/jobs/10637187", via: "amazon.jobs"},
+  {company: "Apple", role: "Technical Analyst - ETS (200702178-0321)", where: "Bengaluru", exp: "0-2 years in a technical support, business analysis or data analyst role", posted: "25 Dec", status: "confirmed", note: "Support and data role, not a developer role. Good SQL, Excel reports, clear communication. Checked 25 Dec 2026.", url: "https://jobs.apple.com/en-us/details/200702178-0321/technical-analyst-ets", via: "jobs.apple.com"},
+  {company: "FlexTrade", role: "Associate Software Engineer", where: "Pune", exp: "0-2 years · fresh graduates with strong coding skills encouraged to apply · Bachelor's in CS, IT or related", status: "confirmed", note: "Checked 25 Dec 2026.", url: "https://careers.flextrade.com/o/associate-software-engineer-2", via: "careers.flextrade.com"},
   {company: "Reliance Jio", role: "Software Development Engineer I (87998646)", where: "Mumbai", exp: "0-3 years · BTech / BE (CS, IT, ECE preferable)", posted: "22 Dec", status: "confirmed", note: "Git, databases and SQL, basics of testing. HTML, CSS and JavaScript are a plus. Checked 24 Dec 2026.", url: "https://careers.jio.com/frmjobdescription.aspx?JBTITLE=sGslgdlpjIkipAB5vY0i/g==&jbID=DjyOfoOPOT/v42X9En7g3w==&funcCode=am1AraTXtX4/W/EJK6dzzw==", via: "careers.jio.com"},
   {company: "Byteridge", role: "Software Development Engineer - Freshers (BSPL-21577)", where: "Hyderabad · hybrid", exp: "2026 batch freshers only · BTech in CS, IT, ECE, EEE or a stream with CS subjects", lastDate: "28 Feb 2027", status: "confirmed", note: "DSA and OOP, SQL, Git, REST APIs, debugging, plus any one stack. The page says you don't need to know everything in the JD. Checked 24 Dec 2026.", url: "https://byteridge.turbohire.co/job/publicjobs/OMaaK6bKJGP76%2FRu1HsCq1bYjMQtZbC_UXSY5vRGUR_d7FaGcxUFdt9u7YSA42RX", via: "byteridge.turbohire.co (official)"},
   {company: "Greendzine Technologies", role: "Software Engineer, Product Development Trainee Program", where: "Bengaluru", exp: "Freshers, 0-1 year · Bachelor's or Master's in CS, IT, AI/ML, ECE or related · 7.0 CGPA", pay: "₹25,000/month fixed + ₹5,000 incentives, ₹30,000 + ₹10,000 after 3 months (Bachelor's)", posted: "21 Dec", lastDate: "28 Feb 2027", status: "confirmed", note: "2 positions. Trainee program, full-time offer depends on the evaluation. Checked 24 Dec 2026.", url: "https://careers.greendzine.in/jobs/Careers/395901000025861030/Software-Engineer---Product-development-Trainee-Program-PTP-", via: "careers.greendzine.in"},

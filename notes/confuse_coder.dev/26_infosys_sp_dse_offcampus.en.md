@@ -1,15 +1,19 @@
-# Infosys off-campus drive: Specialist Programmer & DSE (last date 30 Nov 2026)
+# Infosys freshers hiring: SP, DSE and Systems Engineer (25 Dec 2026)
 *@confuse__coder.dev · DEV 26 · Reel: "I'm a Specialist Programmer at Infosys"*
 
 ---
 
-## 1. In one line
-Infosys is hiring freshers (2024, 2025, 2026 batches) off-campus: **₹6.25 LPA to ₹21 LPA**. Apply on the official Infosys form; **the last date is Monday, 30 November 2026**.
+## 1. Where to apply
 
-**Apply link (official):** [surveys.infosysapps.com/r/a/DECSPDSEoffcampusregistration](https://surveys.infosysapps.com/r/a/DECSPDSEoffcampusregistration)
-Fill in the form yourself. Don't pay anyone; there are no "agents".
+| Batch | Role | Apply |
+|---|---|---|
+| 2024, 2025, 2026 | Specialist Programmer (Trainee) | [Naukri listing](https://www.naukri.com/job-listings-specialist-programmer-trainee-infosys-hyderabad-bengaluru-delhi-ncr-0-to-2-years-151026016759) |
+| 2024, 2025, 2026 | Digital Specialist Engineer (Trainee) | [Naukri listing](https://www.naukri.com/job-listings-digital-specialist-engineer-trainee-infosys-hyderabad-bengaluru-delhi-ncr-0-to-2-years-151026022319) |
+| 2027 | Systems Engineer | [Infosys campus registration form](https://surveys.infosysapps.com/r/a/SEcampusregistration2027batch) |
 
-## 2. Roles and salary
+None of the three shows a last date, so apply early. Don't pay anyone.
+
+## 2. Salary
 
 | Role (Trainee) | CTC |
 |---|---|
@@ -17,26 +21,15 @@ Fill in the form yourself. Don't pay anyone; there are no "agents".
 | Specialist Programmer L2 | ₹16 LPA |
 | Specialist Programmer L1 | ₹10 LPA + ₹1 lakh joining bonus |
 | Digital Specialist Engineer | ₹6.25 LPA + ₹75,000 joining bonus |
-
-You don't choose a role. It's decided by your level test + interview performance.
+| Systems Engineer (2027) | ₹3.6 LPA (reported by job sites, not confirmed by Infosys) |
 
 ## 3. Who can apply
-- **Batch:** UG/PG 2024, 2025 or 2026 only.
-- **Degree:** BE, BTech, ME, MTech, MCA, MSc (5-year integrated).
-- **Branch:** CSE, Information Science, IT, Data Science / AI & ML, Cybersecurity, Software Engineering, ECE, EEE, and branches allied to CS/IT.
-- **CGPA / %:** enter the **simple average** of all subjects and semesters (electives, practicals, languages all included). Don't enter your best semester.
+- **SP and DSE:** 2024, 2025 or 2026 batch, 0-2 years of experience. BE/BTech, MTech, MCA or MSc, any specialization.
+- **Systems Engineer:** 2027 batch. The form opens with an email OTP. It is a campus registration form, so tell your placement cell too.
 
-**Not eligible:**
-- Anyone who took any selection process of Infosys or an Infosys group company (like Infosys BPM) **on or after 10 September 2026**.
-- Current Infosys employees.
+## 4. What the questions are like
+The last SP/DSE drive had a 3-hour in-person coding test, then an interview. The listings do not state this round's pattern.
 
-## 4. Process
-1. Online form (by 30 Nov).
-2. Profile screening (based on eligibility).
-3. **Assessment: in person**, at an Infosys designated centre, **3 hours**, programming questions (easy to hard).
-4. **In-person interview.**
-
-## 5. What the questions are like
 This is the general pattern (my experience + the publicly shared pattern), not real questions. It changes a little every batch.
 
 | Question | Level | What it usually is |
@@ -50,8 +43,8 @@ This is the general pattern (my experience + the publicly shared pattern), not r
 - You can get partial marks on hidden test cases, so submit a brute force first, then optimise.
 - The more questions you fully solve, the higher the level (DSE → SP L1 → L2 → L3). The interview counts too.
 
-## 6. What to study (in this order)
-5 days are left for the form, and the test comes after that. Follow this order:
+## 5. What to study (in this order)
+Follow this order:
 
 1. **Language + STL/Collections** (1-2 days): vector/ArrayList, map/HashMap, set, priority_queue, sort with a comparator.
 2. **Arrays, strings, hashing, two pointers, sliding window**: Q1 comes from here.
@@ -70,8 +63,8 @@ This is the general pattern (my experience + the publicly shared pattern), not r
 
 **How to practise:** 1 easy + 1 medium every day + 1 hard every other day. Once a week, a 3-hour mock: 3 questions (easy, medium, hard) without a break.
 
-## 7. Prep: advice from a Specialist Programmer
-This is my personal advice, not an official Infosys guide.
+## 6. Prep: advice from a Specialist Programmer
+This is for the SP/DSE coding test; the Systems Engineer test may differ. This is my personal advice, not an official Infosys guide.
 
 - **It's coding only.** Spend the time you'd spend cramming MCQs/aptitude on coding.
 - **Topics:** arrays, strings, hashing, two pointers, sorting + binary search, greedy, recursion, **dynamic programming**, graph (BFS/DFS) basics.
@@ -82,9 +75,8 @@ This is my personal advice, not an official Infosys guide.
 
 Free practice: LeetCode (Easy → Medium, DP tag), HackerRank / CodeChef contests with a timer.
 
-## 8. Keep in mind
-- On the last date the form server may be slow. **Fill it in today.**
-- You'll have to go to a centre, so choose your city carefully.
-- This isn't a referral drive. There's no referral code or bonus, only the link above.
+## 7. Keep in mind
+- No last date is shown, so a listing can close any time. **Apply today.**
+- This isn't a referral drive. There's no referral code or bonus, only the links above.
 
-*Source: official Infosys off-campus recruitment mail + registration form, checked 25 Nov 2026.*
+*Source: Infosys's Naukri listings and the Infosys survey form, checked 25 Dec 2026.*
