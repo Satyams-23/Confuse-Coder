@@ -180,3 +180,46 @@ export function sleigh(parent) {
   for (const z of [-.15, .15]) { const c = new THREE.CatmullRomCurve3([[.45, .68, z * 1.6], [1.1, .3, z], [1.95, .45, z * .7]].map(q => new THREE.Vector3(...q))); add(g, new THREE.TubeGeometry(c, 16, .013, 5), gold).castShadow = false; }
   return g;
 }
+
+/* ---------- New Year: the old year plays against you, and the clock runs to midnight ---------- */
+export function yearGuy(parent, text, color = '#5a6a92') {                 // a grumpy calendar with arms and legs
+  const g = new THREE.Group(), dark = mat('#2a3150', .7), glove = mat('#f2f2f2', .8); parent.add(g);
+  const face = canvasTex(320, 256, (c, W, H) => {
+    c.fillStyle = '#e9e4d6'; c.fillRect(0, 0, W, H); c.fillStyle = color; c.fillRect(0, 0, W, 62); c.fillStyle = '#1b2036';
+    for (const s of [-1, 1]) { c.beginPath(); c.arc(W / 2 + s * 46, 34, 13, 0, 7); c.fillStyle = '#fff'; c.fill(); c.beginPath(); c.arc(W / 2 + s * 42, 37, 6.5, 0, 7); c.fillStyle = '#111'; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 8; c.beginPath(); c.moveTo(W / 2 + s * 68, 8); c.lineTo(W / 2 + s * 26, 24); c.stroke(); }
+    c.fillStyle = '#1b2036'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${text.length > 3 ? 138 : 150}px "Baloo 2",sans-serif`; c.fillText(text, W / 2, 166, W - 24);
+  });
+  add(g, new THREE.BoxGeometry(1.15, .92, .16), [mat(color), mat(color), mat(color), mat(color), mat('#fff', .8, { map: face }), mat(color)], 0, 1.3, 0);
+  for (const x of [-.32, 0, .32]) { const r = add(g, new THREE.TorusGeometry(.07, .02, 6, 14), mat('#d5d9e6', .3), x, 1.77, 0); r.rotation.y = Math.PI / 2; }
+  const leg = s => { const p = new THREE.Group(); p.position.set(s * .24, .86, 0); add(p, new THREE.CapsuleGeometry(.075, .6, 4, 8), dark, 0, -.38, 0); add(p, new THREE.BoxGeometry(.17, .11, .32), mat('#e23b4e', .6), 0, -.79, .07); g.add(p); return p; };
+  const arm = s => { const p = new THREE.Group(); p.position.set(s * .6, 1.45, 0); add(p, new THREE.CapsuleGeometry(.055, .5, 4, 8), dark, 0, -.3, 0); add(p, new THREE.SphereGeometry(.09, 10, 8), glove, 0, -.62, 0); g.add(p); return p; };
+  return Object.assign(g, { l1: leg(-1), l2: leg(1), a1: arm(-1), a2: arm(1) });
+}
+export function clockFace(parent, x, y, z, w) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 512; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = add(parent, new THREE.PlaneGeometry(w, w), new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: false }), x, y, z); m.castShadow = false;
+  const g = glow('#ffb52e', w * 1.8); g.material.opacity = .45; g.position.set(x, y, z - .3); parent.add(g);
+  m.set = min => {                                                       // minutes left to 12:00
+    const c = cv.getContext('2d'), P = Math.PI; c.clearRect(0, 0, 512, 512); c.save(); c.translate(256, 256);
+    c.beginPath(); c.arc(0, 0, 250, 0, 7); c.fillStyle = '#f7b52b'; c.fill(); c.beginPath(); c.arc(0, 0, 222, 0, 7); c.fillStyle = min ? '#141a44' : '#fff3c9'; c.fill();
+    for (let i = 0; i < 12; i++) { c.save(); c.rotate(i * P / 6); c.fillStyle = min ? '#ffd35c' : '#b1700a'; c.fillRect(-7, -212, 14, i % 3 ? 26 : 46); c.restore(); }
+    const hand = (a, l, t, col) => { c.save(); c.rotate(a); c.fillStyle = col; c.beginPath(); c.moveTo(-t, 26); c.lineTo(-t * .7, -l); c.lineTo(0, -l - 22); c.lineTo(t * .7, -l); c.lineTo(t, 26); c.fill(); c.restore(); };
+    hand(-min * P / 360, 112, 15, min ? '#fff' : '#7a3b00'); hand(-min * P / 30, 168, 10, min ? '#ff5d7a' : '#e2323f'); c.beginPath(); c.arc(0, 0, 18, 0, 7); c.fillStyle = '#f7b52b'; c.fill();
+    c.restore(); tex.needsUpdate = true;
+  };
+  return m;
+}
+export function danceFloor(cols, rows, dim = 1) {                          // tiles that change colour with the beat
+  const cv = document.createElement('canvas'); cv.width = cols * 24; cv.height = rows * 24; const c = cv.getContext('2d'), tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const hues = [262, 292, 328, 214, 188, 42]; let t = 1, k = 0;
+  tex.tick = dt => { if ((t += dt) < .48) return; t = 0; k++; for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const on = (i * 3 + j * 5 + k * 2) % 7 < 2; c.fillStyle = '#0c0b24'; c.fillRect(i * 24, j * 24, 24, 24); c.fillStyle = `hsl(${hues[(i + j * 2 + k) % 6]} 72% ${(on ? 46 : 21) * dim}%)`; c.fillRect(i * 24 + 1.5, j * 24 + 1.5, 21, 21); } tex.needsUpdate = true; };
+  tex.tick(0); return tex;
+}
+export function hotAirBalloon(parent) {
+  const g = new THREE.Group(); parent.add(g); g.legs = [];
+  const skin = canvasTex(512, 256, (c, W, H) => { for (let i = 0; i < 12; i++) { c.fillStyle = ['#6a2bd9', '#ffc93c', '#e8286b'][i % 3]; c.fillRect(i * W / 12, 0, W / 12 + 1, H); } c.fillStyle = '#141a44'; c.fillRect(0, 100, W, 62); c.fillStyle = '#ffd35c'; c.font = '800 58px "Baloo 2",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; for (let i = 0; i < 4; i++) c.fillText('2027', W * (i + .5) / 4, 134); });
+  const e = add(g, new THREE.SphereGeometry(.85, 32, 22), mat('#fff', .4, { map: skin }), 0, 1.0, 0); e.scale.y = 1.08; e.rotation.y = -.75;
+  add(g, new THREE.CylinderGeometry(.32, .2, .28, 20, 1, true), mat('#e8286b', .5, { side: THREE.DoubleSide }), 0, .06, 0); add(g, new THREE.BoxGeometry(.46, .32, .4), mat('#a8662d', .9), 0, -.42, 0); add(g, new THREE.BoxGeometry(.52, .07, .46), mat('#ffc93c', .4), 0, -.26, 0);
+  for (const x of [-.2, .2]) for (const z of [-.17, .17]) add(g, new THREE.CylinderGeometry(.012, .012, .32, 5), mat('#f3e6d0'), x, -.1, z);
+  const f = glow('#ff9a2e', .8); f.position.set(0, -.02, .1); g.add(f); g.flame = f; return g;
+}

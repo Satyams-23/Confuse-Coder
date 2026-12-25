@@ -1,6 +1,6 @@
 // One-tap cricket. Tap when the ball reaches the bat: good timing = six = one part of the message.
 import * as THREE from 'three';
-import { Sparks, PARTY, sound, mat, canvasTex, skyTex, glow, add, rnd, clamp, calm, santaHat, xmasTree, snowfall, goldSign, partyHat, snowman, candyTex } from './common.js';
+import { Sparks, PARTY, sound, mat, canvasTex, skyTex, glow, add, rnd, clamp, calm, santaHat, xmasTree, snowfall, goldSign, partyHat, snowman, candyTex, yearGuy, clockFace, danceFloor } from './common.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const SWING_TO_BALL = .09;                       // seconds from tap to bat meeting ball
@@ -23,8 +23,8 @@ export function createCricket(ui, xmas) {
 
   /* ground */
   const grass = canvasTex(1024, 1024, (x, w, h) => {
-    for (let i = 0; i < 20; i++) { x.fillStyle = xmas ? (i % 2 ? '#c3d8ea' : '#b2cbe1') : i % 2 ? '#3f9a3e' : '#358a38'; x.fillRect(0, i * h / 20, w, h / 20 + 1); }
-    for (let i = 0; i < 26000; i++) { x.fillStyle = xmas ? (Math.random() < .5 ? 'rgba(110,150,190,.16)' : 'rgba(255,255,255,.35)') : Math.random() < .5 ? 'rgba(20,70,20,.13)' : 'rgba(190,240,130,.1)'; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    for (let i = 0; i < 20; i++) { x.fillStyle = xmas ? (i % 2 ? '#c3d8ea' : '#b2cbe1') : i % 2 ? '#3a3192' : '#2f2780'; x.fillRect(0, i * h / 20, w, h / 20 + 1); }
+    for (let i = 0; i < 26000; i++) { x.fillStyle = xmas ? (Math.random() < .5 ? 'rgba(110,150,190,.16)' : 'rgba(255,255,255,.35)') : Math.random() < .5 ? 'rgba(10,8,50,.16)' : 'rgba(255,214,120,.16)'; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
   });
   const ground = add(scene, new THREE.CircleGeometry(66, 72), mat('#fff', 1, { map: grass }), 0, 0, -9); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.castShadow = false;
   const clay = canvasTex(256, 1024, (x, w, h) => {
@@ -32,11 +32,12 @@ export function createCricket(ui, xmas) {
     for (let i = 0; i < 5000; i++) { x.fillStyle = xmas ? (Math.random() < .5 ? 'rgba(30,90,150,.1)' : 'rgba(225,245,255,.13)') : Math.random() < .5 ? 'rgba(110,78,40,.13)' : 'rgba(255,240,205,.15)'; x.fillRect(Math.random() * w, Math.random() * h, rnd(1, 4), rnd(2, 16)); }
     x.strokeStyle = xmas ? 'rgba(230,248,255,.55)' : 'rgba(95,65,35,.4)'; for (let i = 0; i < 26; i++) { let a = Math.random() * w, b = Math.random() * h; x.beginPath(); x.moveTo(a, b); for (let k = 0; k < 5; k++) x.lineTo(a += rnd(-14, 14), b += rnd(-9, 9)); x.stroke(); }
   });
-  const pitch = add(scene, new THREE.PlaneGeometry(3.05, 25), mat('#fff', xmas ? .25 : 1, { map: clay }), 0, .012, -9.4); pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; pitch.castShadow = false;
+  const disco = xmas ? null : danceFloor(6, 48, .85);
+  const pitch = add(scene, new THREE.PlaneGeometry(3.05, 25), xmas ? mat('#fff', .25, { map: clay }) : new THREE.MeshStandardMaterial({ map: disco, roughness: .35, emissive: '#ffffff', emissiveMap: disco, emissiveIntensity: .35 }), 0, .012, -9.4); pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; pitch.castShadow = false;
   const white = new THREE.MeshBasicMaterial({ color: '#f6f6f0' });
   const line = (w, d, x, z) => { add(scene, new THREE.BoxGeometry(w, .006, d), white, x, .02, z).castShadow = false; };
   for (const [a, b] of [[STUMP_Z, -.32], [-19.2, -18]]) { line(2.64, .05, 0, a); line(3.3, .05, 0, b); line(.05, 1.7, -1.32, (a + b) / 2); line(.05, 1.7, 1.32, (a + b) / 2); }
-  const rope = add(scene, new THREE.TorusGeometry(62, xmas ? .3 : .16, 6, 120), xmas ? mat('#e01e2e') : white, 0, .15, -9); rope.rotation.x = Math.PI / 2; rope.castShadow = false;
+  const rope = add(scene, new THREE.TorusGeometry(62, xmas ? .3 : .16, 6, 120), xmas ? mat('#e01e2e') : new THREE.MeshBasicMaterial({ color: '#ffc93c' }), 0, .15, -9); rope.rotation.x = Math.PI / 2; rope.castShadow = false;
 
   /* stands: rows of people, LED boards, roof, floodlights */
   const ledTex = canvasTex(2048, 64, (x, w, h) => {
@@ -81,8 +82,9 @@ export function createCricket(ui, xmas) {
     add(g, new THREE.SphereGeometry(.125, 14, 12), skin, 0, 1.7, 0); const cap = add(g, new THREE.SphereGeometry(.135, 14, 8, 0, 6.3, 0, 1.5), shirt, 0, 1.72, 0); add(g, new THREE.BoxGeometry(.16, .02, .13), shirt, 0, 1.74, .16); cap.castShadow = false;
     scene.add(g); return Object.assign(g, part);
   }
-  const bowler = xmas ? snowman(scene, '#e01e2e') : fielder(red); if (xmas) bowler.scale.setScalar(1.15);
-  for (const [x, z] of [[-13, -24], [12, -27], [-24, -40], [23, -44], [5, -50], [-7, -56]]) { const f = xmas ? snowman(scene, x > 0 ? '#1d8a4a' : '#e01e2e') : fielder(red); f.position.set(x, 0, z); if (xmas) { f.scale.setScalar(1.3); f.a1.rotation.z = -2.3; f.a2.rotation.z = 2.3; continue; } f.a1.rotation.set(-.6, 0, .2); f.a2.rotation.set(-.6, 0, -.2); }
+  const bowler = xmas ? snowman(scene, '#e01e2e') : yearGuy(scene, '2026'); bowler.scale.setScalar(1.15); const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN'], TINT = ['#c0453f', '#2f7fb8', '#3a9a5b', '#c78a1c', '#8a4fc0', '#c0457f'];
+  let mi = 0;
+  for (const [x, z] of [[-13, -24], [12, -27], [-24, -40], [23, -44], [5, -50], [-7, -56]]) { const f = xmas ? snowman(scene, x > 0 ? '#1d8a4a' : '#e01e2e') : yearGuy(scene, MONTHS[mi], TINT[mi++]); f.position.set(x, 0, z); if (xmas) { f.scale.setScalar(1.3); f.a1.rotation.z = -2.3; f.a2.rotation.z = 2.3; continue; } f.scale.setScalar(1.35); f.a1.rotation.z = -.5; f.a2.rotation.z = .5; }
 
   // batter: right-handed, seen from behind the stumps
   const bt = new THREE.Group(); scene.add(bt);
@@ -98,7 +100,9 @@ export function createCricket(ui, xmas) {
   add(head, new THREE.BoxGeometry(.2, .018, .12), mat(xmas ? '#a3121f' : '#17409f', .25), 0, .03, -.18);
   for (let i = 0; i < 3; i++) { const b = add(head, new THREE.TorusGeometry(.14, .007, 5, 14, Math.PI), mat('#c8ccd6', .3), 0, -.03 - i * .04, -.03); b.rotation.x = -Math.PI / 2; }
   if (xmas) { for (const [bx, by, bz, r] of [[0, -.13, -.1, .1], [-.07, -.08, -.08, .075], [.07, -.08, -.08, .075], [0, -.22, -.07, .07]]) add(head, new THREE.SphereGeometry(r, 12, 10), mat('#fff', 1), bx, by, bz); const h = santaHat(head, 1.12); h.position.set(0, .13, .02); h.rotation.set(0, -.9, 0); for (const s of [-1, 1]) { xmasTree(scene, s * 15, 0, -58, 3.1, 1.5); xmasTree(scene, s * 7.5, 0, -64, 2.3, 1.5); } }
-  if (!xmas) { partyHat(head).position.set(0, .15, .02); goldSign(scene, '20', -11, 5, -60, 13); goldSign(scene, '27', 11, 5, -60, 13); }
+  if (!xmas) { partyHat(head).position.set(0, .15, .02); }
+  const clock3 = xmas ? null : clockFace(scene, -10, 6.4, -60, 10.5), oldY = xmas ? null : goldSign(scene, '2026', 8.5, 5.6, -60, 11), newY = xmas ? null : goldSign(scene, '2027', 8.5, 5.6, -60, 11);
+  const setClock = min => { if (!clock3) return; clock3.set(min); oldY.visible = min > 0; newY.visible = min === 0; };       // each six is one minute closer to midnight
   const snow = snowfall(scene, { w: 9, y0: 0, y1: 13, z0: -26, z1: 1, size: xmas ? .14 : .09, n: xmas ? 950 : 200, color: xmas ? '#ffffff' : '#ffd35c' });
   const arms = [-.17, .17].map(z => ({ s: V(-.42, 1.4, -.35 + z), up: limb(bt, .072, blue), low: limb(bt, .055, skin), z }));
 
@@ -110,14 +114,15 @@ export function createCricket(ui, xmas) {
   add(bat, new THREE.BoxGeometry(.125, .58, .045), mat('#fff', .55, { map: wood }), 0, -.5, 0); add(bat, new THREE.CylinderGeometry(.018, .02, .36, 10), dark, 0, -.06, 0);
   const gloves = [.05, -.07].map(y => { const g = add(bat, new THREE.SphereGeometry(.068, 12, 10), padM, 0, y, 0); g.scale.set(1, .85, 1.1); return g; });
 
-  const stumps = [], led = mat(xmas ? '#fff' : '#f3b13a', xmas ? .3 : .5, { emissive: '#ff2a1a', emissiveIntensity: 0, map: xmas ? candyTex(.9) : null }), R = xmas ? .032 : .021;
-  for (let i = -1; i <= 1; i++) stumps.push({ m: add(scene, new THREE.CylinderGeometry(R, R, .72, 12), led), h: V(i * (xmas ? .13 : .1), .36, STUMP_Z) });
+  const stumps = [], led = mat('#fff', .3, { emissive: '#ff2a1a', emissiveIntensity: 0, map: xmas ? candyTex(.9) : canvasTex(64, 256, (c, w, h) => { c.fillStyle = '#ffc93c'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8286b'; c.fillRect(0, 60, w, 34); c.fillRect(0, 160, w, 34); c.fillStyle = '#6a2bd9'; c.fillRect(0, 100, w, 54); }) }), R = xmas ? .032 : .036;
+  for (let i = -1; i <= 1; i++) stumps.push({ m: add(scene, new THREE.CylinderGeometry(R, R, .72, 12), led), h: V(i * .13, .36, STUMP_Z) });
   if (xmas) for (const s of stumps) { const k = add(s.m, new THREE.TorusGeometry(.06, R, 10, 16, Math.PI), led, .06, .36, 0); k.castShadow = true; }
-  for (const x of xmas ? [] : [-.05, .05]) { const m = add(scene, new THREE.CapsuleGeometry(.011, .08, 3, 6), led); stumps.push({ m, h: V(x, .735, STUMP_Z), flat: true }); }
-  for (let i = -1; i <= 1; i++) add(scene, new THREE.CylinderGeometry(R, R, .72, 8), xmas ? led : mat('#f3b13a'), i * .1, .36, -19.2);
-  const setStumps = () => { led.emissiveIntensity = 0; for (const s of stumps) { s.m.position.copy(s.h); s.m.rotation.set(0, 0, s.flat ? Math.PI / 2 : 0); s.v = null; } };
+  else for (const s of stumps) add(s.m, new THREE.ConeGeometry(.058, .13, 14), mat('#e8286b', .4), 0, .42, 0);   // stumps are rockets: get out and they take off
+  for (const x of []) { const m = add(scene, new THREE.CapsuleGeometry(.011, .08, 3, 6), led); stumps.push({ m, h: V(x, .735, STUMP_Z), flat: true }); }
+  for (let i = -1; i <= 1; i++) add(scene, new THREE.CylinderGeometry(R, R, .72, 8), led, i * .1, .36, -19.2);
+  const setStumps = () => { led.emissiveIntensity = 0; for (const s of stumps) { s.m.visible = true; s.m.position.copy(s.h); s.m.rotation.set(0, 0, s.flat ? Math.PI / 2 : 0); s.v = null; } };
 
-  const ball = add(scene, new THREE.SphereGeometry(xmas ? .09 : .068, 18, 14), mat('#fdfdf5', .35, { emissive: '#ffffff', emissiveIntensity: .35 }));
+  const ball = add(scene, new THREE.SphereGeometry(.09, 18, 14), mat(xmas ? '#fdfdf5' : '#fff0b0', .35, { emissive: xmas ? '#ffffff' : '#ffcf4a', emissiveIntensity: xmas ? .35 : .8 }));
   const sparks = new Sparks(scene, 1.5, 7), dust = new Sparks(scene, .09, 5, 300);
 
   /* bat poses: where the hands are, and how far the bat has turned */
@@ -157,7 +162,7 @@ export function createCricket(ui, xmas) {
     fired = true; G.balls++; t = 0; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(35);
     sound.crack(); dust.burst(ball.position.x, ball.position.y, ball.position.z, xmas ? 3.6 : 2.5, xmas ? 90 : 26, xmas ? '#ffffff' : '#ffe9a8', xmas ? .8 : .5);
     if (verdict.k === 'six') {
-      st = 'six'; G.six++; cheer = 1; vel.set(rnd(-9, 9), 21, -31); sound.crowd(.8); ui.big('CHHAKKA!', 'six');
+      st = 'six'; G.six++; setClock(G.need - G.six); cheer = 1; vel.set(rnd(-9, 9), 21, -31); sound.crowd(.8); ui.big('CHHAKKA!', 'six');
       ui.status(`Chhakke ${G.six}/${G.need} · Ball ${G.balls}`);
     } else {
       const early = verdict.err < 0, runs = Math.random() < .35 ? 4 : 2; st = 'runs';
@@ -167,14 +172,14 @@ export function createCricket(ui, xmas) {
   }
   function bowled() {
     st = 'out'; t = 0; G.balls++; G.out++; led.emissiveIntensity = 2.2; sound.noise(.18, 3200, .8, 'bandpass'); sound.tone(700, 240, .16, .3, 0, 'square'); sound.sad();
-    stumps.forEach(s => { s.v = V(rnd(-1.4, 1.4), rnd(1.6, 4), rnd(.6, 2.2)); s.w = V(rnd(-9, 9), rnd(-3, 3), rnd(-9, 9)); });
+    stumps.forEach(s => { s.v = V(rnd(-1.4, 1.4), rnd(1.6, 4), rnd(.6, 2.2)); s.w = V(rnd(-9, 9), rnd(-3, 3), rnd(-9, 9)); if (!xmas) { s.v.set(rnd(-1, 1), rnd(4, 6), rnd(-5, -3)); s.w.multiplyScalar(.06); } });
     ui.big('OUT!', 'out'); ui.hint(`${!verdict ? 'Tap hi nahi kiya' : verdict.err < 0 ? 'Bahut jaldi maara' : 'Der ho gayi'}. ${G.from || 'Bhejne wale'} ki hansi nahi ruk rahi 😂`);
   }
 
   const api = {
     scene, camera, tap,
-    start(need, sender) { G = { need, six: 0, out: 0, balls: 0, from: sender }; runUp(); },
-    menu() { G = null; st = 'menu'; t = 0; setStumps(); ball.visible = false; mixPose(POSE.idle, POSE.back, 0); bowler.position.set(-.55, 0, -27); },
+    start(need, sender) { G = { need, six: 0, out: 0, balls: 0, from: sender }; setClock(need); runUp(); },
+    menu() { G = null; st = 'menu'; setClock(3); t = 0; setStumps(); ball.visible = false; mixPose(POSE.idle, POSE.back, 0); bowler.position.set(-.55, 0, -27); },
     score: () => G ? G.balls : 0,
     resize(asp) { camera.aspect = asp; camera.baseFov = asp < .8 ? 56 : 42; camera.fov = camera.baseFov; camera.updateProjectionMatrix(); },
     debug: () => ({ st, t, T, frozen, G, swing }),
@@ -182,6 +187,7 @@ export function createCricket(ui, xmas) {
       clock += dt; if (!frozen) t += dt;
       sparks.update(dt); dust.update(dt); snow?.(dt);
       if (!xmas && st !== 'won' && Math.random() < dt * .9) sparks.burst(rnd(-26, 26), rnd(24, 36), -80, rnd(9, 13), 90, PARTY[Math.random() * 5 | 0], 1.6);
+      disco?.tick(dt);
       cheer = Math.max(0, cheer - dt * .35); crowdTex.offset.y = Math.sin(clock * 17) * .009 * Math.min(1, cheer * 2); ledTex.offset.x = -clock * .02;
       if (Math.random() < dt * (cheer ? 26 : 3)) { const a = rnd(3.6, 5.8), r = rnd(68, 86); sparks.emit(Math.cos(a) * r, 2.5 + (r - 66) * .75, Math.sin(a) * r - 9, 0, 1, 0, .16, '#fff'); }
 
@@ -213,7 +219,9 @@ export function createCricket(ui, xmas) {
         } else if (t > 2.1) runUp();
       } else if (st === 'out') {
         ball.position.z += dt * 5; ball.position.y = Math.max(.06, ball.position.y - dt);
-        for (const s of stumps) { s.v.y -= 9.8 * dt; s.m.position.addScaledVector(s.v, dt); s.m.rotation.x += s.w.x * dt; s.m.rotation.z += s.w.z * dt; if (s.m.position.y < .03) { s.m.position.y = .03; s.v.multiplyScalar(.5); s.v.y = 0; s.w.multiplyScalar(.6); } }
+        if (!xmas && t > .95 && !verdict?.sky) { (verdict ||= { k: 'none' }).sky = true; stumps.forEach((s, i) => { s.m.visible = false; dust.burst(s.m.position.x, s.m.position.y, s.m.position.z, 5, 60, PARTY[i], .9); }); sound.boom(); }
+        if (!xmas) for (const s of stumps) if (s.m.visible) dust.emit(s.m.position.x, s.m.position.y - .4, s.m.position.z, rnd(-.5, .5), -2, 0, .4, '#ffb347');
+        for (const s of stumps) { s.v.y += (xmas ? -9.8 : 5) * dt; s.m.position.addScaledVector(s.v, dt); s.m.rotation.x += s.w.x * dt; s.m.rotation.z += s.w.z * dt; if (s.m.position.y < .03) { s.m.position.y = .03; s.v.multiplyScalar(.5); s.v.y = 0; s.w.multiplyScalar(.6); } }
         if (t > 2.5) runUp();
       } else if (st === 'won') { cheer = Math.max(cheer, .6); if (Math.random() < dt * 3.2) { sparks.burst(rnd(-24, 24), rnd(18, 42), -70, rnd(11, 18), 120, PARTY[Math.random() * 5 | 0], 1.8); if (t < 7) sound.boom(); } }
 

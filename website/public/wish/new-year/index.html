@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi-Latn" data-fest="n">
+<html lang="hi-Latn" data-fest="n" class="n">
 <head>
 <base href="/wish/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
@@ -68,7 +68,26 @@ input::placeholder,textarea::placeholder{color:#949fce}
 #play.won::after{content:"";position:absolute;z-index:-1;inset:62% 0 0;background:linear-gradient(transparent,rgba(5,9,28,.8) 45%)}
 #own{margin-top:10px;background:rgba(6,10,32,.85);border-radius:14px}
 #sound{position:fixed;z-index:3;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border-radius:50%;background:rgba(6,10,32,.6);font-size:19px}
-#flakes{display:none}
+/* New Year page */
+#flakes{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.n #shade{background:linear-gradient(rgba(16,10,54,.95),rgba(58,20,104,.92) 55%,rgba(134,34,104,.88))}
+.n #shade.intro{background:linear-gradient(rgba(16,10,54,.3),rgba(16,10,54,.75) 45%,rgba(16,10,54,.3))}
+.n #shade.play{background:linear-gradient(rgba(8,6,32,.85),rgba(8,6,32,.5) 24%,transparent 36%)}
+.n #shade:not(.play)::before{content:"";position:absolute;inset:0 0 auto;height:58px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'><path d='M0 6Q100 34 200 6' fill='none' stroke='%23ffe9b0' stroke-width='3'/><path d='M6 9l28 6l-16 30z' fill='%23ffc93c'/><path d='M44 17l28 3l-16 30z' fill='%23ff4d8d'/><path d='M84 20l28 0l-16 30z' fill='%235ad1ff'/><path d='M124 19l28 -3l-16 30z' fill='%239d6bff'/><path d='M162 14l28 -6l-16 30z' fill='%2345d483'/></svg>") 0 0/196px 58px repeat-x}
+.n #make,.n #share{padding-top:calc(76px + env(safe-area-inset-top))}
+.n .fest{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;text-align:center;font-size:20px}
+.n .cdT{grid-column:1/-1}
+.n .cd{background:#120b3a;border:2px solid #ffc93c;border-radius:12px;padding:6px 0 5px;line-height:1}
+.n .cd b{display:block;font-size:32px;color:#fff;font-variant-numeric:tabular-nums}
+.n .cd small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#ffe9b0}
+.n input,.n textarea{background:#fff;color:#2a1458;border:2px solid #ffd980}
+.n input::placeholder,.n textarea::placeholder{color:#77689b}
+.n label small,.n .note{color:#f1e4ff}
+.n .pick button{background:rgba(255,255,255,.13);border:2px solid #ffd980}
+.n .pick button[aria-pressed=true]{background:#ffc93c;color:#2a1458;border-color:#fff}
+.n .main{background:linear-gradient(#ffe07a,#ffb52e);color:#2a1458;box-shadow:inset 0 -5px 0 #d98a12}
+.n .wa{background:#25d366;color:#06240f;box-shadow:inset 0 -5px 0 #17a84c}
+.n .err{color:#ffe08a}
 </style>
 </head>
 <body>

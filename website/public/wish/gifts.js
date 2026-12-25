@@ -1,6 +1,6 @@
 // Gift Catch. Move the basket: catch gifts, chocolates, roses and teddies, stay away from the bombs. It keeps getting faster.
 import * as THREE from 'three';
-import { Sparks, PARTY, sound, mat, canvasTex, skyTex, glow, add, rnd, clamp, santaHat, xmasTree, snowfall, goldSign, balloons, sleigh } from './common.js';
+import { Sparks, PARTY, sound, mat, canvasTex, skyTex, glow, add, rnd, clamp, santaHat, xmasTree, snowfall, goldSign, balloons, sleigh, clockFace, danceFloor, hotAirBalloon } from './common.js';
 
 const PER_PIECE = 5, BASKET_Y = -2.75, TOP = 5.6;
 
@@ -17,7 +17,8 @@ export function createGifts(ui, xmas) {
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = xmas ? `hsl(${rnd(205, 215)} ${rnd(35, 45)}% ${rnd(80, 90)}%)` : `hsl(${rnd(345, 358)} ${rnd(20, 28)}% ${rnd(42, 50)}%)`; x.fillRect(i * 128 + 3, j * 128 + 3, 122, 122); }
   });
   tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping; tiles.repeat.set(9, 5);
-  const floor = add(scene, new THREE.PlaneGeometry(36, 18), mat('#fff', .75, { map: tiles }), 0, -4.3, -3); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+  const disco = xmas ? null : danceFloor(24, 12, .9);
+  const floor = add(scene, new THREE.PlaneGeometry(36, 18), xmas ? mat('#fff', .75, { map: tiles }) : new THREE.MeshStandardMaterial({ map: disco, roughness: .4, emissive: '#fff', emissiveMap: disco, emissiveIntensity: .3 }), 0, -4.3, -3); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
   const wall = add(scene, new THREE.BoxGeometry(36, 1.7, .5), mat(xmas ? '#8f3a3f' : '#a9707a', .9), 0, -3.4, -8); wall.receiveShadow = true; add(scene, new THREE.BoxGeometry(36, .18, .8), mat(xmas ? '#ffffff' : '#d9a3a0', .8), 0, -2.5, -8);
   const city = canvasTex(2048, 512, (x, w, h) => {
     x.clearRect(0, 0, w, h);
@@ -57,10 +58,12 @@ export function createGifts(ui, xmas) {
     const h = santaHat(basket, 1.5); h.position.set(-.8, .62, .35); h.rotation.set(.1, .4, .45);
     xmasTree(scene, -2.5, -4.3, -5.2, 1.45, 1.1); xmasTree(scene, 2.7, -4.3, -6, 1.25, 1.1);
   }
-  if (!xmas) { goldSign(scene, '2027', 0, -1.35, -7.6, 4.6); balloons(scene, -2.6, -4.3, -5.4, 1.35); balloons(scene, 2.75, -4.3, -5.8, 1.25); }
+  if (!xmas) { add(scene, new THREE.BoxGeometry(2.5, 6.5, 1), mat('#3a2a78', .8), 0, -.9, -9.2); add(scene, new THREE.ConeGeometry(2, 1.5, 4), mat('#ffc93c', .4), 0, 3.1, -9.2).rotation.y = Math.PI / 4; balloons(scene, -2.6, -4.3, -5.4, 1.35); balloons(scene, 2.75, -4.3, -5.8, 1.25); }
   const snow = snowfall(scene, { w: 7, y0: -5, y1: 7, z0: -10, z1: 2.5, size: xmas ? .16 : .1, n: xmas ? 620 : 150, color: xmas ? '#ffffff' : '#ffd35c' });
 
-  const sled = xmas ? sleigh(scene) : null; if (sled) { sled.scale.setScalar(.82); sled.position.set(0, 3.0, -.6); }
+  const clock3 = xmas ? null : clockFace(scene, 0, 1.15, -8.6, 2.3), oldY = xmas ? null : goldSign(scene, '2026', 0, -1.3, -7.5, 3), newY = xmas ? null : goldSign(scene, '2027', 0, -1.3, -7.5, 3);
+  const setClock = min => { if (!clock3) return; clock3.set(min); oldY.visible = min > 0; newY.visible = min === 0; };
+  const sled = xmas ? sleigh(scene) : hotAirBalloon(scene); { sled.scale.setScalar(.82); sled.position.set(0, 3.0, -.6); }
 
   /* things that fall */
   const wrap = (a, b) => canvasTex(128, 128, (x, w, h) => { x.fillStyle = a; x.fillRect(0, 0, w, h); x.fillStyle = b; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(i * 32 + (j % 2 ? 24 : 8), j * 32 + 16, 5.5, 0, 7); x.fill(); } });
@@ -86,6 +89,14 @@ export function createGifts(ui, xmas) {
       const pts = [...Array(9)].map((_, i) => new THREE.Vector3(0, -.6 + i * .11, 0)).concat([...Array(9)].map((_, i) => { const a = Math.PI - i / 8 * Math.PI; return new THREE.Vector3(.2 + Math.cos(a) * .2, .32 + Math.sin(a) * .2, 0); }));
       add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .085, 12), mat('#fff', .3, { map: stripes }));
     },
+    popper(g) {
+      const c = add(g, new THREE.ConeGeometry(.3, .85, 22), papers[1], 0, -.1, 0); c.rotation.z = Math.PI; add(g, new THREE.TorusGeometry(.3, .04, 8, 24), gold, 0, .32, 0).rotation.x = Math.PI / 2;
+      for (let i = 0; i < 9; i++) { const b = add(g, i % 2 ? new THREE.SphereGeometry(.06, 8, 8) : new THREE.BoxGeometry(.11, .11, .03), mat(PARTY[i % 5], .4), rnd(-.38, .38), rnd(.45, .85), rnd(-.2, .2)); b.rotation.set(rnd(0, 3), rnd(0, 3), 0); }
+    },
+    star(g) {
+      const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + Math.PI / 2, r = i % 2 ? .26 : .54; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
+      add(g, new THREE.ExtrudeGeometry(s, { depth: .12, bevelSize: .06, bevelThickness: .08, bevelSegments: 4 }), gold, 0, 0, -.06);
+    },
     teddy(g) {
       const b = (r, m, x, y, z) => add(g, new THREE.SphereGeometry(r, 18, 14), m, x, y, z);
       b(.34, fur, 0, -.2, 0); b(.22, fur2, 0, -.2, .17); b(.28, fur, 0, .3, .03); b(.12, fur2, 0, .23, .26); b(.045, black, 0, .28, .37);
@@ -98,14 +109,14 @@ export function createGifts(ui, xmas) {
       const r = add(g, new THREE.TorusGeometry(.43, .045, 8, 34), mat('#ff3b30', .4, { emissive: '#ff2414', emissiveIntensity: .9 })); r.rotation.x = Math.PI / 2;
     },
   };
-  const GOOD = ['gift', 'chocolate', xmas ? 'candy' : 'rose', 'teddy'], pool = {};
+  const GOOD = ['gift', 'chocolate', ...(xmas ? ['candy'] : ['popper', 'star']), 'teddy'], pool = {};
   const sparks = new Sparks(scene, .16, 5), sky = new Sparks(scene, .5, 1.6, 1200);
   const take = k => { const g = (pool[k] ||= []).pop() || (() => { const n = new THREE.Group(); make[k](n); n.kind = k; return n; })(); scene.add(g); return g; };
   const free = g => { scene.remove(g); pool[g.kind].push(g); };
 
   /* ---------- play ---------- */
   let G = null, items = [], st = 'menu', t = 0, next = 0, want = 0, half = 2, clock = 0, shake = 0;
-  const speed = () => Math.min(14, 7.2 + G.caught * .45) * (G.soft ? .72 : 1) * (xmas ? .8 : 1);
+  const speed = () => Math.min(14, 7.2 + G.caught * .45) * (G.soft ? .72 : 1) * .8;
   const status = () => ui.status(`Catch ${G.got}/${PER_PIECE} · ${'❤️'.repeat(G.life)}${'🖤'.repeat(3 - G.life)}`);
   function spawn() {
     const bomb = G.caught > 1 && Math.random() < Math.min(.42, .28 + G.caught * .014) && G.lastBomb < 2; G.lastBomb = bomb ? G.lastBomb + 1 : 0;
@@ -123,7 +134,7 @@ export function createGifts(ui, xmas) {
     }
     G.caught++; G.total++; G.got++; sound.pop(G.got); sparks.burst(p.x, p.y + .2, .6, 3.6, 34, PARTY[G.total % 5], .7); basket.sq = 1; ui.hint('');
     if (G.got >= PER_PIECE) {
-      G.got = 0; G.piece++; ui.piece(); sound.chime(G.piece);
+      G.got = 0; G.piece++; setClock(G.need - G.piece); ui.piece(); sound.chime(G.piece);
       if (G.piece >= G.need) { st = 'won'; t = 0; items.forEach(free); items = []; ui.big('KHUL GAYA!', 'six'); }
       else ui.big('HISSA KHULA!', 'run');
     }
@@ -133,8 +144,8 @@ export function createGifts(ui, xmas) {
   const api = {
     scene, camera, tap() {},
     move(nx) { want = nx * (half + .5); }, nudge(d) { want = clamp(want + d, -half, half); },
-    start(need, sender) { items.forEach(free); items = []; G = { need, piece: 0, got: 0, caught: 0, total: 0, life: 3, from: sender, lastX: 9, lastBomb: 0 }; st = 'play'; t = 0; next = .7; status(); ui.hint('Ungli se tokri chalao. Gifts pakdo, bomb se bacho'); },
-    menu() { items.forEach(free); items = []; G = null; st = 'menu'; next = 0; },
+    start(need, sender) { items.forEach(free); items = []; G = { need, piece: 0, got: 0, caught: 0, total: 0, life: 3, from: sender, lastX: 9, lastBomb: 0 }; st = 'play'; setClock(need); t = 0; next = .7; status(); ui.hint('Ungli se tokri chalao. Gifts pakdo, bomb se bacho'); },
+    menu() { items.forEach(free); items = []; G = null; st = 'menu'; next = 0; setClock(3); },
     score: () => G ? G.total : 0,
     resize(asp) { camera.aspect = asp; camera.updateProjectionMatrix(); half = Math.min(3.4, Math.tan(24 * Math.PI / 180) * 11 * asp - .55); },
     debug: () => ({ st, G, half, want, items: items.map(g => ({ k: g.kind, x: g.position.x, y: g.position.y, v: g.v, vx: g.vx || 0, age: clock - g.born, id: g.id })) }),
@@ -142,10 +153,11 @@ export function createGifts(ui, xmas) {
       clock += dt; t += dt; sparks.update(dt); sky.update(dt); snow?.(dt);
       if (sled) {
         const d = (sled.to ?? 0) - sled.position.x, v = clamp(d * 7, -9, 9); sled.position.x += v * dt; sled.position.y = 3.0 + Math.sin(clock * 3) * .1;
-        if (Math.abs(d) > .15) sled.dir = d > 0 ? 0 : Math.PI; sled.rotation.y += ((sled.dir ?? 0) - sled.rotation.y) * Math.min(1, dt * 9); sled.rotation.z = Math.cos(sled.rotation.y) * Math.sin(clock * 3) * .06;
+        if (Math.abs(d) > .15) sled.dir = d > 0 ? 0 : Math.PI; if (xmas) sled.rotation.y += ((sled.dir ?? 0) - sled.rotation.y) * Math.min(1, dt * 9); else sled.flame.scale.setScalar(.7 + Math.random() * .4); sled.rotation.z = Math.cos(sled.rotation.y) * Math.sin(clock * 3) * .06;
         sled.legs.forEach((l, i) => { l.rotation.z = Math.sin(clock * 12 + (i % 2) * 3.1) * .6; });
         if (Math.random() < dt * 40) sparks.emit(sled.position.x - Math.cos(sled.rotation.y) * .8, sled.position.y - .2 + rnd(-.1, .2), -.6, rnd(-.4, .4), rnd(-.6, 0), 0, .8, Math.random() < .5 ? '#ffe27a' : '#fff');
       }
+      disco?.tick(dt);
       for (const b of bulbs) b.material.opacity = .55 + .45 * Math.sin(clock * 2.6 + b.ph * 1.7);
       if (st === 'menu') want = Math.sin(clock * .9) * half * .7;
       const dx = want - basket.position.x; basket.position.x += dx * Math.min(1, dt * 22); basket.rotation.z = clamp(-dx * .25, -.3, .3);

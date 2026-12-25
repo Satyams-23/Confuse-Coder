@@ -63,11 +63,11 @@ addEventListener('keydown', e => {
 /* ---------- snow in front of the Christmas page ---------- */
 const snowC = $('flakes'), sx = snowC.getContext('2d'); let bits = [];
 function flakes(dt) {
-  if (document.documentElement.dataset.fest !== 'x') return;
+  const xm = document.documentElement.dataset.fest === 'x', INK = ['#ffc93c', '#ff4d8d', '#5ad1ff', '#9d6bff', '#45d483'];
   const on = $('play').hidden, w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
   if (snowC.width !== Math.round(w * d) || snowC.height !== Math.round(h * d)) { snowC.width = Math.round(w * d); snowC.height = Math.round(h * d); sx.setTransform(d, 0, 0, d, 0, 0); bits = Array.from({ length: 70 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.2 + Math.random() * 2.8, p: Math.random() * 6 })); }
   sx.clearRect(0, 0, w, h); if (!on) return; sx.fillStyle = '#fff';
-  for (const b of bits) { b.y += dt * (22 + b.r * 20); b.p += dt; b.x += Math.sin(b.p) * dt * 14; if (b.y > h + 5) { b.y = -5; b.x = Math.random() * w; } sx.globalAlpha = .45 + b.r * .13; sx.beginPath(); sx.arc(b.x, b.y, b.r, 0, 7); sx.fill(); }
+  for (const b of bits) { b.y += dt * (22 + b.r * 20); b.p += dt; b.x += Math.sin(b.p) * dt * 14; if (b.y > h + 5) { b.y = -5; b.x = Math.random() * w; } sx.globalAlpha = .45 + b.r * .13; if (!xm) { const q = b.r * 2.6, k = Math.cos(b.p * 3); sx.fillStyle = INK[(b.r * 97 | 0) % 5]; sx.save(); sx.translate(b.x, b.y); sx.rotate(b.p); sx.fillRect(-q / 2, -q * k / 2, q, q * k * .7); sx.restore(); continue; } sx.beginPath(); sx.arc(b.x, b.y, b.r, 0, 7); sx.fill(); }
 }
 
 /* ---------- screens ---------- */
@@ -91,7 +91,15 @@ $('sound').onclick = () => { sound.setMute(!sound.mute); $('sound').textContent 
 /* maker */
 let pick = 'c';
 const fest = document.documentElement.dataset.fest || 'n';
-$('fest').textContent = fest === 'x' ? '🎄 Merry Christmas' : '🎆 Happy New Year 2027';
+const NEW = new Date(2027, 0, 1), two = n => String(n).padStart(2, '0');
+const greetTop = () => {                                 // the New Year page counts down for real
+  const s = Math.floor((NEW - Date.now()) / 1000);
+  if (fest === 'x' || s <= 0) { $('fest').textContent = fest === 'x' ? '🎄 Merry Christmas' : '🎆 Happy New Year 2027'; return; }
+  const parts = [[Math.floor(s / 86400), 'din'], [Math.floor(s / 3600) % 24, 'ghante'], [Math.floor(s / 60) % 60, 'minute'], [s % 60, 'second']];
+  if (!$('fest').children.length) $('fest').innerHTML = '<span class="cdT">2027 aane mein</span>' + parts.map(([, n]) => `<span class="cd"><b></b><small>${n}</small></span>`).join('');
+  $('fest').querySelectorAll('.cd b').forEach((e, i) => { e.textContent = two(parts[i][0]); });
+};
+greetTop(); setInterval(greetTop, 1000);
 const choose = k => { pick = k; for (const b of $('games').children) b.setAttribute('aria-pressed', b.dataset.g === k); use(k, fest); };
 for (const b of $('games').children) b.onclick = () => choose(b.dataset.g);
 const EX = {
