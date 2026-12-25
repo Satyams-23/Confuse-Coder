@@ -1,0 +1,238 @@
+// One-tap cricket. Tap when the ball reaches the bat: good timing = six = one part of the message.
+import * as THREE from 'three';
+import { Sparks, PARTY, sound, mat, canvasTex, skyTex, glow, add, rnd, clamp, calm, santaHat, xmasTree, snowfall, goldSign, partyHat, snowman, candyTex } from './common.js';
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const SWING_TO_BALL = .09;                       // seconds from tap to bat meeting ball
+const HIT_Z = -.62, STUMP_Z = .9, BOWL_Z = -18.2;
+const UP = V(0, 1, 0), tmp = V(0, 0, 0);
+
+function limb(parent, r, m) { const x = new THREE.Mesh(new THREE.CapsuleGeometry(r, 1, 4, 10), m); x.castShadow = true; x.r = r; parent.add(x); return x; }
+function span(m, a, b) {                         // stretch a limb between two joints
+  tmp.subVectors(b, a); const d = tmp.length();
+  m.position.addVectors(a, b).multiplyScalar(.5); m.scale.y = (d + m.r) / (1 + 2 * m.r); m.quaternion.setFromUnitVectors(UP, tmp.divideScalar(d));
+}
+
+export function createCricket(ui, xmas) {
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(56, 1, .1, 300);
+  scene.background = skyTex('#040817', '#0c1840', '#24407e'); scene.fog = new THREE.Fog('#1b2f63', 60, 190);
+  scene.add(new THREE.HemisphereLight('#cfe0ff', '#3c6a35', 1.5));
+  const sun = new THREE.DirectionalLight('#fff6e0', 2.6); sun.position.set(7, 16, 7); sun.target.position.set(0, 0, -3); scene.add(sun, sun.target);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0015;
+  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 9, bottom: -9, near: 1, far: 40 });
+
+  /* ground */
+  const grass = canvasTex(1024, 1024, (x, w, h) => {
+    for (let i = 0; i < 20; i++) { x.fillStyle = xmas ? (i % 2 ? '#c3d8ea' : '#b2cbe1') : i % 2 ? '#3f9a3e' : '#358a38'; x.fillRect(0, i * h / 20, w, h / 20 + 1); }
+    for (let i = 0; i < 26000; i++) { x.fillStyle = xmas ? (Math.random() < .5 ? 'rgba(110,150,190,.16)' : 'rgba(255,255,255,.35)') : Math.random() < .5 ? 'rgba(20,70,20,.13)' : 'rgba(190,240,130,.1)'; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  });
+  const ground = add(scene, new THREE.CircleGeometry(66, 72), mat('#fff', 1, { map: grass }), 0, 0, -9); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.castShadow = false;
+  const clay = canvasTex(256, 1024, (x, w, h) => {
+    x.fillStyle = xmas ? '#4f93c4' : '#c9a873'; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 5000; i++) { x.fillStyle = xmas ? (Math.random() < .5 ? 'rgba(30,90,150,.1)' : 'rgba(225,245,255,.13)') : Math.random() < .5 ? 'rgba(110,78,40,.13)' : 'rgba(255,240,205,.15)'; x.fillRect(Math.random() * w, Math.random() * h, rnd(1, 4), rnd(2, 16)); }
+    x.strokeStyle = xmas ? 'rgba(230,248,255,.55)' : 'rgba(95,65,35,.4)'; for (let i = 0; i < 26; i++) { let a = Math.random() * w, b = Math.random() * h; x.beginPath(); x.moveTo(a, b); for (let k = 0; k < 5; k++) x.lineTo(a += rnd(-14, 14), b += rnd(-9, 9)); x.stroke(); }
+  });
+  const pitch = add(scene, new THREE.PlaneGeometry(3.05, 25), mat('#fff', xmas ? .25 : 1, { map: clay }), 0, .012, -9.4); pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; pitch.castShadow = false;
+  const white = new THREE.MeshBasicMaterial({ color: '#f6f6f0' });
+  const line = (w, d, x, z) => { add(scene, new THREE.BoxGeometry(w, .006, d), white, x, .02, z).castShadow = false; };
+  for (const [a, b] of [[STUMP_Z, -.32], [-19.2, -18]]) { line(2.64, .05, 0, a); line(3.3, .05, 0, b); line(.05, 1.7, -1.32, (a + b) / 2); line(.05, 1.7, 1.32, (a + b) / 2); }
+  const rope = add(scene, new THREE.TorusGeometry(62, xmas ? .3 : .16, 6, 120), xmas ? mat('#e01e2e') : white, 0, .15, -9); rope.rotation.x = Math.PI / 2; rope.castShadow = false;
+
+  /* stands: rows of people, LED boards, roof, floodlights */
+  const ledTex = canvasTex(2048, 64, (x, w, h) => {
+    x.fillStyle = '#0a1c66'; x.fillRect(0, 0, w, h); x.font = '800 46px "Baloo 2",sans-serif'; x.textBaseline = 'middle';
+    for (let i = 0; i < 3; i++) { x.fillStyle = '#ffd35c'; x.fillText(xmas ? 'MERRY CHRISTMAS 2026' : 'HAPPY NEW YEAR 2027', i * w / 3 + 40, h / 2 + 4); }
+  });
+  ledTex.wrapS = THREE.RepeatWrapping; ledTex.repeat.x = -9;
+  add(scene, new THREE.CylinderGeometry(65.5, 65.5, 1.7, 90, 1, true), new THREE.MeshBasicMaterial({ map: ledTex, side: THREE.BackSide, fog: false }), 0, .85, -9).castShadow = false;
+  const crowdTex = canvasTex(1024, 512, (x, w, h) => {
+    x.fillStyle = '#141b36'; x.fillRect(0, 0, w, h);
+    const shirts = ['#2f6bff', '#2f6bff', '#ff8a1f', '#f2f2f2', '#e23b4e', '#ffc93c', '#29a35a', '#8d5bd6'], skin = ['#8d5a3b', '#a9714b', '#c58c61', '#70452c'];
+    for (let r = 0; r < 15; r++) for (let i = 0; i < 52; i++) {
+      if (Math.random() < .07) continue;
+      const px = (i + .5) * w / 52 + rnd(-3, 3), py = r * h / 15 + 13 + rnd(-3, 3);
+      x.fillStyle = shirts[Math.random() * 8 | 0]; x.beginPath(); x.ellipse(px, py + 17, 8, 11, 0, 0, 7); x.fill();
+      if (Math.random() < .18) { x.fillRect(px - 9, py - 8, 3, 20); x.fillRect(px + 6, py - 8, 3, 20); }
+      x.fillStyle = skin[Math.random() * 4 | 0]; x.beginPath(); x.arc(px, py + 2, 5.5, 0, 7); x.fill();
+    }
+  });
+  crowdTex.wrapS = crowdTex.wrapT = THREE.RepeatWrapping; crowdTex.repeat.set(13, 1);
+  const stand = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 90);
+  add(scene, stand([[66, 1.8], [80, 11]]), new THREE.MeshBasicMaterial({ map: crowdTex, side: THREE.DoubleSide, color: '#d5d8ea' }), 0, 0, -9).castShadow = false;
+  add(scene, stand([[80, 11], [81, 13], [89, 20]]), new THREE.MeshBasicMaterial({ map: crowdTex, side: THREE.DoubleSide, color: '#8f97bd' }), 0, 0, -9).castShadow = false;
+  add(scene, stand([[91, 24.5], [77, 25.5], [77, 26.3], [92, 26]]), new THREE.MeshBasicMaterial({ color: '#1d2852', side: THREE.DoubleSide }), 0, 0, -9).castShadow = false;
+  for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, g = glow('#fff3cf', 5); g.position.set(Math.cos(a) * 77, 25.6, Math.sin(a) * 77 - 9); scene.add(g); }
+
+  if (xmas) {                                      // snow on the roof edge and drifts along the boundary
+    const sn = mat('#eef6ff', 1);
+    add(scene, stand([[76.6, 25.2], [76.4, 26.6], [78, 27.2], [92, 27]]), new THREE.MeshBasicMaterial({ color: '#dcebfa', side: THREE.DoubleSide }), 0, 0, -9).castShadow = false;
+    for (let i = 0; i < 46; i++) { const a = rnd(3.5, 5.9), d = add(scene, new THREE.SphereGeometry(rnd(1.6, 3.6), 12, 8), sn, Math.cos(a) * 63.5, -.3, Math.sin(a) * 63.5 - 9); d.scale.y = .42; d.castShadow = false; }
+    for (const [x, z, r] of [[-3.1, -4, .8], [-3.9, -7, 1.2], [3.2, -8, .9], [3, -3.4, .6], [-3.4, -12, 1], [3.8, -14, 1.3]]) { const d = add(scene, new THREE.SphereGeometry(r, 16, 10), sn, x, -.1, z); d.scale.y = .38; d.receiveShadow = true; }
+  }
+
+  /* players */
+  const skin = mat('#a9714b'), blue = mat(xmas ? '#d3202e' : '#1f5fe0', .65), red = mat(xmas ? '#1d8a4a' : '#d8323f', .65), padM = mat('#f4f4ee', .8), dark = mat('#141a2e', .5);
+  function fielder(shirt) {
+    const g = new THREE.Group(), part = {};
+    const leg = s => { const p = new THREE.Group(); p.position.set(s * .11, .92, 0); add(p, new THREE.CapsuleGeometry(.085, .7, 4, 8), shirt, 0, -.42, 0); add(p, new THREE.BoxGeometry(.13, .09, .28), padM, 0, -.87, .05); g.add(p); return p; };
+    const arm = s => { const p = new THREE.Group(); p.position.set(s * .25, 1.45, 0); add(p, new THREE.CapsuleGeometry(.062, .2, 4, 8), shirt, 0, -.13, 0); add(p, new THREE.CapsuleGeometry(.047, .34, 4, 8), skin, 0, -.44, 0); g.add(p); return p; };
+    part.l1 = leg(-1); part.l2 = leg(1); part.a1 = arm(-1); part.a2 = arm(1);
+    const t = add(g, new THREE.CapsuleGeometry(.2, .36, 4, 12), shirt, 0, 1.2, 0); t.scale.z = .68;
+    add(g, new THREE.SphereGeometry(.125, 14, 12), skin, 0, 1.7, 0); const cap = add(g, new THREE.SphereGeometry(.135, 14, 8, 0, 6.3, 0, 1.5), shirt, 0, 1.72, 0); add(g, new THREE.BoxGeometry(.16, .02, .13), shirt, 0, 1.74, .16); cap.castShadow = false;
+    scene.add(g); return Object.assign(g, part);
+  }
+  const bowler = xmas ? snowman(scene, '#e01e2e') : fielder(red); if (xmas) bowler.scale.setScalar(1.15);
+  for (const [x, z] of [[-13, -24], [12, -27], [-24, -40], [23, -44], [5, -50], [-7, -56]]) { const f = xmas ? snowman(scene, x > 0 ? '#1d8a4a' : '#e01e2e') : fielder(red); f.position.set(x, 0, z); if (xmas) { f.scale.setScalar(1.3); f.a1.rotation.z = -2.3; f.a2.rotation.z = 2.3; continue; } f.a1.rotation.set(-.6, 0, .2); f.a2.rotation.set(-.6, 0, -.2); }
+
+  // batter: right-handed, seen from behind the stumps
+  const bt = new THREE.Group(); scene.add(bt);
+  for (const z of [-.62, -.08]) {
+    const l = limb(bt, .095, blue); span(l, V(-.5, .95, -.35 + (z + .35) * .4), V(-.47, .3, z));
+    const p = add(bt, new THREE.CapsuleGeometry(.115, .42, 4, 10), padM, -.44, .36, z); p.scale.z = .85; add(bt, new THREE.BoxGeometry(.3, .1, .13), padM, -.4, .05, z);
+    for (let i = 0; i < 3; i++) add(bt, new THREE.BoxGeometry(.03, .5, .012), mat('#d9d9d2'), -.325, .37, z - .05 + i * .05);
+  }
+  const torso = limb(bt, .19, blue); span(torso, V(-.5, .98, -.35), V(-.44, 1.38, -.35));
+  span(limb(bt, .075, skin), V(-.43, 1.42, -.36), V(-.38, 1.6, -.38));
+  const head = new THREE.Group(); head.position.set(-.37, 1.66, -.38); head.rotation.y = .75; bt.add(head);
+  add(head, new THREE.SphereGeometry(.12, 16, 12), skin, 0, -.02, -.02); add(head, new THREE.SphereGeometry(.155, 20, 14, 0, 6.3, 0, 1.75), mat(xmas ? '#a3121f' : '#17409f', .25), 0, .01, .01);
+  add(head, new THREE.BoxGeometry(.2, .018, .12), mat(xmas ? '#a3121f' : '#17409f', .25), 0, .03, -.18);
+  for (let i = 0; i < 3; i++) { const b = add(head, new THREE.TorusGeometry(.14, .007, 5, 14, Math.PI), mat('#c8ccd6', .3), 0, -.03 - i * .04, -.03); b.rotation.x = -Math.PI / 2; }
+  if (xmas) { for (const [bx, by, bz, r] of [[0, -.13, -.1, .1], [-.07, -.08, -.08, .075], [.07, -.08, -.08, .075], [0, -.22, -.07, .07]]) add(head, new THREE.SphereGeometry(r, 12, 10), mat('#fff', 1), bx, by, bz); const h = santaHat(head, 1.12); h.position.set(0, .13, .02); h.rotation.set(0, -.9, 0); for (const s of [-1, 1]) { xmasTree(scene, s * 15, 0, -58, 3.1, 1.5); xmasTree(scene, s * 7.5, 0, -64, 2.3, 1.5); } }
+  if (!xmas) { partyHat(head).position.set(0, .15, .02); goldSign(scene, '20', -11, 5, -60, 13); goldSign(scene, '27', 11, 5, -60, 13); }
+  const snow = snowfall(scene, { w: 9, y0: 0, y1: 13, z0: -26, z1: 1, size: xmas ? .14 : .09, n: xmas ? 950 : 200, color: xmas ? '#ffffff' : '#ffd35c' });
+  const arms = [-.17, .17].map(z => ({ s: V(-.42, 1.4, -.35 + z), up: limb(bt, .072, blue), low: limb(bt, .055, skin), z }));
+
+  const bat = new THREE.Group(); scene.add(bat);
+  const wood = canvasTex(64, 256, (x, w, h) => {
+    x.fillStyle = '#e8c88f'; x.fillRect(0, 0, w, h); for (let i = 0; i < 12; i++) { x.fillStyle = 'rgba(150,100,45,.25)'; x.fillRect(i * 5.6 + 1, 0, 1.4, h); }
+    x.fillStyle = '#e2323f'; x.fillRect(0, 28, w, 74); x.fillStyle = '#fff'; x.font = '800 25px sans-serif'; x.textAlign = 'center'; x.fillText(xmas ? 'HOHO' : '2027', w / 2, 74);
+  });
+  add(bat, new THREE.BoxGeometry(.125, .58, .045), mat('#fff', .55, { map: wood }), 0, -.5, 0); add(bat, new THREE.CylinderGeometry(.018, .02, .36, 10), dark, 0, -.06, 0);
+  const gloves = [.05, -.07].map(y => { const g = add(bat, new THREE.SphereGeometry(.068, 12, 10), padM, 0, y, 0); g.scale.set(1, .85, 1.1); return g; });
+
+  const stumps = [], led = mat(xmas ? '#fff' : '#f3b13a', xmas ? .3 : .5, { emissive: '#ff2a1a', emissiveIntensity: 0, map: xmas ? candyTex(.9) : null }), R = xmas ? .032 : .021;
+  for (let i = -1; i <= 1; i++) stumps.push({ m: add(scene, new THREE.CylinderGeometry(R, R, .72, 12), led), h: V(i * (xmas ? .13 : .1), .36, STUMP_Z) });
+  if (xmas) for (const s of stumps) { const k = add(s.m, new THREE.TorusGeometry(.06, R, 10, 16, Math.PI), led, .06, .36, 0); k.castShadow = true; }
+  for (const x of xmas ? [] : [-.05, .05]) { const m = add(scene, new THREE.CapsuleGeometry(.011, .08, 3, 6), led); stumps.push({ m, h: V(x, .735, STUMP_Z), flat: true }); }
+  for (let i = -1; i <= 1; i++) add(scene, new THREE.CylinderGeometry(R, R, .72, 8), xmas ? led : mat('#f3b13a'), i * .1, .36, -19.2);
+  const setStumps = () => { led.emissiveIntensity = 0; for (const s of stumps) { s.m.position.copy(s.h); s.m.rotation.set(0, 0, s.flat ? Math.PI / 2 : 0); s.v = null; } };
+
+  const ball = add(scene, new THREE.SphereGeometry(xmas ? .09 : .068, 18, 14), mat('#fdfdf5', .35, { emissive: '#ffffff', emissiveIntensity: .35 }));
+  const sparks = new Sparks(scene, 1.5, 7), dust = new Sparks(scene, .09, 5, 300);
+
+  /* bat poses: where the hands are, and how far the bat has turned */
+  const POSE = { idle: [V(-.12, .93, -.38), -.12, 0], back: [V(-.22, 1.17, .02), -2.1, .35], hit: [V(-.06, 1.0, -.58), .12, 0], end: [V(-.32, 1.6, -.5), 2.75, -.5] };
+  const cur = { h: POSE.idle[0].clone(), a: POSE.idle[1], r: 0 };
+  const mixPose = (p, q, k) => { cur.h.lerpVectors(p[0], q[0], k); cur.a = p[1] + (q[1] - p[1]) * k; cur.r = p[2] + (q[2] - p[2]) * k; };
+  const g1 = V(0, 0, 0), el = V(0, 0, 0);
+  function poseBat() {
+    bat.position.copy(cur.h); bat.rotation.set(cur.a, 0, cur.r); bat.updateMatrixWorld();
+    arms.forEach((a, i) => { gloves[i].getWorldPosition(g1); el.addVectors(a.s, g1).multiplyScalar(.5); el.x -= .05; el.y -= .1; el.z += a.z * .5; span(a.up, a.s, el); span(a.low, el, g1); });
+  }
+
+  /* ---------- one ball at a time ---------- */
+  let G = null, st = 'menu', t = 0, T = 1.4, swing = -1, verdict = null, vel = V(0, 0, 0), lineX = 0, frozen = false, clock = 0, fired = false, look = V(0, 1.1, -8), cheer = 0;
+  const from = V(.3, 2.15, BOWL_Z), bounce = V(0, .06, -5.2), hitAt = V(0, .56, HIT_Z);
+
+  function runUp() {
+    st = 'run'; t = 0; swing = -1; verdict = null; frozen = false; fired = false; setStumps(); ball.visible = false;
+    lineX = rnd(-.05, .05); bounce.x = rnd(-.25, .3); hitAt.x = lineX;
+    T = G.balls ? clamp(1.16 - G.six * .07 + G.out * .12 + rnd(-.2, .2), .84, 1.7) : 1.35;   // every ball has its own pace; getting out makes it kinder
+    ui.status(`Chhakke ${G.six}/${G.need} · Ball ${G.balls + 1}`);
+    ui.hint(G.balls ? '' : 'Ball bat tak aaye, tab tap karo');
+  }
+  function flight(s) {                            // s = 0 at release, 1 when it reaches the bat
+    const k = (BOWL_Z - bounce.z) / (BOWL_Z - HIT_Z);
+    if (s < k) { const u = s / k; ball.position.lerpVectors(from, bounce, u); ball.position.y += 1.5 * u * (1 - u); }
+    else { const u = (s - k) / (1 - k); ball.position.lerpVectors(bounce, hitAt, u); ball.position.y += .42 * u * (1 - u); }
+  }
+  function tap() {
+    if (st !== 'ball' || swing >= 0) return;
+    if (frozen) { frozen = false; ui.hint(''); swing = 0; verdict = { k: 'six' }; return; }
+    if (!G.balls) { ui.hint('Ruko, ball ko paas aane do'); return; }   // first ball teaches, it can't be lost
+    const err = t + SWING_TO_BALL - T, a = Math.abs(err), w = Math.min(.15, .06 + G.out * .022);
+    swing = 0; verdict = { k: a <= w ? 'six' : a <= w + .065 ? 'run' : 'miss', err };
+  }
+  function contact() {
+    fired = true; G.balls++; t = 0; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(35);
+    sound.crack(); dust.burst(ball.position.x, ball.position.y, ball.position.z, xmas ? 3.6 : 2.5, xmas ? 90 : 26, xmas ? '#ffffff' : '#ffe9a8', xmas ? .8 : .5);
+    if (verdict.k === 'six') {
+      st = 'six'; G.six++; cheer = 1; vel.set(rnd(-9, 9), 21, -31); sound.crowd(.8); ui.big('CHHAKKA!', 'six');
+      ui.status(`Chhakke ${G.six}/${G.need} · Ball ${G.balls}`);
+    } else {
+      const early = verdict.err < 0, runs = Math.random() < .35 ? 4 : 2; st = 'runs';
+      vel.set(early ? -13 : 13, 2.2, early ? -15 : -8); if (runs === 4) vel.multiplyScalar(1.7); sound.crowd(.25);
+      ui.big(`${runs} RUN`, 'run'); ui.hint(`${early ? 'Thoda jaldi' : 'Thoda der se'}. Message ke liye chhakka chahiye`);
+    }
+  }
+  function bowled() {
+    st = 'out'; t = 0; G.balls++; G.out++; led.emissiveIntensity = 2.2; sound.noise(.18, 3200, .8, 'bandpass'); sound.tone(700, 240, .16, .3, 0, 'square'); sound.sad();
+    stumps.forEach(s => { s.v = V(rnd(-1.4, 1.4), rnd(1.6, 4), rnd(.6, 2.2)); s.w = V(rnd(-9, 9), rnd(-3, 3), rnd(-9, 9)); });
+    ui.big('OUT!', 'out'); ui.hint(`${!verdict ? 'Tap hi nahi kiya' : verdict.err < 0 ? 'Bahut jaldi maara' : 'Der ho gayi'}. ${G.from || 'Bhejne wale'} ki hansi nahi ruk rahi 😂`);
+  }
+
+  const api = {
+    scene, camera, tap,
+    start(need, sender) { G = { need, six: 0, out: 0, balls: 0, from: sender }; runUp(); },
+    menu() { G = null; st = 'menu'; t = 0; setStumps(); ball.visible = false; mixPose(POSE.idle, POSE.back, 0); bowler.position.set(-.55, 0, -27); },
+    score: () => G ? G.balls : 0,
+    resize(asp) { camera.aspect = asp; camera.baseFov = asp < .8 ? 56 : 42; camera.fov = camera.baseFov; camera.updateProjectionMatrix(); },
+    debug: () => ({ st, t, T, frozen, G, swing }),
+    update(dt) {
+      clock += dt; if (!frozen) t += dt;
+      sparks.update(dt); dust.update(dt); snow?.(dt);
+      if (!xmas && st !== 'won' && Math.random() < dt * .9) sparks.burst(rnd(-26, 26), rnd(24, 36), -80, rnd(9, 13), 90, PARTY[Math.random() * 5 | 0], 1.6);
+      cheer = Math.max(0, cheer - dt * .35); crowdTex.offset.y = Math.sin(clock * 17) * .009 * Math.min(1, cheer * 2); ledTex.offset.x = -clock * .02;
+      if (Math.random() < dt * (cheer ? 26 : 3)) { const a = rnd(3.6, 5.8), r = rnd(68, 86); sparks.emit(Math.cos(a) * r, 2.5 + (r - 66) * .75, Math.sin(a) * r - 9, 0, 1, 0, .16, '#fff'); }
+
+      /* bowler */
+      const stride = bowler.position.z < -19 ? Math.sin(clock * 13) : 0; let armA = stride * .8;
+      if (st === 'run') {
+        const u = Math.min(1, t / 1.5); bowler.position.set(-.55, Math.abs(Math.sin(clock * 13)) * .06, -27.5 + u * 8.6); armA = u > .72 ? -(u - .72) / .28 * 3.3 : stride * .9;
+        if (u === 1) { st = 'ball'; t = 0; ball.visible = true; ball.scale.setScalar(1); }
+      } else if (st === 'ball') { bowler.position.z = Math.min(-17.4, -18.9 + t * 1.6); armA = -3.3 - Math.min(1, t * 3) * 2.4; }
+      if (xmas) { bowler.rotation.z = stride * .13; if (st === 'run') bowler.position.y *= 2.6; }
+      bowler.l1.rotation.x = stride * .8; bowler.l2.rotation.x = -stride * .8; bowler.a2.rotation.x = armA; bowler.a1.rotation.x = -stride * .8;
+
+      /* ball */
+      if (st === 'ball') {
+        if (!G.balls && !frozen && swing < 0 && t >= T - SWING_TO_BALL) { frozen = true; ui.hint('AB TAP KARO!', true); }
+        if (t < T) flight(t / T);
+        else if (verdict && verdict.k !== 'miss' && swing >= SWING_TO_BALL * .6) contact();
+        else { const s = (t - T) * (HIT_Z - BOWL_Z) / T; ball.position.set(lineX, .56 + s * .02, HIT_Z + s); if (ball.position.z >= STUMP_Z) bowled(); }
+        if (st === 'ball' && !frozen) dust.emit(ball.position.x, ball.position.y, ball.position.z, 0, 0, 0, .22, '#9fb6ff');
+      } else if (st === 'six' || st === 'runs') {
+        vel.y -= (st === 'six' ? 11 : 14) * dt; ball.position.addScaledVector(vel, dt);
+        if (ball.position.y < .06) { ball.position.y = .06; vel.y *= -.4; vel.multiplyScalar(.985); }
+        ball.scale.setScalar(st === 'six' ? 1 + Math.min(9, -ball.position.z * .13) : 1 + Math.max(0, -ball.position.z * .04));
+        if (st === 'six') {
+          if (ball.position.z < -14) sparks.emit(ball.position.x, ball.position.y, ball.position.z, 0, 0, 0, .5, '#ffd35c');
+          if (t > 1.1 && !verdict.told) { verdict.told = true; ui.piece(); sound.chime(G.six); }
+          if (t > 2.3 && !verdict.land) { verdict.land = true; ball.visible = false; for (let i = 0; i < 3; i++) sparks.burst(ball.position.x + rnd(-12, 12), 22 + rnd(0, 10), -72, 15, 130, PARTY[(G.six + i) % 5]); sound.boom(); }
+          if (t > 3.5) { if (G.six >= G.need) { st = 'won'; t = 0; ui.win(G.balls); } else runUp(); }
+        } else if (t > 2.1) runUp();
+      } else if (st === 'out') {
+        ball.position.z += dt * 5; ball.position.y = Math.max(.06, ball.position.y - dt);
+        for (const s of stumps) { s.v.y -= 9.8 * dt; s.m.position.addScaledVector(s.v, dt); s.m.rotation.x += s.w.x * dt; s.m.rotation.z += s.w.z * dt; if (s.m.position.y < .03) { s.m.position.y = .03; s.v.multiplyScalar(.5); s.v.y = 0; s.w.multiplyScalar(.6); } }
+        if (t > 2.5) runUp();
+      } else if (st === 'won') { cheer = Math.max(cheer, .6); if (Math.random() < dt * 3.2) { sparks.burst(rnd(-24, 24), rnd(18, 42), -70, rnd(11, 18), 120, PARTY[Math.random() * 5 | 0], 1.8); if (t < 7) sound.boom(); } }
+
+      /* bat */
+      if (swing >= 0) {
+        swing += dt;
+        if (swing < SWING_TO_BALL) mixPose(POSE.back, POSE.hit, (swing / SWING_TO_BALL) ** 1.4);
+        else { const u = Math.min(1, (swing - SWING_TO_BALL) / .24); mixPose(POSE.hit, POSE.end, 1 - (1 - u) ** 2); }
+      } else if (st === 'run') mixPose(POSE.idle, POSE.back, THREE.MathUtils.smoothstep(t, .95, 1.5));
+      else if (st === 'menu') { mixPose(POSE.idle, POSE.back, .04 + .04 * Math.sin(clock * 5)); }
+      poseBat(); torso.rotation.y = 0; head.rotation.y = .75 + (st === 'six' ? -.5 : 0);
+
+      /* camera sits behind the stumps, and follows a six */
+      const chase = st === 'six' && t > .12 && t < 2.6 && !calm, fov = chase ? camera.baseFov * .8 : camera.baseFov;
+      tmp.set(.62, chase ? 2.3 : 2.15, 4.3); if (st === 'menu') tmp.x += Math.sin(clock * .25) * .7; camera.position.lerp(tmp, Math.min(1, dt * 4));
+      if (chase) tmp.set(ball.position.x * .8, clamp(ball.position.y * .75, 1, 24), Math.min(ball.position.z, -8)); else if (st === 'won') tmp.set(0, 7, -40); else tmp.set(.05, .95, -6);
+      look.lerp(tmp, Math.min(1, dt * (chase ? 5 : 4))); camera.lookAt(look);
+      if (Math.abs(camera.fov - fov) > .05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
+    },
+  };
+  camera.position.set(.62, 2.15, 4.3); setStumps(); api.menu(); return api;
+}
