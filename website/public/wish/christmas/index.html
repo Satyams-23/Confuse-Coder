@@ -69,6 +69,8 @@ input::placeholder,textarea::placeholder{color:#949fce}
 #own{margin-top:10px;background:rgba(6,10,32,.85);border-radius:14px}
 #sound{position:fixed;z-index:3;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border-radius:50%;background:rgba(6,10,32,.6);font-size:19px}
 /* Christmas page */
+button:disabled{opacity:.6}
+[hidden]{display:none!important}
 #sides{position:absolute;left:14px;right:14px;top:69vh;display:flex;justify-content:space-between}
 #sides[hidden]{display:none}
 #sides b{font-size:17px;line-height:1;padding:11px 14px 9px;border-radius:12px;border:2px solid #fff}
@@ -137,6 +139,7 @@ input::placeholder,textarea::placeholder{color:#949fce}
   <button class="main wa" id="wa">WhatsApp par bhejo</button>
   <button class="main" id="copy" style="margin-top:12px">Link copy karo</button>
   <input id="link" readonly aria-label="Tumhara link">
+  <p class="sub" id="keep" style="margin:10px 0 0;font-size:15px">Message lock hokar save hota hai. Link 6 mahine chalega.</p>
   <button class="plain" id="try" style="margin-top:14px">Pehle khud khel kar dekho</button>
   <button class="plain" id="edit">Message badlo</button>
   <a class="follow" href="https://www.instagram.com/confuse__coder.dev/" target="_blank" rel="noopener">Follow @confuse__coder.dev</a>

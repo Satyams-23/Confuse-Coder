@@ -10,7 +10,7 @@ const GAMES = {
   g: { create: createGifts, how: n => `${n * 5} gifts pakdo, tabhi khulega.`, start: 'Tokri uthao', win: n => `${n} gifts pakad kar message khola`, share: 'Gifts pakdo, tabhi khulega', reply: n => `Maine ${n} gifts pakad kar tumhara message khol diya 🎁 ${wish.x === 'x' ? 'Merry Christmas' : 'Happy New Year'}!` },
 };
 
-/* ---------- message <-> link. It sits after #, so it is never sent to a server ---------- */
+/* ---------- message <-> long link. The whole message sits after #: still opens old links, and is the backup when the short one can't be made ---------- */
 const pack = o => {
   let s = ''; new TextEncoder().encode(JSON.stringify([o.g + o.x, o.to, o.from, o.a, o.b])).forEach(c => s += String.fromCharCode(c));
   return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -22,6 +22,26 @@ const unpack = s => {
     return { g: v[0][0] === 'g' ? 'g' : 'c', x: v[0][1] === 'x' ? 'x' : 'n', to: v[1].slice(0, 24), from: v[2].slice(0, 24), a: v[3].slice(0, 110), b: v[4].slice(0, 80) };
   } catch { return null; }
 };
+/* ---------- short link: 10 letters after #. The message is locked here, the server keeps only the locked box, the key stays in the link ---------- */
+const AZ = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', CODE = /^[A-HJ-NP-Za-km-z2-9]{10}$/;   // no 0/O, 1/l/I
+const to64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), from64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const newCode = () => { let c = ''; while (c.length < 10) for (const n of crypto.getRandomValues(new Uint8Array(16))) if (n < AZ.length * 4 && c.length < 10) c += AZ[n % AZ.length]; return c; };
+async function keys(code) {                          // one slow step from the code gives both the shelf number and the key
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+  const b = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('confuse-coder-wish'), iterations: 100000 }, base, 384));
+  return { id: to64(b.slice(0, 16)), key: await crypto.subtle.importKey('raw', b.slice(16), 'AES-GCM', false, ['encrypt', 'decrypt']) };
+}
+const ask = (q, o) => fetch('/api/wish' + q, { ...o, signal: AbortSignal.timeout(7000) });
+async function saveShort(o) {
+  const code = newCode(), { id, key } = await keys(code), iv = crypto.getRandomValues(new Uint8Array(12));
+  const box = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(pack(o)))), all = new Uint8Array(12 + box.length); all.set(iv); all.set(box, 12);
+  const r = await ask('', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ i: id, d: to64(all) }) }); if (!r.ok) throw new Error('save ' + r.status);
+  return code;
+}
+async function openShort(code) {                     // the message, or null when there is none; throws when the net fails
+  const { id, key } = await keys(code), r = await ask('?i=' + id); if (r.status === 404) return null; if (!r.ok) throw new Error('open ' + r.status);
+  const all = from64((await r.json()).d); return unpack(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(0, 12) }, key, all.slice(12))));
+}
 /* two parts from the opening line, and the real line always comes last */
 const split = o => {
   const w = o.a.trim().split(/\s+/).filter(Boolean), n = Math.min(2, w.length), out = [];
@@ -86,7 +106,7 @@ function play() {
   $('own').textContent = mine ? 'Wapas jao aur link bhejo' : 'Apna message banao, free hai'; $('reply').hidden = mine;
   show('play'); sound.play(wish.x); if (game) game.start(parts.length, wish.from); else ui.win(0);
 }
-$('start').onclick = play;
+let retry = null; $('start').onclick = () => { if (retry) { const f = retry; retry = null; f(); } else play(); };
 $('sound').onclick = () => { sound.setMute(!sound.mute); $('sound').textContent = sound.mute ? '🔇' : '🔊'; $('sound').setAttribute('aria-label', sound.mute ? 'Awaaz chalu karo' : 'Awaaz band karo'); };
 
 /* maker */
@@ -119,8 +139,14 @@ $('form').onsubmit = e => {
   e.preventDefault(); const val = i => $(i).value.trim(), o = { g: pick, x: fest, to: val('to'), from: val('from'), a: val('a'), b: val('b') };
   const miss = !o.from ? ['from', 'Apna naam likho'] : !o.a ? ['a', 'Message ki shuruaat likho'] : !o.b ? ['b', 'Asli baat likho'] : null;
   $('err').textContent = miss ? miss[1] : ''; if (miss) return $(miss[0]).focus();
-  wish = o; link = location.href.split('#')[0] + '#' + pack(o); $('link').value = link; $('shareSub').textContent = GAMES[o.g].how(split(o).length).replace('maaro', 'maarne honge').replace('pakdo', 'pakadne honge'); $('copy').textContent = 'Link copy karo'; show('share');
+  wish = o; makeLink(o); $('shareSub').textContent = GAMES[o.g].how(split(o).length).replace('maaro', 'maarne honge').replace('pakdo', 'pakadne honge'); show('share');
 };
+let making = 0;
+async function makeLink(o) {
+  const me = ++making, page = location.href.split('#')[0]; $('wa').disabled = $('copy').disabled = true; $('copy').textContent = 'Link ban raha hai...'; $('link').value = '';
+  let end; try { end = await saveShort(o); } catch { end = pack(o); } if (me !== making) return;
+  link = page + '#' + end; $('keep').hidden = !CODE.test(end); $('link').value = link; $('wa').disabled = $('copy').disabled = false; $('copy').textContent = 'Link copy karo';
+}
 const wa = t => open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
 $('wa').onclick = () => wa(`${wish.to ? wish.to + ', t' : 'T'}umhare liye ek message hai 🎆\n${GAMES[wish.g].share}:\n${link}`);
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(link); } catch { $('link').select(); document.execCommand('copy'); } $('copy').textContent = 'Copy ho gaya'; };
@@ -128,7 +154,16 @@ $('try').onclick = () => { mine = true; openIntro(wish); }; $('edit').onclick = 
 $('reply').onclick = () => wa(GAMES[wish.g].reply(game?.score() ?? 0));
 $('own').onclick = () => { if (mine) { mine = false; show('share'); } else { history.replaceState(null, '', location.pathname); choose(pick); show('make'); } };
 
-function route() { const o = location.hash.length > 1 && unpack(location.hash.slice(1)); mine = false; if (o) openIntro(o); else { choose(pick); show('make'); } }
+const fresh = () => { history.replaceState(null, '', location.pathname); choose(pick); show('make'); };
+function note(title, text, button, f) { $('introT').textContent = title; $('introS').textContent = text; $('start').hidden = !button; $('start').textContent = button; retry = f; show('intro'); }
+async function route() {
+  const h = location.hash.slice(1), o = h && unpack(h); mine = false; retry = null; $('start').hidden = false;
+  if (o) return openIntro(o);
+  if (!CODE.test(h)) { choose(pick); return show('make'); }
+  note('Message aa raha hai...', '', '', null);
+  try { const w = await openShort(h); if (location.hash.slice(1) !== h) return; $('start').hidden = false; w ? openIntro(w) : note('Yeh link nahi khula', 'Link adhoora hai ya purana ho gaya. Bhejne wale se dobara mango.', 'Apna message banao', fresh); }
+  catch { if (location.hash.slice(1) === h) note('Internet nahi mila', 'Network check karke dobara try karo.', 'Dobara try karo', route); }
+}
 document.addEventListener('visibilitychange', () => sound.sleep(document.hidden));
 addEventListener('hashchange', route); addEventListener('resize', resize);
 if (location.hostname === 'localhost') window.__t = { flakes, get game() { return game; }, step(s) { for (let i = 0; i < s * 60; i++) game.update(1 / 60); renderer.render(game.scene, game.camera); } };
