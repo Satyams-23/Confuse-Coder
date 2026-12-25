@@ -201,7 +201,7 @@ export function createCricket(ui, xmas) {
     sound.crack(); dust.burst(ball.position.x, ball.position.y, ball.position.z, xmas ? 3.6 : 2.5, xmas ? 90 : 60, xmas ? '#ffffff' : '#ffe9a8', .8);
     ring.position.copy(ball.position); shake = calm ? 0 : .13; ui.sides(0); ui.hint('');
     if (verdict.k === 'six') {
-      st = 'six'; G.six++; setClock(G.need - G.six); cheer = 1; slow = calm ? 1 : .16; sound.crowd(.8); ui.big(verdict.sweet ? 'PERFECT!' : NAME(), 'six');
+      st = 'six'; G.six++; setClock(G.need - G.six); cheer = 1; slow = calm ? 1 : .16; sound.crowd(.8); ui.big(NAME(), 'six'); if (verdict.sweet) ui.hint('Perfect timing!');
       const k = G.six >= G.need ? 'bahar' : ['nishana', 'light', 'crowd'][(G.six - 1) % 3], lamp = lamps.filter(l => l.visible && l.position.z < -70 && l.position.x * x > 8)[0];
       if (k === 'bahar') launch(V(x * 12, 40, -104), 34, 2, k);
       else if (k === 'light' && lamp) { launch(lamp.position.clone(), 20, 1.55, k); fly.lamp = lamp; }
@@ -220,7 +220,7 @@ export function createCricket(ui, xmas) {
     if (k === 'light') { fly.lamp.visible = false; sound.noise(.5, 5200, .5, 'highpass'); for (let i = 0; i < 160; i++) sparks.emit(p.x, p.y, p.z, rnd(-17, 17), rnd(-8, 14), rnd(0, 14), rnd(.7, 1.9), i % 3 ? '#fff3cf' : '#ffb347'); sparks.burst(p.x, p.y, p.z, 13, 80, '#ffd35c', 1.2); ui.big('LIGHT TOD DI!', 'six'); }
     else if (k === 'nishana') { sparks.burst(p.x, p.y, p.z + 2, 11, 130, PARTY[G.six % 5], 1.3); if (xmas) for (let i = 0; i < 60; i++) sparks.emit(p.x + rnd(-3, 3), p.y + rnd(-5, 2), p.z + 2, rnd(-4, 4), rnd(0, 6), rnd(1, 7), 1.4, '#ffffff'); ui.big(xmas ? 'TREE PAR LAGI!' : aim.x < 0 ? 'GHADI PAR LAGI!' : '2026 PAR LAGI!', 'six'); }
     else if (k === 'crowd') { for (let i = 0; i < 3; i++) sparks.burst(p.x + rnd(-6, 6), p.y + rnd(1, 6), p.z + 2, 10, 90, PARTY[i], 1.3); ui.big('CROWD MEIN GAYI!', 'six'); }
-    else { for (let i = 0; i < 6; i++) sparks.burst(p.x * .4 + rnd(-20, 20), rnd(26, 44), -84, rnd(12, 19), 130, PARTY[i % 5], 1.8); ui.big('STADIUM KE BAHAR!', 'six'); }
+    else { for (let i = 0; i < 6; i++) sparks.burst(p.x * .35 + rnd(-17, 17), rnd(27, 40), -84, rnd(12, 19), 130, PARTY[i % 5], 1.8); ui.big('STADIUM KE BAHAR!', 'six'); }
   }
   function dodge() {                               // a missed bouncer takes the cap, not the wicket
     st = 'dodge'; t = 0; G.balls++; hatV = 5; ui.sides(0); sound.pop(3); sound.crowd(.2); ui.big('TOPI UD GAYI!', 'run'); ui.hint('Bouncer tha. Thoda aur dhyaan se');
@@ -232,7 +232,7 @@ export function createCricket(ui, xmas) {
   }
 
   const api = {
-    scene, camera, tap, nudge: d => tap(d),
+    scene, camera, tap, nudge: d => tap(d), deck: d => { bag = d; },
     start(need, sender) { G = { need, six: 0, out: 0, balls: 0, from: sender }; setClock(need); bag = []; lamps.forEach(l => { l.visible = true; }); runUp(); },
     menu() { G = null; st = 'menu'; setClock(3); t = 0; setStumps(); ball.visible = false; place(0); fly = null; slow = 1; rt = 9; hat.position.y = hatY; hat.visible = true; offTo.set(0, 0, 0); shot = SHOT.loft; mixPose(IDLE, BACK, 0); bowler.position.set(-.55, 0, -27); },
     score: () => G ? G.balls : 0,
@@ -308,8 +308,9 @@ export function createCricket(ui, xmas) {
       /* cameras: behind the stumps to play; a six cuts to the batter's front, then rides with the ball or waits where it lands */
       let now = 'play', fov = camera.baseFov;
       if ((st === 'six' || st === 'catch') && !calm) {
-        const x = verdict.side; now = rt < .62 && st === 'six' ? 'hero' : (fly.k === 'light' || fly.k === 'crowd') && t > fly.d * .5 ? 'land' : 'chase';
+        const x = verdict.side; now = rt < .62 && st === 'six' ? 'hero' : fly.k === 'bahar' ? 'bahar' : (fly.k === 'light' || fly.k === 'crowd') && t > fly.d * .5 ? 'land' : 'chase';
         if (now === 'hero') { eye.set(x < 0 ? 1.9 : -2.5, .62, -3.1); tmp.set(-.3, 1.25, -.35); fov = camera.baseFov * .98; }
+        else if (now === 'bahar') { eye.set(aim.x * .25, 5.5, -10); tmp.set(aim.x * .35, clamp(ball.position.y * .75, 9, 23), -80); }
         else if (now === 'land') { eye.set(aim.x * .72, aim.y - 1.5, aim.z + 25); tmp.lerpVectors(ball.position, aim, .55); if (t > fly.d) tmp.copy(aim); }
         else { const back = st === 'catch' ? 8.5 : 7; if (t < fly.d) eye.copy(ball.position).addScaledVector(dir, -back); else eye.copy(camera.position); eye.y = Math.max(1.4, t < fly.d ? ball.position.y + 1.5 : eye.y); eye.z = Math.max(eye.z, aim.z + (st === 'catch' ? 9 : 19)); tmp.lerpVectors(ball.position, aim, clamp(t / fly.d, .25, 1)); if (t > fly.d) tmp.copy(aim); }
       } else { eye.set(.5, 2.45, 5); if (st === 'menu') eye.x += Math.sin(clock * .25) * .7; if (st === 'won') tmp.set(0, 7, -40); else tmp.set(-.05, 1, -6); if (st === 'runs') tmp.set(ball.position.x * .5, 1, -8); }
