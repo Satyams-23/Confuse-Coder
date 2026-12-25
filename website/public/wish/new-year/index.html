@@ -69,6 +69,11 @@ input::placeholder,textarea::placeholder{color:#949fce}
 #own{margin-top:10px;background:rgba(6,10,32,.85);border-radius:14px}
 #sound{position:fixed;z-index:3;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border-radius:50%;background:rgba(6,10,32,.6);font-size:19px}
 /* New Year page */
+#sides{position:absolute;left:14px;right:14px;top:69vh;display:flex;justify-content:space-between}
+#sides[hidden]{display:none}
+#sides b{font-size:17px;line-height:1;padding:11px 14px 9px;border-radius:12px;border:2px solid #fff}
+#sides .yes{background:#0f8f46;color:#fff}#sides .no{background:#c81e2c;color:#fff}
+.follow{display:block;margin-top:14px;padding:13px 16px;border-radius:14px;text-align:center;font-weight:800;font-size:17px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#7b2ff7,#d6246e 60%,#e2541e);pointer-events:auto}
 #flakes{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .n #shade{background:linear-gradient(rgba(16,10,54,.95),rgba(58,20,104,.92) 55%,rgba(134,34,104,.88))}
 .n #shade.intro{background:linear-gradient(rgba(16,10,54,.3),rgba(16,10,54,.75) 45%,rgba(16,10,54,.3))}
@@ -129,6 +134,7 @@ input::placeholder,textarea::placeholder{color:#949fce}
   <input id="link" readonly aria-label="Tumhara link">
   <button class="plain" id="try" style="margin-top:14px">Pehle khud khel kar dekho</button>
   <button class="plain" id="edit">Message badlo</button>
+  <a class="follow" href="https://www.instagram.com/confuse__coder.dev/" target="_blank" rel="noopener">Follow @confuse__coder.dev</a>
 </section>
 
 <section id="intro" class="screen centre" hidden>
@@ -142,10 +148,12 @@ input::placeholder,textarea::placeholder{color:#949fce}
   <p id="msg" aria-live="polite"></p>
   <p id="big" aria-hidden="true"></p>
   <p id="hint" aria-live="polite"></p>
+  <div id="sides" hidden><b></b><b></b></div>
   <div id="end" hidden>
     <h2 id="greet"></h2>
     <button class="main wa" id="reply">Reply bhejo</button>
     <button class="plain" id="own"></button>
+    <a class="follow" href="https://www.instagram.com/confuse__coder.dev/" target="_blank" rel="noopener">Follow @confuse__coder.dev</a>
   </div>
 </section>
 <script type="module" src="./app.js"></script>

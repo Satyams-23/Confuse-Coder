@@ -35,6 +35,7 @@ const ui = {
   status: t => { $('status').textContent = t; },
   hint: (t, loud) => { $('hint').textContent = t; $('hint').classList.toggle('loud', !!loud); },
   big(t, kind) { const b = $('big'); b.textContent = t; b.className = ''; void b.offsetWidth; b.className = 'go ' + kind; },
+  sides(bad) { const e = $('sides'); e.hidden = !bad; [...e.children].forEach((b, i) => { const c = (i ? 1 : -1) === bad; b.className = c ? 'no' : 'yes'; b.textContent = c ? 'Catcher' : 'Yahan maaro'; }); },
   piece() { const s = $('msg').children[opened++]; if (s) { s.classList.remove('off'); s.removeAttribute('aria-hidden'); } },
   win(n) { while (opened < $('msg').children.length) ui.piece(); $('status').textContent = GAMES[wish.g].win(n); ui.hint(''); $('end').hidden = false; $('play').classList.add('won'); },
 };
@@ -53,7 +54,7 @@ function loop(now) { const dt = Math.min(.05, (now - prev) / 1000); prev = now; 
 
 const view = $('view');
 const steer = e => game?.move?.((e.clientX / innerWidth) * 2 - 1);
-view.addEventListener('pointerdown', e => { game?.tap(); steer(e); }); view.addEventListener('pointermove', steer);
+view.addEventListener('pointerdown', e => { game?.tap((e.clientX / innerWidth) * 2 - 1); steer(e); }); view.addEventListener('pointermove', steer);
 addEventListener('keydown', e => {
   if ($('play').hidden || e.target.tagName === 'BUTTON') return;
   if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) game?.tap(); }
