@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<base href="/shaadi/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaadi ka card</title>
+<meta name="description" content="Ghoonghat uthao, phir naam dekho.">
+<meta property="og:title" content="Aapke liye shaadi ka card">
+<meta property="og:description" content="Ghoonghat uthao, phir naam dekho.">
+<meta property="og:image" content="https://www.confuse-coder.site/shaadi/card.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7d0a18">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#4d0710;color:#fff4dc;font-family:Hind,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#stage{position:fixed;inset:0;margin:auto;max-width:62vh}
+#view{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #ffd35c;outline-offset:3px}
+#hint{position:absolute;left:50%;bottom:calc(25% + env(safe-area-inset-bottom));transform:translateX(-50%);background:none;font-family:"Rozha One",serif;font-size:31px;line-height:1.1;white-space:nowrap;padding:10px 18px;text-shadow:0 2px 14px #4d0710,0 0 3px #4d0710;transition:opacity .3s;touch-action:none;pointer-events:none}
+#hint svg{display:block;margin:0 auto 6px;animation:up 1.5s ease-in-out infinite}
+#hint.off{opacity:0}
+@keyframes up{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}
+#forwho{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);width:max-content;text-align:center;font:400 22px/1.15 "Rozha One",serif;padding:9px 20px 10px;border-radius:12px;background:#7d0a18;color:#ffe3ab;overflow-wrap:anywhere;pointer-events:none}
+#forwho:empty{display:none}
+#next{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:50px;padding:0 26px;border-radius:25px;background:#7d0a18;font-weight:600;font-size:18px;white-space:nowrap}
+#more{position:absolute;inset:0;z-index:3;overflow-y:auto;background:#ec9f86;color:#4a0a12;transform:translateY(100%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s;overscroll-behavior:contain}
+#more.on{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#more svg.arch{display:block;width:calc(100% - 28px);margin:26px auto -1px}
+.sheet{margin:0 14px;background:#fff0d9;padding:6px 22px calc(34px + env(safe-area-inset-bottom));text-align:center;min-height:70vh}
+.sheet h2{font:400 27px/1.15 "Rozha One",serif;color:#8d0c1d;overflow-wrap:anywhere}
+#mDay{font:400 128px/.95 "Rozha One",serif;color:#8d0c1d;margin-top:2px}
+#mWeek{margin-top:16px;font-size:19px;font-weight:600}
+#mMon{font:400 33px/1.1 "Rozha One",serif;color:#8d0c1d}
+#mLeft{margin-top:8px;font-weight:600;color:#7a4c08}
+#mFns{list-style:none;padding:0;margin:26px 0;border-top:2px solid #d99a2b}
+#mFns li{display:flex;align-items:center;gap:18px;text-align:left;padding:12px 4px;border-bottom:1px solid #e3bf86}
+#mFns time{font:400 24px/1 "Rozha One",serif;color:#8d0c1d;width:86px;flex:none}
+#mFns b{display:block;font-size:19px;line-height:1.3}
+#mPlace{font-size:20px;font-weight:600;line-height:1.35;margin-bottom:16px;overflow-wrap:anywhere}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;font-weight:600;font-size:18px;text-decoration:none;margin-top:10px;padding:8px 16px}
+.btn:disabled{opacity:.6}
+.red{background:#8d0c1d;color:#fff4dc}.line{background:none;border:2px solid #8d0c1d;color:#8d0c1d}.wa{background:#1b7f45;color:#fff}
+.quiet{background:none;color:#8d0c1d;text-decoration:underline;text-underline-offset:4px;min-height:46px}
+#rsvp{margin:0 0 22px;padding:20px 0 8px;border-top:2px solid #d99a2b;border-bottom:2px solid #d99a2b}
+#rsvp h3{font:400 27px/1.15 "Rozha One",serif;color:#8d0c1d}
+#rsvp label{display:block;text-align:left;font-weight:600;margin:14px 0 6px}
+.count{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:12px}
+.count button{width:56px;height:56px;border-radius:50%;background:#8d0c1d;color:#fff4dc;font-size:30px;line-height:1}
+.count button:disabled{opacity:.35}
+.count output{font:400 64px/1 "Rozha One",serif;color:#8d0c1d;min-width:86px}
+#rsvp .err{margin-top:2px}
+.page{position:fixed;inset:0;overflow-y:auto;background:#fff0d9;color:#4a0a12}
+.in{max-width:460px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom))}
+.page h1{font:400 38px/1.08 "Rozha One",serif;color:#8d0c1d;text-wrap:balance}
+.sub{margin:10px 0 20px;font-size:17px;line-height:1.45}
+.lab,.in>form>label{display:block;font-weight:600;margin:18px 0 6px}
+input:not([type=checkbox]){width:100%;min-width:0;min-height:50px;font:500 17px Hind,system-ui,sans-serif;color:#4a0a12;background:#fff;border:2px solid #d9a24a;border-radius:12px;padding:8px 12px}
+input::placeholder{color:#8a6a55}
+.page :focus-visible,#more :focus-visible{outline-color:#8d0c1d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fn{border-bottom:1px solid #e3bf86;padding:4px 0}
+.fhead,.tick{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:600;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:#8d0c1d;flex:none}
+.when{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;padding:2px 0 12px}
+.err{min-height:26px;margin-top:14px;font-weight:600;color:#a30016}
+.small{font-size:15px;line-height:1.45;margin-top:14px}
+@media (prefers-reduced-motion:reduce){#hint svg{animation:none}#more,#more.on{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" hidden>
+  <canvas id="view" aria-label="Laal ghoonghat, iske peeche dulha dulhan ke naam hain"></canvas>
+  <p id="forwho"></p>
+  <button id="hint"><svg width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="#ffd980" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 37V5M5 17 17 5l12 12"/></svg>Ghoonghat uthao</button>
+  <button id="next" hidden>Shaadi kab aur kahan?</button>
+  <section id="more" aria-label="Shaadi ki jaankari">
+    <svg class="arch" viewBox="0 0 400 96" aria-hidden="true"><path d="M0 97C0 78 18 66 38 70C42 48 66 38 88 48C96 26 126 18 148 32C160 14 184 12 200 0C216 12 240 14 252 32C274 18 304 26 312 48C334 38 358 48 362 70C382 66 400 78 400 97Z" fill="#fff0d9" stroke="#d99a2b" stroke-width="0"/></svg>
+    <div class="sheet">
+      <h2 id="mNames"></h2>
+      <p id="mWeek"></p><p id="mDay"></p><p id="mMon"></p><p id="mLeft"></p>
+      <ul id="mFns"></ul>
+      <p id="mPlace"></p>
+      <div id="rsvp">
+        <div id="ask">
+          <h3>Kitne log aa rahe ho?</h3>
+          <div class="count"><button id="minus" aria-label="Ek kam">−</button><output id="num" aria-live="polite">2</output><button id="plus" aria-label="Ek zyada">+</button></div>
+          <label for="rName">Tumhara naam</label><input id="rName" maxlength="24" autocomplete="name">
+          <button id="yes" class="btn wa"></button><button id="no" class="btn quiet">Nahi aa paayenge</button>
+          <p id="rErr" class="err" role="status"></p>
+        </div>
+        <div id="done" hidden><h3>WhatsApp khul gaya, wahan bhejo dabao</h3><button id="dWa" class="btn wa">WhatsApp phir kholo</button><button id="change" class="btn quiet">Jawab badlo</button></div>
+      </div>
+      <a id="map" class="btn red" target="_blank" rel="noopener">Raasta dekho</a>
+      <a id="cal" class="btn line" target="_blank" rel="noopener">Calendar mein save karo</a>
+      <button id="again" class="btn quiet">Ghoonghat phir se uthao</button>
+      <button id="own" class="btn quiet"></button>
+      <a class="btn quiet" href="https://www.instagram.com/confuse__coder.dev/" target="_blank" rel="noopener">Follow @confuse__coder.dev</a>
+    </div>
+  </section>
+</div>
+
+<main id="make" class="page" hidden><div class="in">
+  <h1>Aisa shaadi ka card jiska ghoonghat uthana padta hai</h1>
+  <p class="sub">Details bharo, link banega, WhatsApp par bhej do. Free hai.</p>
+  <form id="form" novalidate>
+    <div class="two">
+      <div><label class="lab" for="a">Pehla naam</label><input id="a" maxlength="18" autocomplete="off" placeholder="Aditi"></div>
+      <div><label class="lab" for="b">Doosra naam</label><input id="b" maxlength="18" autocomplete="off" placeholder="Kabir"></div>
+    </div>
+    <p class="lab">Functions</p>
+    <div id="fns"></div>
+    <label for="place">Jagah</label><input id="place" maxlength="90" autocomplete="off" placeholder="Raj Mahal Garden, Jaipur">
+    <label for="mapurl">Google Maps link (chaho toh)</label><input id="mapurl" maxlength="600" inputmode="url" autocomplete="off" placeholder="Maps mein Share dabao, link daalo">
+    <label for="phone">Tumhara WhatsApp number</label><input id="phone" type="tel" inputmode="tel" maxlength="18" autocomplete="off" placeholder="Guest ka jawab isi par aayega">
+    <label class="tick" style="margin-top:14px"><input id="om" type="checkbox" checked><span>Naam ke upar श्री गणेशाय नमः likho</span></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn red">Card banao</button>
+  </form>
+  <p class="small">Number nahi doge toh guest jawab nahi bhej paayenge. Link jiske paas hoga woh card dekh sakta hai, number bhi. Ghar ka pata mat likho, sirf venue ka naam likho.</p>
+</div></main>
+
+<main id="share" class="page" hidden><div class="in">
+  <h1>Card taiyaar hai</h1>
+  <p class="sub">Guest ka naam likhoge toh card par "Rahul, aapke liye" aayega. Har guest ke liye naam badlo aur phir bhejo.</p>
+  <label class="lab" for="guest">Guest ka naam (chaho toh)</label><input id="guest" maxlength="24" autocomplete="off" placeholder="Rahul">
+  <button id="wa" class="btn wa">WhatsApp par bhejo</button>
+  <button id="copy" class="btn line">Link copy karo</button>
+  <input id="link" readonly aria-label="Card ka link" style="margin-top:14px;font-size:15px">
+  <button id="try" class="btn quiet">Pehle khud dekho</button>
+  <button id="edit" class="btn quiet">Details badlo</button>
+  <p class="small" id="keep" hidden>Ye link 6 mahine chalega. Details badloge toh naya link banega.</p>
+</div></main>
+
+<main id="note" class="page" hidden><div class="in"><h1 id="nT"></h1><button id="nB" class="btn red" style="margin-top:24px"></button></div></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
