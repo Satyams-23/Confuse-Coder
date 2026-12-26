@@ -1,9 +1,8 @@
 // The form, the link to send, and what the guest reads after the names.
 import { CODE, FN, mapLink, pack, unpack, saveShort, openShort } from './link.js';
-const $ = i => document.getElementById(i), DAYS = ['Ravivar', 'Somvar', 'Mangalvar', 'Budhvar', 'Guruvar', 'Shukravar', 'Shanivar'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+import { parts, clock } from './when.js';
+const $ = i => document.getElementById(i);
 const DEMO = { a: 'Aditi', b: 'Kabir', place: 'Raj Mahal Garden, Jaipur', phone: '', om: true, fn: [{ name: 'Haldi', day: '2027-02-12', time: '10:00' }, { name: 'Sangeet', day: '2027-02-13', time: '19:00' }, { name: 'Shaadi', day: '2027-02-14', time: '20:00' }] };
-const parts = d => { const [y, m, k] = d.split('-').map(Number), t = new Date(y, m - 1, k); return { y, m, k, mon: MON[m - 1], week: DAYS[t.getDay()], t }; };
-const clock = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return `${h < 4 ? 'raat' : h < 12 ? 'subah' : h < 16 ? 'dopahar' : h < 19 ? 'shaam' : 'raat'} ${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} baje`; };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 export function makePages(api) {
@@ -66,8 +65,8 @@ export function makePages(api) {
 
   const fresh = () => { history.replaceState(null, '', location.pathname); show('make'); };
   const more = on => { $('more').inert = !on; $('more').classList.toggle('on', on); if (on) $('more').scrollTop = 0; };
-  $('next').onclick = () => more(true); $('again').onclick = () => { more(false); api.again(); };
-  let y0 = null; $('view').addEventListener('pointerdown', e => { y0 = $('next').hidden ? null : e.clientY; }); $('view').addEventListener('pointermove', e => { if (y0 !== null && y0 - e.clientY > 45) { y0 = null; more(true); } }); $('view').addEventListener('wheel', e => { if (!$('next').hidden && e.deltaY > 10) more(true); }, { passive: true });
+  const onward = () => { if (!api.forward()) more(true); }; $('next').onclick = onward; $('again').onclick = () => { more(false); api.again(); };
+  let y0 = null; $('view').addEventListener('pointerdown', e => { y0 = $('next').hidden ? null : e.clientY; }); $('view').addEventListener('pointermove', e => { if (y0 !== null && y0 - e.clientY > 45) { y0 = null; onward(); } }); $('view').addEventListener('wheel', e => { if (!$('next').hidden && e.deltaY > 10) onward(); }, { passive: true });
   $('own').onclick = () => { if (mine) { mine = false; return show('share'); } fresh(); };
 
   /* ---- which page to open ---- */

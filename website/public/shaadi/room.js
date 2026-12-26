@@ -11,7 +11,8 @@ function archPath(P, a, bottom, spring, top) {                       // a mehrab
   P.lineTo(a, bottom); P.lineTo(-a, bottom);
 }
 function plaster(g, w, h, amt) { for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${rnd() < .5 ? '255,255,255' : '120,50,30'},${rnd() * amt})`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 2 + rnd() * 34, 1 + rnd() * 12, rnd() * 3, 0, 7); g.fill(); } }
-function wallArt(W, H) {
+export const TINT = ['#f07800', '#ffab00', '#e86400', '#f9b000'];
+export function wallArt(W, H) {
   const c = document.createElement('canvas'), s = 1024 / W; c.width = 1024; c.height = Math.round(H * s); const g = c.getContext('2d'); g.fillStyle = '#ec9f86'; g.fillRect(0, 0, c.width, c.height); plaster(g, c.width, c.height, .05);
   const f = (x, y, k) => { g.save(); g.translate(x, y); g.scale(k, k); g.strokeStyle = '#fbe3cf'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 46); g.quadraticCurveTo(-5, 20, 0, 0); g.stroke(); g.fillStyle = '#fbe3cf'; for (const q of [-1, 1]) { g.beginPath(); g.ellipse(q * 13, 30, 13, 5, -q * .6, 0, 7); g.fill(); } for (let i = 0; i < 7; i++) { g.save(); g.rotate(-1.2 + i * .4); g.beginPath(); g.ellipse(0, -17, 5, 13, 0, 0, 7); g.fill(); g.restore(); } g.fillStyle = '#b3202c'; g.beginPath(); g.arc(0, -3, 6, 0, 7); g.fill(); g.restore(); };
   for (let r = 0; r * 104 < c.height; r++) for (let i = -1; i < 11; i++) f(50 + i * 104 + (r % 2) * 52, 40 + r * 104, 1);
@@ -50,7 +51,7 @@ function jewels(R, crown, o) {
   grp.add(nath, tikka); return { grp, nath, tikka, ink };
 }
 const H0 = 10;
-function flowerGeo() {                                                // one genda: seven rings of ruffled petals
+export function flowerGeo() {                                                // one genda: seven rings of ruffled petals
   const P = [], C = [], I = [], col = new T.Color(), v = new T.Vector3(), m = new T.Matrix4(), e = new T.Euler(); let n = 0;
   for (let l = 0; l < 7; l++) { const cnt = 15 - l * 1.6 | 0, tilt = .12 + l * .2, r = 1 - l * .125;
     for (let i = 0; i < cnt; i++) { e.set(0, 0, (i + (l % 2) * .5) / cnt * Math.PI * 2 + rnd() * .2); m.makeRotationFromEuler(e);
@@ -86,7 +87,7 @@ export function makeRoom(scene, W, H, names) {
     swing() { sway = 1; },
     write(on) { wt = on ? 0 : -1; if (!on) J.ink.forEach(m => m.userData.write(0)); },
     warm(on) { fall.visible = on; J.ink.forEach(m => m.userData.write(on ? 1 : 0)); },
-    petals(on) { ft = on ? 0 : -1; fall.visible = on; },
+    petals(on, y = 0) { fall.position.y = y; ft = on ? 0 : -1; fall.visible = on; },
     update(t, dt) {
       if (wt >= 0 && wt < 3) { wt += dt; [[.25, .85], [1.05, .4], [1.4, .85]].forEach(([a, l], i) => J.ink[i].userData.write(ease((wt - a) / l))); }
       sway *= Math.exp(-dt * .75); J.tikka.rotation.z = Math.sin(t * 3.4) * (.012 + sway * .13); J.nath.rotation.y = Math.sin(t * 2.2) * (.035 + sway * .16);

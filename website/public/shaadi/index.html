@@ -26,6 +26,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #ffd35c;outline-offset:3px}
 #hint{position:absolute;left:50%;bottom:calc(25% + env(safe-area-inset-bottom));transform:translateX(-50%);background:none;font-family:"Rozha One",serif;font-size:31px;line-height:1.1;white-space:nowrap;padding:10px 18px;text-shadow:0 2px 14px #4d0710,0 0 3px #4d0710;transition:opacity .3s;touch-action:none;pointer-events:none}
 #hint svg{display:block;margin:0 auto 6px;animation:up 1.5s ease-in-out infinite}
+#hint.s1,#hint.s2{font-size:28px}#hint.s1 svg,#hint.s2 svg{display:none}
+#hint.s1{bottom:auto;top:calc(5% + env(safe-area-inset-top))}
+#hint.s2{bottom:40%}
+#hint.s1,#hint.s2{background:#7d0a18;border-radius:12px;text-shadow:none;color:#ffe3ab}
 #hint.off{opacity:0}
 @keyframes up{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}
 #forwho{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);width:max-content;text-align:center;font:400 22px/1.15 "Rozha One",serif;padding:9px 20px 10px;border-radius:12px;background:#7d0a18;color:#ffe3ab;overflow-wrap:anywhere;pointer-events:none}
@@ -79,7 +83,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#8d0c1d;flex:none}
 <div id="stage" hidden>
   <canvas id="view" aria-label="Laal ghoonghat, iske peeche dulha dulhan ke naam hain"></canvas>
   <p id="forwho"></p>
-  <button id="hint"><svg width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="#ffd980" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 37V5M5 17 17 5l12 12"/></svg>Ghoonghat uthao</button>
+  <button id="hint"><svg width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="#ffd980" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 37V5M5 17 17 5l12 12"/></svg><span id="hintT">Ghoonghat uthao</span></button>
   <button id="next" hidden>Shaadi kab aur kahan?</button>
   <section id="more" aria-label="Shaadi ki jaankari">
     <svg class="arch" viewBox="0 0 400 96" aria-hidden="true"><path d="M0 97C0 78 18 66 38 70C42 48 66 38 88 48C96 26 126 18 148 32C160 14 184 12 200 0C216 12 240 14 252 32C274 18 304 26 312 48C334 38 358 48 362 70C382 66 400 78 400 97Z" fill="#fff0d9" stroke="#d99a2b" stroke-width="0"/></svg>
