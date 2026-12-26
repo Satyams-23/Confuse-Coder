@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="hi-Latn" data-fest="n" class="n">
+<html lang="hi-Latn">
 <head>
 <base href="/wish/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>New Year message wala game</title>
-<meta name="description" content="New Year par dost ko message wala game bhejo. Jeetne par hi message khulega.">
-<meta property="og:title" content="Tumhare liye ek message hai 🎆">
-<meta property="og:description" content="Pehle game jeeto, tabhi khulega.">
-<meta name="theme-color" content="#0b1230">
+<title>New Year patakha</title>
+<meta name="description" content="Dost ko New Year ka patakha bhejo. Woh jalayega, phir dekhna.">
+<meta property="og:title" content="Tumhare liye New Year ka patakha 🧨">
+<meta property="og:description" content="Maachis lo, jala ke dekho.">
+<meta name="theme-color" content="#050719">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧨</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
@@ -17,148 +17,104 @@
 <style>
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html,body{height:100%;background:#0b1230;color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-size:17px;line-height:1.35;-webkit-tap-highlight-color:transparent}
-#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
-#shade{position:fixed;inset:0;pointer-events:none;background:rgba(7,11,34,.78)}
-#shade.intro{background:linear-gradient(rgba(7,11,34,.35),rgba(7,11,34,.72) 45%,rgba(7,11,34,.35))}
-#shade.play{background:linear-gradient(rgba(5,9,28,.82),rgba(5,9,28,.5) 24%,transparent 36%)}
+html,body{height:100%;background:#050719;color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-size:17px;line-height:1.35;-webkit-tap-highlight-color:transparent}
+#view,#glass{position:fixed;inset:0;width:100%;height:100%}
+#view{touch-action:none;user-select:none;-webkit-user-select:none}
+#glass{z-index:5;pointer-events:none}
+#shade{position:fixed;inset:0;pointer-events:none}
+#shade.make,#shade.share{background:rgba(7,8,34,.8)}
+#shade.end{background:linear-gradient(rgba(5,7,25,.25),rgba(5,7,25,.62) 35%,rgba(5,7,25,.86))}
+#shade.match{background:linear-gradient(rgba(5,7,25,.75),transparent 34%)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0}
 :focus-visible{outline:3px solid #ffd35c;outline-offset:3px}
-.screen{position:relative;z-index:2;width:100%;max-width:440px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
-h1{font-weight:800;font-size:32px;line-height:1.08;text-wrap:balance}
-.fest{font-weight:800;font-size:19px;color:#ffd35c;margin-bottom:4px}
-.sub{margin:8px 0 18px;color:#dbe1fa}
+.screen{position:relative;z-index:2;width:100%;max-width:440px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+h1{font-weight:800;font-size:33px;line-height:1.08;text-wrap:balance}
+.sub{margin:8px 0 16px;color:#e2e6ff}
+.count{display:flex;gap:8px;align-items:center;margin-bottom:16px;font-weight:600;font-size:15px;color:#ffe2a0;font-variant-numeric:tabular-nums}
 label,.lab{display:block;font-weight:600;margin:14px 0 6px}
-label small{font-weight:500;color:#bcc6ec}
-input,textarea{width:100%;background:rgba(6,10,32,.8);border:1.5px solid #6472b0;border-radius:12px;padding:11px 13px;resize:none}
-input::placeholder,textarea::placeholder{color:#949fce}
+input,textarea{width:100%;background:#fff;color:#1a1440;border:2px solid #ffd980;border-radius:12px;padding:11px 13px;resize:none}
+input::placeholder,textarea::placeholder{color:#6f6990}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pick button{background:rgba(6,10,32,.8);border:1.5px solid #6472b0;font-weight:600}
-.pick button[aria-pressed=true]{background:#fff;color:#131a45;border-color:#fff}
-#games button{border-radius:14px;padding:12px;text-align:left;font-weight:800;font-size:19px;line-height:1.2}
-#games span{display:block;font-weight:500;font-size:14px;margin-top:3px;opacity:.85}
 #chips{display:flex;gap:8px;flex-wrap:wrap}
-#chips button{min-height:44px;padding:0 14px;border-radius:22px}
+#chips button{min-height:44px;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.12);border:1.5px solid #ffd980;font-weight:600}
+#chips button[aria-pressed=true]{background:#ffc93c;color:#2b1a00}
 .main{width:100%;min-height:54px;border-radius:14px;background:#ffc93c;color:#2b1a00;font-weight:800;font-size:19px}
 .main:active{transform:translateY(1px)}
+.main:disabled{opacity:.6}
+.main+.main{margin-top:12px}
 .wa{background:#25d366;color:#06240f}
 .plain{width:100%;min-height:48px;background:none;text-decoration:underline;text-underline-offset:4px;font-weight:600}
-.note{font-size:14px;color:#d5dcfa;margin-top:14px}
-.err{color:#ffb3a7;font-weight:600;min-height:24px;margin:8px 0 4px}
+.note{font-size:14px;color:#dfe3ff;margin-top:14px}
+.err{color:#ffc2b8;font-weight:600;min-height:24px;margin:8px 0 4px}
 #link{margin-top:16px;font-size:14px}
-.centre{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;text-align:center;pointer-events:none}
-.centre button{pointer-events:auto}
-#play{position:fixed;inset:0;z-index:2;pointer-events:none;max-width:480px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px 0;text-align:center}
-#status{font-weight:600;padding:0 48px;min-height:23px}
-#msg{margin-top:8px;font-weight:800;font-size:27px;line-height:1.3;text-shadow:0 2px 12px #050820;overflow-wrap:anywhere}
-#msg.long{font-size:21px}
-#msg span{transition:color .35s}
-#msg span.off{color:transparent;text-shadow:none;background:linear-gradient(#6b7ac0,#6b7ac0) center/100% 58% no-repeat;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#msg span.last:not(.off){color:#ffd35c}
-#big{position:absolute;left:0;right:0;top:40%;font-weight:800;font-size:64px;line-height:1;opacity:0;-webkit-text-stroke:10px #0a1030;paint-order:stroke fill}
-#big.run{font-size:44px;color:#fff}#big.six{color:#ffd35c;top:25%}#big.out{color:#ff5a4a}
-#big.go{animation:pop 1.5s both}
-@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-7deg)}14%{opacity:1;transform:scale(1.12) rotate(-3deg)}22%,78%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1.05) rotate(-3deg)}}
-@media (prefers-reduced-motion:reduce){@keyframes pop{0%,85%{opacity:1}100%{opacity:0}}}
-#hint{position:absolute;left:16px;right:16px;bottom:calc(22px + env(safe-area-inset-bottom));font-weight:800;font-size:20px;line-height:1.25;text-shadow:0 0 6px #050820,0 2px 10px #050820;text-wrap:balance}
-#hint.loud{bottom:auto;top:29%;font-size:42px;color:#ffd35c;-webkit-text-stroke:8px #0a1030;paint-order:stroke fill;text-shadow:none}
-#end{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));pointer-events:auto}
-#end h2{font-weight:800;font-size:32px;line-height:1.1;margin-bottom:14px;text-shadow:0 2px 14px #050820}
-#play.won::after{content:"";position:absolute;z-index:-1;inset:62% 0 0;background:linear-gradient(transparent,rgba(5,9,28,.8) 45%)}
-#own{margin-top:10px;background:rgba(6,10,32,.85);border-radius:14px}
+#match{position:fixed;inset:0;z-index:2;pointer-events:none;text-align:center;padding:calc(34px + env(safe-area-inset-top)) 22px 0}
+#match .sub{font-size:20px;font-weight:600;margin-top:8px}
+#easy{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;margin:auto;pointer-events:auto;font-size:15px}
+#end{min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+#end .darr{font-weight:800;font-size:27px;color:#ffd35c}
+#end h1{font-size:50px;line-height:1;margin:4px 0 14px;text-shadow:0 3px 18px #050719}
+#wish{font-weight:600;font-size:24px;line-height:1.3;overflow-wrap:anywhere;text-wrap:balance}
+#wish.long{font-size:19px}
+#by{margin:8px 0 20px;color:#ffe2a0;font-weight:600}
+.follow{display:block;margin-top:12px;padding:10px;color:#fff;font-weight:600}
 #sound{position:fixed;z-index:3;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border-radius:50%;background:rgba(6,10,32,.6);font-size:19px}
-/* New Year page */
-button:disabled{opacity:.6}
-[hidden]{display:none!important}
-#sides{position:absolute;left:14px;right:14px;top:69vh;display:flex;justify-content:space-between}
-#sides[hidden]{display:none}
-#sides b{font-size:17px;line-height:1;padding:11px 14px 9px;border-radius:12px;border:2px solid #fff}
-#sides .yes{background:#0f8f46;color:#fff}#sides .no{background:#c81e2c;color:#fff}
-.follow{display:block;margin-top:14px;padding:13px 16px;border-radius:14px;text-align:center;font-weight:800;font-size:17px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#7b2ff7,#d6246e 60%,#e2541e);pointer-events:auto}
-#flakes{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.n #shade{background:linear-gradient(rgba(16,10,54,.95),rgba(58,20,104,.92) 55%,rgba(134,34,104,.88))}
-.n #shade.intro{background:linear-gradient(rgba(16,10,54,.3),rgba(16,10,54,.75) 45%,rgba(16,10,54,.3))}
-.n #shade.play{background:linear-gradient(rgba(8,6,32,.85),rgba(8,6,32,.5) 24%,transparent 36%)}
-.n #shade:not(.play)::before{content:"";position:absolute;inset:0 0 auto;height:58px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'><path d='M0 6Q100 34 200 6' fill='none' stroke='%23ffe9b0' stroke-width='3'/><path d='M6 9l28 6l-16 30z' fill='%23ffc93c'/><path d='M44 17l28 3l-16 30z' fill='%23ff4d8d'/><path d='M84 20l28 0l-16 30z' fill='%235ad1ff'/><path d='M124 19l28 -3l-16 30z' fill='%239d6bff'/><path d='M162 14l28 -6l-16 30z' fill='%2345d483'/></svg>") 0 0/196px 58px repeat-x}
-.n #make,.n #share{padding-top:calc(76px + env(safe-area-inset-top))}
-.n .fest{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;text-align:center;font-size:20px}
-.n .cdT{grid-column:1/-1}
-.n .cd{background:#120b3a;border:2px solid #ffc93c;border-radius:12px;padding:6px 0 5px;line-height:1}
-.n .cd b{display:block;font-size:32px;color:#fff;font-variant-numeric:tabular-nums}
-.n .cd small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#ffe9b0}
-.n input,.n textarea{background:#fff;color:#2a1458;border:2px solid #ffd980}
-.n input::placeholder,.n textarea::placeholder{color:#77689b}
-.n label small,.n .note{color:#f1e4ff}
-.n .pick button{background:rgba(255,255,255,.13);border:2px solid #ffd980}
-.n .pick button[aria-pressed=true]{background:#ffc93c;color:#2a1458;border-color:#fff}
-.n .main{background:linear-gradient(#ffe07a,#ffb52e);color:#2a1458;box-shadow:inset 0 -5px 0 #d98a12}
-.n .wa{background:#25d366;color:#06240f;box-shadow:inset 0 -5px 0 #17a84c}
-.n .err{color:#ffe08a}
+body.shake main,body.shake section,body.shake canvas{animation:sh .42s linear}
+@keyframes sh{0%,100%{transform:none}12%{transform:translate(-13px,9px)}28%{transform:translate(11px,-8px)}45%{transform:translate(-8px,-5px)}62%{transform:translate(6px,5px)}80%{transform:translate(-3px,2px)}}
+@media (prefers-reduced-motion:reduce){body.shake *{animation:none!important}}
 </style>
 </head>
 <body>
-<canvas id="view" aria-label="Game"></canvas>
-<div id="shade" class="make" aria-hidden="true"></div>
-<canvas id="flakes" aria-hidden="true"></canvas>
+<canvas id="view" aria-label="Chhat par bottle mein rakha rocket"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<canvas id="glass" aria-hidden="true"></canvas>
 <button id="sound" aria-label="Awaaz band karo" hidden>🔊</button>
 
 <main id="make" class="screen" hidden>
-  <p class="fest" id="fest"></p>
-  <h1>Message bhejo jo jeetne par hi khulega</h1>
-  <p class="lab">Kaunsa game bhejna hai?</p>
-  <div class="two pick" id="games">
-    <button type="button" data-g="c" aria-pressed="true">🏏 Cricket<span>Chhakke maaro</span></button>
-    <button type="button" data-g="g" aria-pressed="false">🎁 Gift Catch<span>Gifts pakdo, bomb se bacho</span></button>
-  </div>
-  <p class="lab">Kisko bhejna hai?</p>
-  <div class="pick" id="chips"></div>
+  <p class="count" id="count"></p>
+  <h1>Aisa patakha bhejo jo dost ke phone ki screen tod de 😂</h1>
+  <p class="sub">Asli mein kuch nahi tootega. Kaanch girega aur tumhara message niklega.</p>
   <form id="form" novalidate>
     <div class="two">
       <div><label for="to">Unka naam</label><input id="to" maxlength="24" autocomplete="off" placeholder="Rahul"></div>
-      <div><label for="from">Tumhara naam</label><input id="from" maxlength="24" autocomplete="given-name" placeholder="Satyam"></div>
+      <div><label for="from">Tumhara naam</label><input id="from" maxlength="24" autocomplete="given-name" placeholder="Aman"></div>
     </div>
-    <label for="a">Message ki shuruaat</label>
-    <textarea id="a" rows="2" maxlength="110"></textarea>
-    <label for="b">Asli baat <small>(sabse last mein khulegi)</small></label>
-    <input id="b" maxlength="80">
+    <label for="msg">Message</label>
+    <textarea id="msg" rows="3" maxlength="160"></textarea>
+    <p class="lab">Ya ready message lo</p>
+    <div id="chips"></div>
     <p class="err" id="err" role="alert"></p>
     <button class="main">Link banao</button>
   </form>
-  <p class="note">Password ya private baat mat likhna. Message link ke andar hota hai, link jiske paas hai woh padh sakta hai.</p>
+  <p class="note">Password ya private baat mat likhna. Link jiske paas hai, woh message padh sakta hai.</p>
 </main>
 
 <section id="share" class="screen" hidden>
-  <h1>Link ready hai</h1>
-  <p class="sub" id="shareSub"></p>
+  <h1>Patakha taiyar hai 🧨</h1>
+  <p class="sub">Bhejne se pehle mat batana ki kya hoga.</p>
   <button class="main wa" id="wa">WhatsApp par bhejo</button>
-  <button class="main" id="copy" style="margin-top:12px">Link copy karo</button>
+  <button class="main" id="copy">Link copy karo</button>
   <input id="link" readonly aria-label="Tumhara link">
-  <p class="sub" id="keep" style="margin:10px 0 0;font-size:15px">Message lock hokar save hota hai. Link 6 mahine chalega.</p>
-  <button class="plain" id="try" style="margin-top:14px">Pehle khud khel kar dekho</button>
+  <button class="plain" id="try" style="margin-top:14px">Pehle apni screen todo</button>
   <button class="plain" id="edit">Message badlo</button>
+  <p class="note" id="keep">Link 6 mahine chalega.</p>
+</section>
+
+<section id="match" hidden>
+  <h1 id="mT"></h1>
+  <p class="sub" id="mS"></p>
+  <button class="plain" id="easy" hidden>Maachis nahi chal rahi? Yahan dabao</button>
+</section>
+
+<section id="end" class="screen" hidden>
+  <p class="darr" id="darr"></p>
+  <h1>Happy New Year 2027</h1>
+  <p id="wish"></p>
+  <p id="by"></p>
+  <button class="main" id="own"></button>
+  <button class="main wa" id="reply">Reply bhejo</button>
   <a class="follow" href="https://www.instagram.com/confuse__coder.dev/" target="_blank" rel="noopener">Follow @confuse__coder.dev</a>
 </section>
-
-<section id="intro" class="screen centre" hidden>
-  <h1 id="introT"></h1>
-  <p class="sub" id="introS"></p>
-  <button class="main" id="start"></button>
-</section>
-
-<section id="play" hidden>
-  <p id="status"></p>
-  <p id="msg" aria-live="polite"></p>
-  <p id="big" aria-hidden="true"></p>
-  <p id="hint" aria-live="polite"></p>
-  <div id="sides" hidden><b></b><b></b></div>
-  <div id="end" hidden>
-    <h2 id="greet"></h2>
-    <button class="main wa" id="reply">Reply bhejo</button>
-    <button class="plain" id="own"></button>
-    <a class="follow" href="https://www.instagram.com/confuse__coder.dev/" target="_blank" rel="noopener">Follow @confuse__coder.dev</a>
-  </div>
-</section>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./patakha/app.js"></script>
 </body>
 </html>
