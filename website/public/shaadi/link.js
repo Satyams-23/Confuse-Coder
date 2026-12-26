@@ -11,12 +11,12 @@ export const mapLink = s => {
   try { const u = new URL(m[0]), h = u.hostname, g = /^(www\.|maps\.)?google\.(com|co\.in)$/.test(h); return !u.username && !u.port && (h === 'maps.app.goo.gl' || (h === 'goo.gl' && u.pathname.startsWith('/maps/')) || (g && (h.startsWith('maps.') || u.pathname.startsWith('/maps')))) ? u.href : ''; } catch { return ''; }
 };
 const DAY = /^20\d\d-[01]\d-[0-3]\d$/, TIME = /^[0-2]\d:[0-5]\d$/;
-// one card = names, place, WhatsApp number, Ganesh line on or off, functions as [which, day, time]
-export const pack = o => to64(new TextEncoder().encode(JSON.stringify(['sc1', o.a, o.b, o.place, o.phone, o.om ? 1 : 0, o.fn.map(f => [FN.indexOf(f.name), f.day, f.time]), o.map || ''])));
+// one card = names, place, WhatsApp number, Ganesh line on or off, functions as [which, day, time] plus [place, map link] when it is somewhere else
+export const pack = o => to64(new TextEncoder().encode(JSON.stringify(['sc1', o.a, o.b, o.place, o.phone, o.om ? 1 : 0, o.fn.map(f => [FN.indexOf(f.name), f.day, f.time, ...(f.place ? [f.place, f.map || ''] : [])]), o.map || ''])));
 export const unpack = s => {
   try {
     const v = JSON.parse(new TextDecoder().decode(from64(s))); if (!Array.isArray(v) || v[0] !== 'sc1' || !Array.isArray(v[6])) return null;
-    const fn = v[6].slice(0, 5).filter(f => Array.isArray(f) && FN[f[0]] && DAY.test(f[1])).map(f => ({ name: FN[f[0]], day: f[1], time: TIME.test(f[2]) ? f[2] : '' }));
+    const fn = v[6].slice(0, 5).filter(f => Array.isArray(f) && FN[f[0]] && DAY.test(f[1])).map(f => ({ name: FN[f[0]], day: f[1], time: TIME.test(f[2]) ? f[2] : '', place: S(f[3], 90), map: mapLink(f[4]) }));
     const o = { a: S(v[1], 18), b: S(v[2], 18), place: S(v[3], 90), phone: /^\d{10,15}$/.test(v[4]) ? v[4] : '', om: !!v[5], fn, map: mapLink(v[7]) }; return o.a && o.b && fn.some(f => f.name === 'Shaadi') ? o : null;
   } catch { return null; }
 };

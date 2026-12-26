@@ -48,6 +48,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #mFns li{display:flex;align-items:center;gap:18px;text-align:left;padding:12px 4px;border-bottom:1px solid #e3bf86}
 #mFns time{font:400 24px/1 "Rozha One",serif;color:#8d0c1d;width:86px;flex:none}
 #mFns b{display:block;font-size:19px;line-height:1.3}
+#mFns li>div{min-width:0}
+#mFns .at{display:block;line-height:1.35;overflow-wrap:anywhere}
+#mFns a{display:inline-block;color:#8d0c1d;font-weight:600;text-underline-offset:4px;padding:8px 0}
 #mPlace{font-size:20px;font-weight:600;line-height:1.35;margin-bottom:16px;overflow-wrap:anywhere}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;font-weight:600;font-size:18px;text-decoration:none;margin-top:10px;padding:8px 16px}
 .btn:disabled{opacity:.6}
@@ -74,6 +77,7 @@ input::placeholder{color:#8a6a55}
 .fhead,.tick{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:600;cursor:pointer}
 input[type=checkbox]{width:24px;height:24px;accent-color:#8d0c1d;flex:none}
 .when{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;padding:2px 0 12px}
+input.at{margin-bottom:14px}
 .err{min-height:26px;margin-top:14px;font-weight:600;color:#a30016}
 .small{font-size:15px;line-height:1.45;margin-top:14px}
 @media (prefers-reduced-motion:reduce){#hint svg{animation:none}#more,#more.on{transition:none}}
@@ -121,7 +125,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#8d0c1d;flex:none}
     </div>
     <p class="lab">Functions</p>
     <div id="fns"></div>
-    <label for="place">Jagah</label><input id="place" maxlength="90" autocomplete="off" placeholder="Raj Mahal Garden, Jaipur">
+    <label for="place">Shaadi ki jagah</label><input id="place" maxlength="90" autocomplete="off" placeholder="Raj Mahal Garden, Jaipur">
     <label for="mapurl">Google Maps link (chaho toh)</label><input id="mapurl" maxlength="600" inputmode="url" autocomplete="off" placeholder="Maps mein Share dabao, link daalo">
     <label for="phone">Tumhara WhatsApp number</label><input id="phone" type="tel" inputmode="tel" maxlength="18" autocomplete="off" placeholder="Guest ka jawab isi par aayega">
     <label class="tick" style="margin-top:14px"><input id="om" type="checkbox" checked><span>Naam ke upar श्री गणेशाय नमः likho</span></label>

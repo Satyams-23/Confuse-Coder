@@ -13,14 +13,17 @@ export function makePages(api) {
   /* ---- form ---- */
   for (const n of FN) {
     const row = el('div', 'fn'), id = 'f' + n, must = n === 'Shaadi', head = el('label', 'fhead'), box = el('input'); box.type = 'checkbox'; box.id = id; box.checked = must; box.disabled = must; head.append(box, el('span', '', n));
-    const when = el('div', 'when'), day = el('input'), time = el('input'); day.type = 'date'; time.type = 'time'; day.id = id + 'd'; time.id = id + 't'; day.min = '2026-12-01'; day.max = '2030-12-31'; day.setAttribute('aria-label', n + ' ki tareekh'); time.setAttribute('aria-label', n + ' ka samay'); when.append(day, time); when.hidden = !must;
-    box.onchange = () => { when.hidden = !box.checked; if (box.checked && !day.value) day.value = $('fShaadid').value; }; row.append(head, when); $('fns').append(row);
+    const when = el('div', 'when'), day = el('input'), time = el('input'); day.type = 'date'; time.type = 'time'; day.id = id + 'd'; time.id = id + 't'; day.min = '2026-12-01'; day.max = '2030-12-31'; day.setAttribute('aria-label', n + ' ki tareekh'); time.setAttribute('aria-label', n + ' ka samay'); when.append(day, time); const more = el('div'); more.append(when); more.hidden = !must;
+    if (!must) { const at = el('input', 'at'); at.id = id + 'p'; at.maxLength = 600; at.autocomplete = 'off'; at.placeholder = 'Jagah alag hai toh likho (chaho toh)'; at.setAttribute('aria-label', n + ' ki jagah, agar alag hai'); more.append(at); }
+    box.onchange = () => { more.hidden = !box.checked; if (box.checked && !day.value) day.value = $('fShaadid').value; }; row.append(head, more); $('fns').append(row);
   }
   const phone = v => { let d = v.replace(/\D/g, ''); if (d.length === 11 && d[0] === '0') d = d.slice(1); return d.length === 10 ? '91' + d : d; };
-  const read = () => ({ a: $('a').value.trim(), b: $('b').value.trim(), place: $('place').value.trim(), phone: phone($('phone').value), om: $('om').checked, map: mapLink($('mapurl').value), fn: FN.filter(n => $('f' + n).checked).map(n => ({ name: n, day: $('f' + n + 'd').value, time: $('f' + n + 't').value })) });
+  // a function's own place: a name, or the text that Google Maps shares (name + link)
+  const where = n => { const v = $('f' + n + 'p')?.value.trim() || '', name = v.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 90); return { place: name, map: mapLink(v), bare: !!v && !name }; };
+  const read = () => ({ a: $('a').value.trim(), b: $('b').value.trim(), place: $('place').value.trim(), phone: phone($('phone').value), om: $('om').checked, map: mapLink($('mapurl').value), fn: FN.filter(n => $('f' + n).checked).map(n => ({ name: n, day: $('f' + n + 'd').value, time: $('f' + n + 't').value, ...where(n) })) });
   $('form').onsubmit = e => {
-    e.preventDefault(); const o = read(), late = o.fn.find(f => !f.day);
-    const miss = !o.a ? ['a', 'Pehla naam likho'] : !o.b ? ['b', 'Doosra naam likho'] : late ? ['f' + late.name + 'd', late.name + ' ki tareekh daalo'] : !o.place ? ['place', 'Jagah ka naam likho'] : $('mapurl').value.trim() && !o.map ? ['mapurl', 'Google Maps mein jagah kholo, Share dabao, wahi link yahan daalo'] : $('phone').value.trim() && !/^\d{12,15}$/.test(o.phone) ? ['phone', 'WhatsApp number 10 ank ka likho'] : null;
+    e.preventDefault(); const o = read(), late = o.fn.find(f => !f.day), bare = o.fn.find(f => f.bare);
+    const miss = !o.a ? ['a', 'Pehla naam likho'] : !o.b ? ['b', 'Doosra naam likho'] : late ? ['f' + late.name + 'd', late.name + ' ki tareekh daalo'] : bare ? ['f' + bare.name + 'p', bare.name + ' ki jagah ka naam bhi likho'] : !o.place ? ['place', 'Shaadi ki jagah ka naam likho'] : $('mapurl').value.trim() && !o.map ? ['mapurl', 'Google Maps mein jagah kholo, Share dabao, wahi link yahan daalo'] : $('phone').value.trim() && !/^\d{12,15}$/.test(o.phone) ? ['phone', 'WhatsApp number 10 ank ka likho'] : null;
     $('err').textContent = miss ? miss[1] : ''; if (miss) return $(miss[0]).focus();
     o.fn.sort((x, y) => (x.day + x.time).localeCompare(y.day + y.time)); card = o; save(); show('share');
   };
@@ -41,8 +44,9 @@ export function makePages(api) {
     card = o; $('forwho').textContent = to ? to + ', aapke liye' : ''; const w = o.fn.find(f => f.name === 'Shaadi'), d = parts(w.day);
     $('mNames').textContent = `${o.a} aur ${o.b}`; $('mWeek').textContent = d.week; $('mDay').textContent = d.k; $('mMon').textContent = `${d.mon} ${d.y}`;
     const left = Math.round((d.t - new Date().setHours(0, 0, 0, 0)) / 864e5); $('mLeft').textContent = left > 1 ? `Bas ${left} din baaki` : left === 1 ? 'Kal hai' : left === 0 ? 'Aaj hai' : '';
-    $('mFns').replaceChildren(...o.fn.map(f => { const p = parts(f.day), li = el('li'), r = el('div'); r.append(el('b', '', f.name), el('span', '', clock(f.time))); li.append(el('time', '', `${p.k} ${p.mon.slice(0, 3)}`), r); return li; }));
-    $('mPlace').textContent = o.place; $('map').href = o.map || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.place);
+    const go = (p, m) => m || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p), many = o.fn.some(f => f.place);
+    $('mFns').replaceChildren(...o.fn.map(f => { const p = parts(f.day), li = el('li'), r = el('div'); r.append(el('b', '', f.name), el('span', '', clock(f.time))); if (many) { r.append(el('span', 'at', f.place || o.place)); if (f.place) { const a = el('a', '', 'Raasta dekho'); a.href = go(f.place, f.map); a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', f.name + ' ka raasta dekho'); r.append(a); } } li.append(el('time', '', `${p.k} ${p.mon.slice(0, 3)}`), r); return li; }));
+    $('mPlace').textContent = o.place; $('map').href = go(o.place, o.map); $('map').textContent = many ? 'Shaadi ka raasta dekho' : 'Raasta dekho';
     const z = n => String(n).padStart(2, '0'), day = x => `${x.getFullYear()}${z(x.getMonth() + 1)}${z(x.getDate())}`, [h, m] = (w.time || '0:0').split(':').map(Number), a = new Date(d.t), b = new Date(d.t); if (w.time) { a.setHours(h, m); b.setHours(h + 4, m); } else b.setDate(b.getDate() + 1);
     const full = x => w.time ? `${day(x)}T${z(x.getHours())}${z(x.getMinutes())}00` : day(x);
     $('cal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Kolkata&dates=${full(a)}/${full(b)}&text=${encodeURIComponent(`${o.a} aur ${o.b} ki shaadi`)}&location=${encodeURIComponent(o.place)}`;
