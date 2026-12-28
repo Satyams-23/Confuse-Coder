@@ -1,0 +1,166 @@
+[
+ {
+  "level": "Easy",
+  "q": "What is Spring Boot, and how is it different from the Spring Framework?",
+  "answer": "Spring Framework gives the core features (IoC container, dependency injection, MVC, transactions). Spring Boot sits on top of it and removes setup work: starter dependencies, auto-configuration, an embedded server (Tomcat by default for web apps) and a runnable JAR, so you write less configuration."
+ },
+ {
+  "level": "Easy",
+  "q": "What are IoC and Dependency Injection?",
+  "answer": "Inversion of Control means the Spring container creates and manages your objects (beans) instead of your code calling new. Dependency Injection is how it does this: the container passes a bean its dependencies, usually through the constructor. This keeps classes loosely coupled and easy to test.",
+  "source": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What does @SpringBootApplication do?",
+  "answer": "It is a shortcut for three annotations: @SpringBootConfiguration (lets the class register beans), @EnableAutoConfiguration (turns on auto-configuration) and @ComponentScan (scans the package of this class and its sub-packages for components).",
+  "source": "https://docs.spring.io/spring-boot/reference/using/using-the-springbootapplication-annotation.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between @Component, @Service and @Repository?",
+  "answer": "All three make a class a Spring bean found by component scanning. @Service and @Repository are specialised forms of @Component that show the layer's role. @Repository also turns database exceptions into Spring's DataAccessException types.",
+  "source": "https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the default bean scope? What does this print?",
+  "answer": "Singleton is the default: one shared instance per container. A prototype bean gives a new instance on every request to the container.",
+  "code": "@Component class Counter {}\n@Component @Scope(\"prototype\") class Cart {}\n@SpringBootApplication\npublic class App {\n  public static void main(String[] a) {\n    var ctx = SpringApplication.run(App.class, a);\n    System.out.println(\"Counter same? \" + (ctx.getBean(Counter.class) == ctx.getBean(Counter.class)));\n    System.out.println(\"Cart same? \" + (ctx.getBean(Cart.class) == ctx.getBean(Cart.class)));\n  }\n}",
+  "output": "Counter same? true\nCart same? false",
+  "source": "https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html"
+ },
+ {
+  "level": "Easy",
+  "q": "Why is constructor injection preferred over field injection?",
+  "answer": "With constructor injection, dependencies can be final, the object is never half built, missing dependencies fail at startup, and you can create the class in a plain unit test with new. If a class has only one constructor, @Autowired is not needed on it.",
+  "source": "https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html"
+ },
+ {
+  "level": "Easy",
+  "q": "Where do you put configuration in Spring Boot, and how do you change the server port?",
+  "answer": "In src/main/resources/application.properties or application.yml. The embedded server runs on port 8080 by default. Change it with server.port=9090, or pass --server.port=9090 on the command line.",
+  "source": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+ },
+ {
+  "level": "Medium",
+  "q": "How does @Value work with a default value? application.properties has app.greeting=Hello and no app.missing.",
+  "answer": "@Value(\"${key}\") injects a property. The part after the colon is used when the key is missing, so app.missing becomes fallback.",
+  "code": "@Component class Greeter implements CommandLineRunner {\n  @Value(\"${app.greeting}\") String greeting;\n  @Value(\"${app.missing:fallback}\") String missing;\n  public void run(String... args) { System.out.println(greeting + \" | \" + missing); }\n}\n@SpringBootApplication\npublic class App { public static void main(String[] a) { SpringApplication.run(App.class, a); } }",
+  "output": "Hello | fallback"
+ },
+ {
+  "level": "Medium",
+  "q": "The same app is started with --app.greeting=Namaste. What prints now, and why?",
+  "answer": "Command line arguments have higher precedence than application.properties, so the command line value wins. Environment variables and Java system properties also override the properties file.",
+  "code": "java -jar app.jar --app.greeting=Namaste",
+  "output": "Namaste | fallback",
+  "source": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What are profiles? What does this print with and without --spring.profiles.active=dev?",
+  "answer": "Profiles let you switch beans and config per environment. A @Profile bean is created only when that profile is active (\"!dev\" means when dev is not active). Set spring.profiles.active in properties, an env variable or the command line. Profile files like application-dev.properties load on top of application.properties.",
+  "code": "interface Store { String name(); }\n@Configuration class StoreConfig {\n  @Bean @Profile(\"dev\") Store devStore() { return () -> \"H2 in-memory\"; }\n  @Bean @Profile(\"!dev\") Store prodStore() { return () -> \"PostgreSQL\"; }\n}\n@SpringBootApplication\npublic class App {\n  public static void main(String[] a) {\n    var ctx = SpringApplication.run(App.class, a);\n    System.out.println(ctx.getBean(Store.class).name());\n  }\n}",
+  "output": "(no profile)\nPostgreSQL\n(--spring.profiles.active=dev)\nH2 in-memory",
+  "source": "https://docs.spring.io/spring-boot/reference/features/profiles.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is @ConfigurationProperties? application.properties has app.city=Pune and app.max-users=50.",
+  "answer": "It binds a group of properties with a common prefix to a typed class or record. Relaxed binding maps app.max-users (kebab case) to the maxUsers field. It is safer than many @Value fields for related settings.",
+  "code": "@ConfigurationProperties(\"app\")\nrecord AppProps(String city, int maxUsers) {}\n@SpringBootApplication @EnableConfigurationProperties(AppProps.class)\npublic class App {\n  public static void main(String[] a) {\n    var p = SpringApplication.run(App.class, a).getBean(AppProps.class);\n    System.out.println(p.city() + \" \" + p.maxUsers());\n  }\n}",
+  "output": "Pune 50",
+  "source": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+ },
+ {
+  "level": "Medium",
+  "q": "Two beans implement the same interface. How does Spring choose? What prints?",
+  "answer": "With two candidates Spring would fail with NoUniqueBeanDefinitionException. @Primary marks the default choice; @Qualifier picks a bean by name (the default bean name is the class name starting lowercase, so card).",
+  "code": "interface Payment { String name(); }\n@Component @Primary class Upi implements Payment { public String name() { return \"UPI\"; } }\n@Component class Card implements Payment { public String name() { return \"Card\"; } }\n@Component class Checkout {\n  Checkout(Payment p, @Qualifier(\"card\") Payment q) {\n    System.out.println(\"Default: \" + p.name());\n    System.out.println(\"Qualified: \" + q.name());\n  }\n}\n@SpringBootApplication\npublic class App { public static void main(String[] a) { SpringApplication.run(App.class, a); } }",
+  "output": "Default: UPI\nQualified: Card"
+ },
+ {
+  "level": "Medium",
+  "q": "Build a small REST API. What do GET /students/1, GET /students/9 and POST /students return?",
+  "answer": "@RestController = @Controller + @ResponseBody, so return values become JSON. @PathVariable reads part of the URL, @RequestBody reads the JSON body, ResponseEntity sets the status (201 Created). @RestControllerAdvice with @ExceptionHandler handles errors for all controllers in one place, here returning 404.",
+  "code": "record Student(int id, String name) {}\nclass NotFound extends RuntimeException {}\n@RestController @RequestMapping(\"/students\")\nclass StudentController {\n  Map<Integer, Student> db = new HashMap<>(Map.of(1, new Student(1, \"Aman\")));\n  @GetMapping(\"/{id}\") Student get(@PathVariable int id) {\n    Student s = db.get(id); if (s == null) throw new NotFound(); return s;\n  }\n  @PostMapping ResponseEntity<Student> add(@RequestBody Student s) {\n    db.put(s.id(), s); return ResponseEntity.status(HttpStatus.CREATED).body(s);\n  }\n}\n@RestControllerAdvice\nclass Errors {\n  @ExceptionHandler(NotFound.class) @ResponseStatus(HttpStatus.NOT_FOUND)\n  Map<String, String> nf() { return Map.of(\"error\", \"Student not found\"); }\n}\n@SpringBootApplication\npublic class App { public static void main(String[] a) { SpringApplication.run(App.class, a); } }",
+  "output": "GET /students/1  -> {\"id\":1,\"name\":\"Aman\"} 200\nGET /students/9  -> {\"error\":\"Student not found\"} 404\nPOST /students {\"id\":2,\"name\":\"Riya\"} -> {\"id\":2,\"name\":\"Riya\"} 201"
+ },
+ {
+  "level": "Medium",
+  "q": "What is the difference between @PathVariable and @RequestParam?",
+  "answer": "@PathVariable reads a value from the URL path, like 7 in /students/7, and usually identifies a resource. @RequestParam reads a query parameter, like page=2 in /students?page=2, and is used for filters, paging and optional values (it can have a defaultValue).",
+  "source": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestparam.html"
+ },
+ {
+  "level": "Medium",
+  "q": "In what order do these run?",
+  "answer": "Constructor first, then @PostConstruct after injection, then CommandLineRunner once the application has started, and @PreDestroy when the context closes.",
+  "code": "@Component class Demo implements CommandLineRunner {\n  Demo() { System.out.println(\"1 constructor\"); }\n  @PostConstruct void init() { System.out.println(\"2 @PostConstruct\"); }\n  public void run(String... args) { System.out.println(\"3 CommandLineRunner\"); }\n  @PreDestroy void bye() { System.out.println(\"4 @PreDestroy\"); }\n}\n@SpringBootApplication\npublic class App { public static void main(String[] a) { SpringApplication.run(App.class, a).close(); } }",
+  "output": "1 constructor\n2 @PostConstruct\n3 CommandLineRunner\n4 @PreDestroy"
+ },
+ {
+  "level": "Medium",
+  "q": "How do you validate a request body?",
+  "answer": "Add spring-boot-starter-validation, put constraints like @NotBlank, @Size or @Email on the DTO fields, and mark the controller parameter @Valid @RequestBody. Invalid input throws MethodArgumentNotValidException, which Spring MVC answers with 400 Bad Request by default; you can customise the response in @RestControllerAdvice.",
+  "source": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is Spring Boot Actuator, and which endpoints are exposed over HTTP by default?",
+  "answer": "Actuator adds production features: health, metrics, info, env and more, under /actuator. By default only the health endpoint is exposed over HTTP (/actuator/health). Expose others with management.endpoints.web.exposure.include, and secure them if the app is public.",
+  "source": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"
+ },
+ {
+  "level": "Medium",
+  "q": "How should a Spring app store user passwords?",
+  "answer": "Never store plain text. Hash them with a one-way adaptive function through a PasswordEncoder, such as BCryptPasswordEncoder, and compare with encoder.matches(raw, hash) at login.",
+  "source": "https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html"
+ },
+ {
+  "level": "Medium",
+  "q": "@SpringBootTest vs @WebMvcTest: when do you use each?",
+  "answer": "@SpringBootTest starts the full application context, good for integration tests. @WebMvcTest loads only the web layer (controllers, advice, filters) and is used with MockMvc; other beans like services are replaced with mocks such as @MockitoBean. Slice tests are faster.",
+  "source": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+ },
+ {
+  "level": "Hard",
+  "q": "How does auto-configuration work, and how do you turn one off?",
+  "answer": "Boot checks the classpath and existing beans and applies auto-configuration classes guarded by conditions like @ConditionalOnClass and @ConditionalOnMissingBean. If you define your own bean, Boot backs off. Disable one with @SpringBootApplication(exclude = DataSourceAutoConfiguration.class) or the spring.autoconfigure.exclude property. Run with --debug to see the conditions report.",
+  "source": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"
+ },
+ {
+  "level": "Hard",
+  "q": "A method calls another @Transactional method in the same class. Does it run in a transaction?",
+  "answer": "No. In the default proxy mode only external calls that go through the proxy are intercepted, so self-invocation gets no transaction. Fix it by moving the method to another bean, or use AspectJ mode.",
+  "source": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html"
+ },
+ {
+  "level": "Hard",
+  "q": "A @Transactional method throws a checked exception. Does it roll back?",
+  "answer": "Not by default. RuntimeException and Error trigger rollback; checked exceptions do not. Use @Transactional(rollbackFor = Exception.class) to roll back on checked ones too.",
+  "source": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html"
+ },
+ {
+  "level": "Hard",
+  "q": "Two beans depend on each other through constructors. What happens?",
+  "answer": "Startup fails because Spring cannot create either bean first. The root cause is BeanCurrentlyInCreationException. Spring Boot forbids circular references by default; fix the design (extract a third bean, or use events) instead of enabling spring.main.allow-circular-references.",
+  "code": "@Component class A { A(B b) {} }\n@Component class B { B(A a) {} }\n@SpringBootApplication\npublic class App {\n  public static void main(String[] a) {\n    try { SpringApplication.run(App.class, a); }\n    catch (Exception e) {\n      Throwable t = e; while (t.getCause() != null) t = t.getCause();\n      System.out.println(t.getClass().getSimpleName());\n    }\n  }\n}",
+  "output": "BeanCurrentlyInCreationException"
+ },
+ {
+  "level": "Hard",
+  "q": "What is the N+1 query problem in Spring Data JPA, and how do you fix it?",
+  "answer": "Loading N parents with one query, then touching a lazy collection on each, fires N more queries. Fix it by fetching what you need in one query: JOIN FETCH in @Query, an @EntityGraph on the repository method, or batch fetching. Check by logging the SQL.",
+  "source": "https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html"
+ },
+ {
+  "level": "Hard",
+  "q": "With lazy initialization turned on, what prints?",
+  "answer": "Beans are normally created at startup. With lazy initialization they are created only when first needed, so startup is faster but errors show up later, at first use. Turn it on with spring.main.lazy-initialization=true or setLazyInitialization(true).",
+  "code": "@Component class Prototype {}\n@Component class Lazy1 { Lazy1() { System.out.println(\"Lazy1 created\"); } }\n@SpringBootApplication\npublic class App {\n  public static void main(String[] a) {\n    var app = new SpringApplication(App.class);\n    app.setLazyInitialization(true);\n    var ctx = app.run(a);\n    System.out.println(\"Context ready\");\n    ctx.getBean(Lazy1.class);\n  }\n}",
+  "output": "Context ready\nLazy1 created",
+  "source": "https://docs.spring.io/spring-boot/reference/features/spring-application.html"
+ }
+]

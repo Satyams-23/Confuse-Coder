@@ -1,3 +1,7 @@
+import java from "@/content/interview/java.json";
+import javaConcepts from "@/content/interview/java.concepts.json";
+import spring from "@/content/interview/spring.json";
+import springConcepts from "@/content/interview/spring.concepts.json";
 import cn from "@/content/interview/cn.json";
 import cnConcepts from "@/content/interview/cn.concepts.json";
 import python from "@/content/interview/python.json";
@@ -24,6 +28,8 @@ export type Topic = { slug: string; name: string; lang: string; questions: Quest
 
 /** Newest first. To add a topic: drop src/content/interview/<slug>.json and add one line here. */
 export const TOPICS: Topic[] = [
+  { slug: "java", name: "Java", lang: "Java 21", questions: java, concepts: javaConcepts },
+  { slug: "spring", name: "Spring Boot", lang: "Spring Boot 4.2 (Java 21)", questions: spring, concepts: springConcepts },
   { slug: "cn", name: "Computer Networks", lang: "Python 3.13", questions: cn, concepts: cnConcepts },
   { slug: "python", name: "Python", lang: "Python 3.13", questions: python, concepts: pythonConcepts },
   { slug: "node", name: "Node.js", lang: "Node.js 22", questions: node, concepts: nodeConcepts },

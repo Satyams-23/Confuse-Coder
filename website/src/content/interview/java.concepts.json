@@ -1,0 +1,152 @@
+[
+ {
+  "area": "JAVA BASICS",
+  "items": [
+   "JDK JRE JVM",
+   "main method",
+   "Primitive data types",
+   "Variables",
+   "Operators",
+   "Type casting",
+   "If else and switch",
+   "Loops",
+   "Arrays",
+   "Scanner input"
+  ]
+ },
+ {
+  "area": "OBJECT ORIENTED JAVA",
+  "items": [
+   "Classes and objects",
+   "Constructors",
+   "this keyword",
+   "static keyword",
+   "Inheritance",
+   "super keyword",
+   "Method overloading",
+   "Method overriding",
+   "Abstract classes",
+   "Interfaces"
+  ]
+ },
+ {
+  "area": "STRINGS",
+  "items": [
+   "String immutability",
+   "String pool",
+   "equals vs ==",
+   "StringBuilder",
+   "StringBuffer",
+   "Common String methods",
+   "compareTo",
+   "String.format",
+   "split and join",
+   "Text blocks"
+  ]
+ },
+ {
+  "area": "PACKAGES AND MODIFIERS",
+  "items": [
+   "Packages",
+   "Import statements",
+   "Access modifiers",
+   "final keyword",
+   "Encapsulation",
+   "Getters and setters",
+   "Nested classes",
+   "Enum types",
+   "Records",
+   "Object class methods"
+  ]
+ },
+ {
+  "area": "EXCEPTIONS",
+  "items": [
+   "Checked exceptions",
+   "Unchecked exceptions",
+   "try catch",
+   "finally block",
+   "throw vs throws",
+   "try-with-resources",
+   "Custom exceptions",
+   "Chained exceptions",
+   "Multi-catch",
+   "Error vs Exception"
+  ]
+ },
+ {
+  "area": "GENERICS",
+  "items": [
+   "Generic classes",
+   "Generic methods",
+   "Type parameters",
+   "Bounded types",
+   "Wildcards",
+   "Upper bounded wildcard",
+   "Lower bounded wildcard",
+   "Type erasure",
+   "Raw types",
+   "Diamond operator"
+  ]
+ },
+ {
+  "area": "COLLECTIONS",
+  "items": [
+   "Collection hierarchy",
+   "ArrayList",
+   "LinkedList",
+   "HashSet",
+   "TreeSet",
+   "HashMap",
+   "TreeMap",
+   "LinkedHashMap",
+   "Queue and Deque",
+   "Iterator"
+  ]
+ },
+ {
+  "area": "ADVANCED COLLECTIONS",
+  "items": [
+   "equals and hashCode",
+   "Comparable",
+   "Comparator",
+   "Collections.sort",
+   "HashMap internals",
+   "Load factor",
+   "Fail-fast iterator",
+   "ConcurrentHashMap",
+   "Immutable collections",
+   "PriorityQueue"
+  ]
+ },
+ {
+  "area": "MODERN JAVA FEATURES",
+  "items": [
+   "Lambda expressions",
+   "Functional interfaces",
+   "Method references",
+   "Stream API",
+   "filter map reduce",
+   "Collectors",
+   "Optional",
+   "Default methods",
+   "var keyword",
+   "Switch expressions"
+  ]
+ },
+ {
+  "area": "MULTITHREADING AND MEMORY",
+  "items": [
+   "Thread vs Runnable",
+   "Thread lifecycle",
+   "synchronized keyword",
+   "volatile keyword",
+   "Deadlock",
+   "ExecutorService",
+   "CompletableFuture",
+   "Heap vs stack",
+   "Garbage collection",
+   "Class loading"
+  ]
+ }
+]

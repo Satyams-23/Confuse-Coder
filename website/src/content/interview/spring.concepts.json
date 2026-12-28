@@ -1,0 +1,152 @@
+[
+ {
+  "area": "SPRING CORE",
+  "items": [
+   "IoC container",
+   "Dependency injection",
+   "Spring beans",
+   "ApplicationContext",
+   "BeanFactory",
+   "Constructor injection",
+   "Setter injection",
+   "Field injection",
+   "@Autowired",
+   "Loose coupling"
+  ]
+ },
+ {
+  "area": "BEANS AND SCOPES",
+  "items": [
+   "@Component",
+   "@Service",
+   "@Repository",
+   "@Bean method",
+   "@Configuration class",
+   "Singleton scope",
+   "Prototype scope",
+   "Request scope",
+   "@Primary",
+   "@Qualifier"
+  ]
+ },
+ {
+  "area": "BOOT BASICS",
+  "items": [
+   "@SpringBootApplication",
+   "Auto-configuration",
+   "Starter dependencies",
+   "Embedded Tomcat",
+   "Component scan",
+   "SpringApplication.run",
+   "Spring Initializr",
+   "Executable JAR",
+   "CommandLineRunner",
+   "Bean lifecycle"
+  ]
+ },
+ {
+  "area": "CONFIGURATION",
+  "items": [
+   "application.properties",
+   "application.yml",
+   "@Value",
+   "@ConfigurationProperties",
+   "Relaxed binding",
+   "Profiles",
+   "spring.profiles.active",
+   "Property precedence",
+   "Environment variables",
+   "Command line args"
+  ]
+ },
+ {
+  "area": "REST APIS",
+  "items": [
+   "@RestController",
+   "@RequestMapping",
+   "@GetMapping",
+   "@PostMapping",
+   "@PathVariable",
+   "@RequestParam",
+   "@RequestBody",
+   "ResponseEntity",
+   "HTTP status codes",
+   "JSON with Jackson"
+  ]
+ },
+ {
+  "area": "VALIDATION AND ERRORS",
+  "items": [
+   "Bean Validation",
+   "@Valid",
+   "@NotNull",
+   "@NotBlank",
+   "@Size",
+   "@ExceptionHandler",
+   "@RestControllerAdvice",
+   "@ResponseStatus",
+   "Custom exceptions",
+   "ProblemDetail"
+  ]
+ },
+ {
+  "area": "SPRING DATA JPA",
+  "items": [
+   "@Entity",
+   "@Id",
+   "JpaRepository",
+   "CrudRepository",
+   "Derived queries",
+   "@Query",
+   "Pagination and sorting",
+   "Entity relationships",
+   "Lazy loading",
+   "N+1 problem"
+  ]
+ },
+ {
+  "area": "TRANSACTIONS",
+  "items": [
+   "@Transactional",
+   "ACID properties",
+   "Transaction manager",
+   "Propagation",
+   "REQUIRES_NEW",
+   "Isolation levels",
+   "Rollback rules",
+   "Read-only transactions",
+   "Self-invocation issue",
+   "Optimistic locking"
+  ]
+ },
+ {
+  "area": "SPRING SECURITY",
+  "items": [
+   "SecurityFilterChain",
+   "Authentication",
+   "Authorization",
+   "PasswordEncoder",
+   "BCrypt",
+   "UserDetailsService",
+   "JWT tokens",
+   "CSRF protection",
+   "CORS",
+   "Method security"
+  ]
+ },
+ {
+  "area": "TESTING AND ACTUATOR",
+  "items": [
+   "@SpringBootTest",
+   "@WebMvcTest",
+   "@DataJpaTest",
+   "MockMvc",
+   "@MockitoBean",
+   "Actuator",
+   "Health endpoint",
+   "Logging",
+   "Spring DevTools",
+   "Docker image"
+  ]
+ }
+]
