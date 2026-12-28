@@ -1,0 +1,15 @@
+Build one 3D scene in a single HTML file with three.js (load it from a CDN).
+
+MY SCENE: a small roadside chai stall in the rain, with a wooden counter, a steel kettle, a tray of chai glasses, an old plastered wall, a tin roof and a wet road.
+
+Vertical 9:16 view. Keep the camera and the objects exactly the same the whole time. First make it plain: flat colours, simple light. Then add 8 buttons, "0 plain" to "7 bloom". Each button keeps everything before it and adds ONLY its own change:
+
+1. Textures: wood, plaster, metal and road get their own colour pattern. Draw them in code, no image files.
+2. Normal map: make it from the same pattern, so cracks and wood grain look deep.
+3. Roughness: steel is smooth and reflects, wood and plaster are dull, puddles are almost a mirror. Add an environment map so metal has something to reflect.
+4. Golden hour light: a low, warm sun from behind one side, a soft cool sky, and a warm bulb inside the shop.
+5. Soft shadows: from the sun and from the bulb, with soft edges.
+6. Fog: thin, warm and thicker far away. Near objects stay clear.
+7. Bloom: very light, only on the bulb, the sun and wet highlights.
+
+Use ACES tone mapping. Nothing may float or cut through another object. Before you finish, go through all 8 buttons and fix anything too dark, too bright or stretched. Reply with only the complete HTML file.

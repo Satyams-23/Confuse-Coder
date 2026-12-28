@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chai tapri: 7 words from plastic to real</title>
+<style>
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:system-ui,sans-serif}
+canvas{display:block}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#ui button{font:600 14px system-ui;padding:9px 13px;border:0;border-radius:8px;background:#fff;color:#222;cursor:pointer}
+#ui button.on{background:#ffb02e}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.178.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.178.0/examples/jsm/"}}</script>
+</head><body><div id="ui"></div>
+<script type="module">
+import { createTapri, WORDS } from './tapri.js';
+const q = new URLSearchParams(location.search);
+const canvas = document.createElement('canvas'); document.body.prepend(canvas);
+const fixed = q.has('t');
+const app = createTapri(canvas, { width: innerWidth, height: innerHeight, pixelRatio: fixed ? 1 : Math.min(devicePixelRatio, 2) });
+window.app = app; window.ready = true;
+let step = +(q.get('step') ?? 0);
+const ui = document.getElementById('ui');
+if (q.has('clean')) ui.remove();
+else ['0 plastic', ...WORDS.map((w, i) => `${i + 1} ${w}`)].forEach((w, i) => {
+  const b = document.createElement('button'); b.textContent = w;
+  b.onclick = () => { step = i; paint(); }; ui.append(b);
+});
+function paint() { [...ui.children].forEach((b, i) => b.classList.toggle('on', i <= step)); }
+paint();
+addEventListener('resize', () => app.resize(innerWidth, innerHeight));
+if (fixed) { app.render(step, +q.get('t')); document.title = 'done'; }
+else { const loop = (ms) => { app.render(step, ms / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+</script></body></html>

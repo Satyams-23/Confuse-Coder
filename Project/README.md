@@ -32,6 +32,7 @@ Sirf dekho mat, **banao**. Har project ka boilerplate ready hai; tum sirf woh co
 | 35 | [Ten Line PDF Bot](35_ten_line_pdf_bot/) | AI/ML S2 EP 05 · LangChain | Vector store + similarity search + chat model; change the AI in one line | Python |
 | 36 | [Messy Take](36_messy_take/) | @confuse__coder.dev · DEV 37 · Galtiyon wali recording → edited reel | Claude skill: silence split + Whisper, last good take wins, word-timed captions, Remotion themes | Claude skill (Node + Python) |
 | 38 | [Code Made Video](38_code_made_video/) | @confuse__coder.dev · DEV 57 · Code se 3D video | Motion as a function of time, Three.js scene rendered frame by frame with Remotion | Remotion + Three.js (TypeScript) |
+| 41 | [7 Real Words](41_seven_real_words/) | @confuse__coder.dev · DEV 68 · Realistic 3D prompt | Textures, normal map, roughness, golden hour, soft shadows, fog and bloom, one button each | Three.js (JavaScript) |
 | 00 | [Diwali Card Generator](00_diwali_card_generator/) | @confuse__coder.dev | HTML + Canvas | Web |
 
 ## Kaise use karein
