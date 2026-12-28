@@ -60,12 +60,15 @@ BEFORE YOU GIVE IT TO ME
 - Save one frame from each part and each trip and look at them. Fix any text that is cut, overlapping or too small, and any line that shows my home or work.
 - Then tell me in 5 short lines: total km, trips, farthest place, most visited place (not home or work), longest day. If some months are missing in the file, say which ones. Never guess a number.
 
-If no file is attached, use my trips below in place of the file: road distance both ways, straight-line distance for flights, and skip most visited place and longest day.
-My trips (from, to, month, road or flight):
+MY TRIPS (OPTIONAL: leave this empty if the file has the full year)
+- If the file covers 2026, ignore this part and never ask me for trips.
+- If there is no file, or it holds only a few weeks, use the trips below in place of the file: road distance both ways, straight-line distance for flights, and skip most visited place and longest day.
+- If there is no year data and no trip below, don't make up trips. Tell me in one line to write them here.
+My trips, one per line (from city, to city, month, road or flight):
 ```
 
 ## 4. No file, or not enough data?
-Write your trips on the last line of the prompt:
+If the file has all of 2026, leave the last line empty. If you have no file, or it holds only a few weeks, write your trips under the last line of the prompt (city names only, never your home address):
 
 ```text
 Pune to Goa, August, road
