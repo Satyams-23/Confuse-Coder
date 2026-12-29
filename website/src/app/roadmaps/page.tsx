@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 const ROLES = [
   { key: "data_engineer", name: "Data Engineer" },
   { key: "data_analyst", name: "Data Analyst" },
+  { key: "ai_engineer", name: "AI Engineer" },
   { key: "data_scientist", name: "Data Scientist" },
   { key: "backend_developer", name: "Backend Developer" },
   { key: "devops_engineer", name: "DevOps Engineer" },
   { key: "full_stack_developer", name: "Full Stack Developer" },
-  { key: "aiml_engineer", name: "AI/ML Engineer" },
   { key: "cloud_engineer", name: "Cloud Engineer" },
 ];
 
