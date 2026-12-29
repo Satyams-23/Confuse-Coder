@@ -756,3 +756,8 @@
   display: grid;
   gap: 14px;
 }
+
+/* phones: table columns fit whole words ("Engineer"), never split mid-word */
+.rm-page .d-md :is(th, td) {
+  overflow-wrap: break-word;
+}

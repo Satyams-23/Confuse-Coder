@@ -61,6 +61,20 @@ After each step, do its mini project, plus **3 portfolio projects** (section 7).
 
 Rule: **don't wait until you can build a model, but don't skip ML either.** AI agents appear in 61% of postings and PyTorch in 18%, yet "Machine Learning" is still named in 57%.
 
+### The 100 concepts from the reel
+The reel's 10 parts, 10 concepts each, in this order. Do ML basics (part 10) alongside the rest. Details and free links are in the steps below.
+
+1. **Python & APIs:** Functions and classes · Exceptions · Virtual environments · async and await · Git and GitHub · HTTP and JSON · FastAPI routes · Pydantic validation · SQL joins · Timeouts and retries
+2. **LLM basics:** API keys and .env · Tokens · Context window · Temperature · System and user roles · Chat history · Streaming · Rate limits · Cost per call · Next-word prediction
+3. **Prompts:** Clear instructions · System prompt · Few-shot examples · Prompt templates · Structured output · JSON schema · Output validation · Retry on bad output · Saying "I don't know" · Prompt versioning
+4. **Embeddings:** Text to vectors · Cosine similarity · Semantic search · Keyword vs meaning · Embedding models · Vector databases · Chroma · pgvector · Top-k search · Metadata filters
+5. **RAG:** Document loading · Chunking · Chunk overlap · Embed and store · Retrieval · Hybrid search · Reranking · Source citations · RAG vs fine-tuning · Debugging bad answers
+6. **Agents:** Tool calling · Tool schemas · Agent loop · Max steps · Tool error handling · Workflow vs agent · Agent memory · SQL tool · LangChain · LangGraph
+7. **MCP & safety:** MCP server · MCP client · Read-only tools · Human approval · Prompt injection · Least privilege · Secrets handling · Private data in logs · Audit logs · OWASP LLM Top 10
+8. **Evals:** Test set · Exact-match checks · Retrieval hit rate · LLM as judge · Human review · Regression tests · Failure analysis · Tracing · Latency · User feedback
+9. **Deploy:** Dockerfile · Images and containers · Environment variables · Cloud deploy · GitHub Actions · Live URL · Caching · Model fallback · Per-user limits · Budget alerts
+10. **ML basics:** Training vs prediction · Train, validation, test · Overfitting · Precision and recall · F1 score · Neural networks · Attention · Transformers · Fine-tuning · LoRA
+
 ## 4. Step by step
 Every topic has the same fields: what to learn, why, how deep, where from, practice, mini project and outcome.
 
