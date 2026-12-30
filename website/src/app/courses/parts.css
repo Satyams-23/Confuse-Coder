@@ -1,0 +1,67 @@
+/* Shared parts of the course pages: the level maps and the guess quiz. Prefixed "cv-". */
+.cv-map {
+  width: min(100%, 380px);
+  justify-self: center;
+}
+.cv-map rect,
+.cv-map circle {
+  stroke: #15110e;
+  stroke-width: 5;
+}
+.cv-map text {
+  font: 700 34px/1 var(--font-grotesk);
+  fill: #15110e;
+}
+.cv-map .cv-above {
+  font: 500 15px/1 var(--font-grotesk);
+  fill: var(--muted);
+}
+.cv-map a:hover :is(rect, circle),
+.cv-map a:focus-visible :is(rect, circle) {
+  fill: #fff;
+}
+.cv-map a:focus-visible {
+  outline: none;
+}
+.cv-map a:focus-visible .cv-above {
+  fill: var(--accent);
+  text-decoration: underline;
+}
+.cv-map path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 7;
+}
+.cv-guess svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+.cv-guess :is(rect, circle, .cv-eye) {
+  stroke: #15110e;
+  stroke-width: 2;
+}
+.cv-guess text {
+  font: 700 24px/1 var(--font-grotesk);
+  fill: #15110e;
+}
+.cv-guess .cv-note {
+  font: 500 16px/1 var(--font-grotesk);
+  fill: var(--fg);
+}
+.cv-line {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 3;
+}
+.cv-long button {
+  padding: 0 4px;
+  font-size: 19px;
+  line-height: 1.15;
+}
+@media (max-width: 900px) {
+  .cv-map {
+    width: min(100%, 320px);
+  }
+}
