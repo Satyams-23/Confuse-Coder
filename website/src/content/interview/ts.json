@@ -1,0 +1,189 @@
+[
+ {
+  "level": "Easy",
+  "q": "What is TypeScript and what happens when this file is compiled with tsc --strict?",
+  "answer": "TypeScript is JavaScript with static types. The compiler checks types before the code runs and reports an error, so the bug is caught at compile time instead of in production.",
+  "code": "let age: number = 21;\nage = \"twenty\";",
+  "output": "app.ts(2,1): error TS2322: Type 'string' is not assignable to type 'number'."
+ },
+ {
+  "level": "Easy",
+  "q": "How do you use a union type like number | string safely?",
+  "answer": "You can only use operations common to every member, so narrow first with typeof. Inside each branch TypeScript knows the exact type.",
+  "code": "function printId(id: number | string) {\n  if (typeof id === \"string\") {\n    console.log(id.toUpperCase());\n  } else {\n    console.log(id * 2);\n  }\n}\nprintId(\"abc\");\nprintId(21);",
+  "output": "ABC\n42",
+  "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+ },
+ {
+  "level": "Easy",
+  "q": "Interface vs type alias: what is one key difference?",
+  "answer": "A type alias can name any type (unions, primitives, tuples). An interface describes object shapes and can be reopened: two declarations with the same name merge (declaration merging).",
+  "code": "interface User { name: string }\ninterface User { age: number }\nconst u: User = { name: \"Riya\", age: 22 };\nconsole.log(u);",
+  "output": "{ name: 'Riya', age: 22 }",
+  "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+ },
+ {
+  "level": "Easy",
+  "q": "What is the difference between an optional parameter and a default parameter?",
+  "answer": "An optional parameter (title?) may be undefined. A default parameter gets a value when the caller skips it. A required parameter cannot follow an optional one (error TS1016). A default parameter can come first, but then the caller must pass undefined to use the default.",
+  "code": "function greet(name: string, greeting = \"Hello\", title?: string): string {\n  return `${greeting}, ${title ? title + \" \" : \"\"}${name}`;\n}\nconsole.log(greet(\"Aman\"));\nconsole.log(greet(\"Aman\", \"Hi\", \"Mr.\"));",
+  "output": "Hello, Aman\nHi, Mr. Aman"
+ },
+ {
+  "level": "Easy",
+  "q": "What values does a numeric enum give its members?",
+  "answer": "Numeric enums start at 0 and auto increment. If you set a member (Left = 10), the next ones continue from there. Numeric enums also have a reverse mapping from value to name.",
+  "code": "enum Direction { Up, Down, Left = 10, Right }\nconsole.log(Direction.Up, Direction.Down, Direction.Left, Direction.Right);\nconsole.log(Direction[0]);",
+  "output": "0 1 10 11\nUp"
+ },
+ {
+  "level": "Medium",
+  "q": "any vs unknown: which is safer and why?",
+  "answer": "any turns off type checking completely. unknown accepts any value but you must narrow it before using it, so unknown is the safe choice for values of unknown type.",
+  "code": "const x: unknown = \"hello\";\nif (typeof x === \"string\") {\n  console.log(x.length);\n}\nconst y: any = 42;\nconsole.log(y.toFixed(1));",
+  "output": "5\n42.0"
+ },
+ {
+  "level": "Medium",
+  "q": "What does as const do?",
+  "answer": "It makes the object readonly and keeps literal types instead of widening them, so config.method has the type \"GET\" instead of string.",
+  "code": "const config = { method: \"GET\", retries: 3 } as const;\ntype Method = typeof config.method;\nconst m: Method = \"GET\";\nconsole.log(m, config.retries);",
+  "output": "GET 3",
+  "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is a discriminated union and how does the never check help?",
+  "answer": "Each member has a common literal property (kind). Switching on it narrows the type. In default the value is never; if someone adds a new shape and forgets a case, assigning it to never gives a compile error.",
+  "code": "type Circle = { kind: \"circle\"; radius: number };\ntype Square = { kind: \"square\"; side: number };\ntype Shape = Circle | Square;\nfunction area(s: Shape): number {\n  switch (s.kind) {\n    case \"circle\": return Math.round(Math.PI * s.radius ** 2);\n    case \"square\": return s.side ** 2;\n    default: {\n      const _never: never = s;\n      return _never;\n    }\n  }\n}\nconsole.log(area({ kind: \"circle\", radius: 2 }), area({ kind: \"square\", side: 3 }));",
+  "output": "13 9",
+  "source": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is a type predicate (pet is Fish)?",
+  "answer": "It is a user defined type guard. When the function returns true, TypeScript narrows the argument to that type in the calling code.",
+  "code": "type Fish = { swim: () => string };\ntype Bird = { fly: () => string };\nfunction isFish(pet: Fish | Bird): pet is Fish {\n  return (pet as Fish).swim !== undefined;\n}\nconst pets: (Fish | Bird)[] = [{ swim: () => \"swims\" }, { fly: () => \"flies\" }];\nfor (const p of pets) console.log(isFish(p) ? p.swim() : p.fly());",
+  "output": "swims\nflies",
+  "source": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What is a generic function?",
+  "answer": "A function with a type parameter T so it works with many types while keeping type safety. T is inferred from the argument: number for the first call, string for the second.",
+  "code": "function first<T>(arr: T[]): T | undefined {\n  return arr[0];\n}\nconst a = first([10, 20]);\nconst b = first([\"x\", \"y\"]);\nconsole.log(a, b);",
+  "output": "10 x"
+ },
+ {
+  "level": "Medium",
+  "q": "What does a generic constraint like T extends { length: number } do?",
+  "answer": "It limits T to types that have the required property, so you can safely use item.length. Strings and arrays pass; a number would be a compile error.",
+  "code": "function getLength<T extends { length: number }>(item: T): number {\n  return item.length;\n}\nconsole.log(getLength(\"hello\"), getLength([1, 2, 3]));",
+  "output": "5 3"
+ },
+ {
+  "level": "Medium",
+  "q": "Explain Pick, Omit and Partial.",
+  "answer": "Pick keeps only the listed keys. Omit removes the listed keys. Partial makes every property optional.",
+  "code": "interface Todo { title: string; done: boolean; tags: string[] }\ntype Preview = Pick<Todo, \"title\">;\ntype NoTags = Omit<Todo, \"tags\">;\ntype Draft = Partial<Todo>;\nconst p: Preview = { title: \"Learn TS\" };\nconst n: NoTags = { title: \"Gym\", done: false };\nconst d: Draft = {};\nconsole.log(p, n, d);",
+  "output": "{ title: 'Learn TS' } { title: 'Gym', done: false } {}",
+  "source": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+ },
+ {
+  "level": "Medium",
+  "q": "When do you use Record<K, V>?",
+  "answer": "To build an object type whose keys are K and values are V. With a union of keys, TypeScript forces you to give a value for every key.",
+  "code": "type Role = \"admin\" | \"user\";\nconst limits: Record<Role, number> = { admin: 100, user: 10 };\nconsole.log(limits.admin + limits.user);",
+  "output": "110",
+  "source": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What do ReturnType and Parameters give you?",
+  "answer": "ReturnType gives the return type of a function type. Parameters gives its parameter types as a tuple, which you can spread back into the call.",
+  "code": "function add(a: number, b: number) { return a + b; }\ntype R = ReturnType<typeof add>;\ntype P = Parameters<typeof add>;\nconst r: R = add(2, 3);\nconst args: P = [4, 5];\nconsole.log(r, add(...args));",
+  "output": "5 9",
+  "source": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What do Exclude, Extract and NonNullable do?",
+  "answer": "Exclude removes union members that match. Extract keeps only members that match. NonNullable removes null and undefined.",
+  "code": "type T1 = Exclude<\"a\" | \"b\" | \"c\", \"a\">;\ntype T2 = Extract<\"a\" | \"b\" | \"c\", \"a\" | \"z\">;\ntype T3 = NonNullable<string | null | undefined>;\nconst v1: T1 = \"b\";\nconst v2: T2 = \"a\";\nconst v3: T3 = \"ok\";\nconsole.log(v1, v2, v3);",
+  "output": "b a ok",
+  "source": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+ },
+ {
+  "level": "Medium",
+  "q": "What are keyof and mapped types?",
+  "answer": "keyof gives a union of an object type's keys. A mapped type loops over those keys ([K in keyof T]) to build a new type, here making each property optional.",
+  "code": "type Point = { x: number; y: number };\ntype Keys = keyof Point;\ntype Optional<T> = { [K in keyof T]?: T[K] };\nconst k: Keys = \"y\";\nconst o: Optional<Point> = { x: 1 };\nconsole.log(k, o);",
+  "output": "y { x: 1 }"
+ },
+ {
+  "level": "Hard",
+  "q": "How do conditional types and infer work?",
+  "answer": "T extends U ? X : Y picks a type based on a check. infer declares a type variable inside the check, so ElementType<number[]> pulls out number.",
+  "code": "type IsString<T> = T extends string ? \"yes\" : \"no\";\ntype ElementType<T> = T extends (infer U)[] ? U : T;\nconst s: IsString<\"hi\"> = \"yes\";\nconst n: IsString<42> = \"no\";\nconst e: ElementType<number[]> = 7;\nconsole.log(s, n, e);",
+  "output": "yes no 7"
+ },
+ {
+  "level": "Hard",
+  "q": "What are template literal types?",
+  "answer": "They build string literal types from other types, so `${Lang}_${Key}` gives every combination. Intrinsic types like Uppercase change the case of a string literal type.",
+  "code": "type Lang = \"en\" | \"hi\";\ntype Key = \"title\" | \"body\";\ntype LocaleKey = `${Lang}_${Key}`;\nconst keys: LocaleKey[] = [\"en_title\", \"hi_body\"];\ntype Shout = Uppercase<\"hello\">;\nconst sh: Shout = \"HELLO\";\nconsole.log(keys, sh);",
+  "output": "[ 'en_title', 'hi_body' ] HELLO",
+  "source": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+ },
+ {
+  "level": "Hard",
+  "q": "What are parameter properties and why return this?",
+  "answer": "public readonly owner in the constructor declares and assigns the field in one step. Returning this from a method allows chaining calls.",
+  "code": "class Account {\n  private balance = 0;\n  constructor(public readonly owner: string) {}\n  deposit(amount: number): this {\n    this.balance += amount;\n    return this;\n  }\n  get total(): number { return this.balance; }\n}\nconst acc = new Account(\"Neha\").deposit(500).deposit(250);\nconsole.log(acc.owner, acc.total);",
+  "output": "Neha 750"
+ },
+ {
+  "level": "Hard",
+  "q": "Abstract class vs interface: when to use which?",
+  "answer": "An abstract class can hold shared code and abstract methods and is extended once. An interface is only a contract with no code, and a class can implement many.",
+  "code": "abstract class Animal {\n  abstract sound(): string;\n  speak() { return `${this.constructor.name} says ${this.sound()}`; }\n}\nclass Dog extends Animal { sound() { return \"woof\"; } }\ninterface Walker { walk(): string }\nclass Robot implements Walker { walk() { return \"robot walks\"; } }\nconsole.log(new Dog().speak(), \"|\", new Robot().walk());",
+  "output": "Dog says woof | robot walks"
+ },
+ {
+  "level": "Hard",
+  "q": "TypeScript private vs JavaScript #private: what is the difference at runtime?",
+  "answer": "private is checked only at compile time and the field is still visible at runtime. #b is a real JavaScript private field, hidden from Object.keys and from outside access.",
+  "code": "class Secret {\n  private a = 1;\n  #b = 2;\n}\nconst s = new Secret();\nconsole.log(Object.keys(s));\nconsole.log((s as any).a, (s as any).b);",
+  "output": "[ 'a' ]\n1 undefined"
+ },
+ {
+  "level": "Hard",
+  "q": "What does Awaited do?",
+  "answer": "It unwraps the type inside a Promise, recursively. Awaited of ReturnType of an async function gives the resolved value type.",
+  "code": "async function fetchScore(): Promise<number> {\n  return 99;\n}\ntype Score = Awaited<ReturnType<typeof fetchScore>>;\nasync function main() {\n  const s: Score = await fetchScore();\n  console.log(s + 1);\n}\nmain();",
+  "output": "100",
+  "source": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+ },
+ {
+  "level": "Hard",
+  "q": "Why can any and double assertions cause runtime bugs?",
+  "answer": "Types are erased, so no check happens at runtime. Passing an any string makes 5 + 10 become string concatenation \"510\", and as unknown as number does not convert anything.",
+  "code": "function sum(a: number, b: number) { return a + b; }\nconst input: any = \"5\";\nconsole.log(sum(input, 10));\nconst n = \"5\" as unknown as number;\nconsole.log(typeof n);",
+  "output": "510\nstring",
+  "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+ },
+ {
+  "level": "Hard",
+  "q": "How do you model API results without exceptions using generics and unions?",
+  "answer": "Use a generic discriminated union with an ok flag. Checking r.ok narrows to the success or error shape, so data and error can only be read in the right branch.",
+  "code": "type ApiResult<T> =\n  | { ok: true; data: T }\n  | { ok: false; error: string };\nfunction parseAge(raw: string): ApiResult<number> {\n  const n = Number(raw);\n  return Number.isNaN(n) ? { ok: false, error: \"not a number\" } : { ok: true, data: n };\n}\nfor (const r of [parseAge(\"21\"), parseAge(\"abc\")]) {\n  if (r.ok) console.log(\"age\", r.data);\n  else console.log(\"error\", r.error);\n}",
+  "output": "age 21\nerror not a number"
+ },
+ {
+  "level": "Hard",
+  "q": "How do you write a recursive DeepReadonly type?",
+  "answer": "A mapped type that applies readonly to every key and calls itself when the value is an object. Uncommenting the assignment gives: error TS2540: Cannot assign to 'port' because it is a read-only property.",
+  "code": "type DeepReadonly<T> = { readonly [K in keyof T]: T[K] extends object ? DeepReadonly<T[K]> : T[K] };\ntype Config = { db: { host: string; port: number } };\nconst cfg: DeepReadonly<Config> = { db: { host: \"localhost\", port: 5432 } };\n// cfg.db.port = 1; // compile error: port is read-only\nconsole.log(cfg.db.host, cfg.db.port);",
+  "output": "localhost 5432"
+ }
+]

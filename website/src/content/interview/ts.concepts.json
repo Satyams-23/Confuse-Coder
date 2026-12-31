@@ -1,0 +1,152 @@
+[
+ {
+  "area": "TS BASICS",
+  "items": [
+   "What is TypeScript",
+   "tsc compiler",
+   "tsconfig.json",
+   "Static typing",
+   "Type annotations",
+   "Type inference",
+   "Type erasure",
+   "Strict mode",
+   "Source maps",
+   "Compile errors"
+  ]
+ },
+ {
+  "area": "BASIC TYPES",
+  "items": [
+   "Primitive types",
+   "Arrays",
+   "Tuples",
+   "any",
+   "unknown",
+   "never",
+   "void",
+   "null and undefined",
+   "object type",
+   "bigint and symbol"
+  ]
+ },
+ {
+  "area": "FUNCTIONS",
+  "items": [
+   "Parameter types",
+   "Return types",
+   "Optional parameters",
+   "Default parameters",
+   "Rest parameters",
+   "Function types",
+   "Arrow functions",
+   "Overloads",
+   "this parameter",
+   "Callback types"
+  ]
+ },
+ {
+  "area": "OBJECTS AND INTERFACES",
+  "items": [
+   "Object types",
+   "Interfaces",
+   "Type aliases",
+   "Optional properties",
+   "Readonly properties",
+   "Index signatures",
+   "Extending interfaces",
+   "Intersection types",
+   "Declaration merging",
+   "Excess property checks"
+  ]
+ },
+ {
+  "area": "UNIONS AND LITERALS",
+  "items": [
+   "Union types",
+   "Literal types",
+   "as const",
+   "Enums",
+   "Const enums",
+   "Type assertions",
+   "Non-null assertion",
+   "strictNullChecks",
+   "Optional chaining",
+   "Nullish coalescing"
+  ]
+ },
+ {
+  "area": "NARROWING",
+  "items": [
+   "typeof guards",
+   "Truthiness narrowing",
+   "Equality narrowing",
+   "in operator",
+   "instanceof",
+   "Type predicates",
+   "Discriminated unions",
+   "Exhaustiveness checking",
+   "Assertion functions",
+   "Control flow analysis"
+  ]
+ },
+ {
+  "area": "GENERICS",
+  "items": [
+   "Generic functions",
+   "Generic interfaces",
+   "Generic classes",
+   "Type parameters",
+   "Generic constraints",
+   "Multiple type parameters",
+   "Default type parameters",
+   "Generic inference",
+   "Generic arrays",
+   "Generic Promises"
+  ]
+ },
+ {
+  "area": "CLASSES",
+  "items": [
+   "Class fields",
+   "Constructors",
+   "Access modifiers",
+   "Parameter properties",
+   "readonly fields",
+   "Getters and setters",
+   "Static members",
+   "Abstract classes",
+   "implements clause",
+   "Private fields"
+  ]
+ },
+ {
+  "area": "UTILITY TYPES",
+  "items": [
+   "Partial",
+   "Required",
+   "Readonly",
+   "Pick",
+   "Omit",
+   "Record",
+   "Exclude",
+   "Extract",
+   "ReturnType",
+   "Awaited"
+  ]
+ },
+ {
+  "area": "ADVANCED TYPES",
+  "items": [
+   "keyof operator",
+   "typeof type operator",
+   "Indexed access types",
+   "Mapped types",
+   "Conditional types",
+   "infer keyword",
+   "Template literal types",
+   "Recursive types",
+   "Declaration files",
+   "Modules and namespaces"
+  ]
+ }
+]
