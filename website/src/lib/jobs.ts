@@ -2,7 +2,7 @@
 // Rules: official link wherever possible, every entry has posted / last date / last checked.
 // Remove an entry as soon as its link is dead. A passed lastDate moves to "Closed" by itself (isClosed). Update UPDATED on every change.
 
-export const UPDATED = "30 Dec 2026";
+export const UPDATED = "31 Dec 2026";
 
 export type Job = {
   company: string;
@@ -115,6 +115,9 @@ export const DRIVES: Job[] = [
 
 // Live fresher openings (0–2 yrs welcome). Naukri listings: open, then use "Apply on company site" when shown.
 export const FRESHER: Job[] = [
+  {company: "IQVIA", role: "Software Development Engineer 1 (R1585063)", where: "Bengaluru", exp: "Typically no prior relevant experience · Bachelor's in CS or equivalent", posted: "29 Dec", lastDate: "7 Jan 2027", status: "confirmed", note: "Java, PHP, Ruby or Python, OOP, HTML, CSS and JavaScript. The page gives no salary. Checked 31 Dec 2026.", url: "https://iqvia.wd1.myworkdayjobs.com/en-GB/IQVIA/job/Bangalore-India/Software-Development-Engineer-1_R1585063", via: "iqvia.wd1.myworkdayjobs.com"},
+  {company: "Rubrik", role: "Software Engineer (CPD), Winter Intern", where: "Bengaluru · on-site", exp: "2027 graduates · circuital branches only · CGPA 8 and above", status: "confirmed", note: "January to May 2027. Java, C/C++, Scala or Python. Checked 31 Dec 2026.", url: "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537", via: "rubrik.com"},
+  {company: "Hevo Data", role: "SDE I, Backend", where: "Bengaluru · on-site", exp: "0-1 years, ideally with internships · B.Tech in CS or equivalent", status: "confirmed", note: "Java, TypeScript or Python, REST APIs, OOP and DSA. The page gives no salary. Checked 31 Dec 2026.", url: "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a", via: "jobs.lever.co"},
   {company: "InteligenAI", role: "AI Development Engineer", where: "Gurugram", exp: "Freshers · B.Tech 2025 or 2026 pass-out in CS, AI, IT or related", pay: "₹8-12 LPA fixed", status: "confirmed", note: "JEE Main CRL rank under 50,000 is required. Python, APIs and basic GenAI. Checked 30 Dec 2026.", url: "https://inteligenai.com/careers/#job/ai-development-engineer", via: "inteligenai.com"},
   {company: "KreditBee", role: "Nurture 2027, Software Engineering (6 months, paid)", where: "Bengaluru", exp: "Final year (B.Tech, B.E., M.Tech, MCA in CS/IT) · graduated in the last 12 months · or under 1 year of experience", status: "confirmed", note: "Paid all six months; the amount is in the offer letter. Full-time role if you meet the bar. No last date shown. Checked 30 Dec 2026.", url: "https://www.kreditbee.in/careers/nurture", via: "kreditbee.in"},
   {company: "CloudKaptan", role: "SDE Apprentice, 2027 batch", where: "Kolkata · work from office", exp: "B.Tech / MCA · CSE, IT, ECE · 60% in Class 10 and 12, 7 CGPA, no active backlogs", pay: "₹25,000/month for 6 months, then ₹6 LPA", status: "confirmed", note: "No bond. The title says 2027 batch but one line says 2026 pass-out, so confirm your batch before applying. Checked 30 Dec 2026.", url: "https://cloudkaptan.keka.com/careers/jobdetails/151225", via: "cloudkaptan.keka.com"},
