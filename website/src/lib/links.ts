@@ -40,6 +40,7 @@ export const VIDEO_LINKS: Record<string, { youtube?: string; instagram?: string 
   "confuse_coder.dev/10_clipping_reality": { youtube: yt("gHm1n9S9ixM"), instagram: ig("Df040wct-wW") },
   "confuse_coder.dev/11_gta6_clipping_cap": { youtube: yt("JG44eajimxE"), instagram: ig("Df1w_YwOrjH") },
   "confuse_coder.dev/12_free_clipping_tools": { instagram: ig("Df2Zy1tCvC-") },
+  "confuse_coder.dev/90_chatgpt_roast": { youtube: yt("wg_ZnUUUrj8"), instagram: ig("Dhp3fIVSpQV") },
 };
 
 export function videoLinks(account: Account, slug: string) {
