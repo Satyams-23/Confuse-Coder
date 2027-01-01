@@ -1,0 +1,192 @@
+[
+  {
+    "level": "Easy",
+    "q": "What is the difference between Git and GitHub?",
+    "answer": "Git is a version control tool that runs on your machine and tracks the history of your files. GitHub is a hosting service for Git repositories that adds collaboration features like pull requests, issues and code review.",
+    "source": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+  },
+  {
+    "level": "Easy",
+    "q": "What are the three main areas a file moves through in Git?",
+    "answer": "The working tree (your files on disk), the staging area or index (what will go into the next commit, filled with git add) and the repository (the committed history in the .git folder).",
+    "source": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F"
+  },
+  {
+    "level": "Easy",
+    "q": "What is a pull request?",
+    "answer": "A pull request is not a Git command. It is a feature of hosting platforms like GitHub where you ask for your branch to be reviewed and merged into another branch. Teammates comment, CI runs checks, and then someone merges it.",
+    "source": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+  },
+  {
+    "level": "Easy",
+    "q": "What is HEAD in Git?",
+    "answer": "HEAD points to what you have checked out right now, usually the current branch, which in turn points to its latest commit. HEAD~1 means the parent of the current commit. If HEAD points straight at a commit instead of a branch, you are in detached HEAD state.",
+    "source": "https://git-scm.com/docs/gitglossary"
+  },
+  {
+    "level": "Easy",
+    "q": "What do ?? and A mean in git status --short?",
+    "answer": "?? means the file is untracked (Git is not tracking it yet). A means the file is new and staged in the index. After git add a.txt, only a.txt moves to staged.",
+    "code": "git init -q\necho \"hello\" > a.txt\necho \"temp\" > notes.log\ngit status --short\ngit add a.txt\ngit status --short",
+    "output": "?? a.txt\n?? notes.log\nA  a.txt\n?? notes.log",
+    "source": "https://git-scm.com/docs/git-status"
+  },
+  {
+    "level": "Easy",
+    "q": "How do you make Git ignore files like logs?",
+    "answer": "Add patterns to a .gitignore file. Ignored untracked files stop showing in git status. Note that .gitignore does not affect files Git already tracks.",
+    "code": "git init -q\necho \"*.log\" > .gitignore\necho \"debug\" > app.log\necho \"code\" > app.js\ngit status --short",
+    "output": "?? .gitignore\n?? app.js",
+    "source": "https://git-scm.com/docs/gitignore"
+  },
+  {
+    "level": "Easy",
+    "q": "How do you see commit history and an old version of a file?",
+    "answer": "git log shows the commits, newest first. git show HEAD~1:f.txt prints the file as it was one commit before HEAD.",
+    "code": "git init -q\necho one > f.txt; git add f.txt; git commit -qm \"first\"\necho two >> f.txt; git commit -qam \"second\"\necho three >> f.txt; git commit -qam \"third\"\ngit log --oneline --format=\"%s\"\ngit show HEAD~1:f.txt",
+    "output": "third\nsecond\nfirst\none\ntwo",
+    "source": "https://git-scm.com/docs/git-show"
+  },
+  {
+    "level": "Easy",
+    "q": "How do you create a new branch and switch to it?",
+    "answer": "git switch -c feature creates the branch and switches to it (older style: git checkout -b feature). Files committed on feature do not appear on main until you merge.",
+    "code": "git init -q\necho base > f.txt; git add .; git commit -qm \"base\"\ngit switch -q -c feature\necho feat > g.txt; git add .; git commit -qm \"add feature\"\ngit switch -q main\ngit branch\nls",
+    "output": "  feature\n* main\nf.txt",
+    "source": "https://git-scm.com/docs/git-switch"
+  },
+  {
+    "level": "Medium",
+    "q": "What is the difference between git diff and git diff --staged?",
+    "answer": "git diff shows changes in the working tree that are not staged yet. git diff --staged (same as --cached) shows what is staged and will go into the next commit.",
+    "code": "git init -q\necho v1 > f.txt; git add .; git commit -qm \"v1\"\necho v2 > f.txt\necho \"diff:\"; git diff --name-only\ngit add f.txt\necho \"diff:\"; git diff --name-only\necho \"diff --staged:\"; git diff --staged --name-only",
+    "output": "diff:\nf.txt\ndiff:\ndiff --staged:\nf.txt",
+    "source": "https://git-scm.com/docs/git-diff"
+  },
+  {
+    "level": "Medium",
+    "q": "What is a fast forward merge?",
+    "answer": "If main has no new commits since the branch was created, Git just moves the main pointer forward to the branch tip. No merge commit is created. Use --no-ff if you want a merge commit anyway.",
+    "code": "git init -q\necho base > f.txt; git add .; git commit -qm \"base\"\ngit switch -q -c feature\necho feat > g.txt; git add .; git commit -qm \"feature work\"\ngit switch -q main\ngit merge feature | grep Fast\ngit log --format=\"%s\"",
+    "output": "Fast-forward\nfeature work\nbase",
+    "source": "https://git-scm.com/docs/git-merge"
+  },
+  {
+    "level": "Medium",
+    "q": "What is a three way merge?",
+    "answer": "When both branches have new commits, Git combines them using the common ancestor and the two branch tips, and records a merge commit with two parents.",
+    "code": "git init -q\necho base > f.txt; git add .; git commit -qm \"base\"\ngit switch -q -c feature\necho feat > g.txt; git add .; git commit -qm \"feature work\"\ngit switch -q main\necho m > h.txt; git add .; git commit -qm \"main work\"\ngit merge -q --no-edit feature\ngit log --graph --format=\"%s\"",
+    "output": "*   Merge branch 'feature'\n|\\\n| * feature work\n* | main work\n|/\n* base",
+    "source": "https://git-scm.com/docs/git-merge"
+  },
+  {
+    "level": "Medium",
+    "q": "What happens in a merge conflict and how do you fix it?",
+    "answer": "When both branches change the same lines, Git stops and writes conflict markers into the file. Edit the file to the version you want, git add it, then git commit. git merge --abort goes back to the state before the merge.",
+    "code": "git init -q\necho \"color=red\" > c.txt; git add .; git commit -qm \"base\"\ngit switch -q -c feature\necho \"color=blue\" > c.txt; git commit -qam \"blue\"\ngit switch -q main\necho \"color=green\" > c.txt; git commit -qam \"green\"\ngit merge feature || true\ncat c.txt",
+    "output": "Auto-merging c.txt\nCONFLICT (content): Merge conflict in c.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n<<<<<<< HEAD\ncolor=green\n=======\ncolor=blue\n>>>>>>> feature",
+    "source": "https://git-scm.com/docs/git-merge#_how_conflicts_are_presented"
+  },
+  {
+    "level": "Medium",
+    "q": "What is the difference between git fetch and git pull?",
+    "answer": "git fetch downloads new commits and updates remote tracking branches like origin/main, but does not touch your files or your current branch. git pull runs fetch and then integrates the remote branch into your current branch (merge or rebase).",
+    "code": "git init -q --bare ../server.git\ngit clone -q ../server.git alice 2>/dev/null\ngit clone -q ../server.git bob 2>/dev/null\ncd alice\necho hi > f.txt; git add .; git commit -qm \"alice commit\"\ngit push -q origin HEAD:main\ncd ../bob\ngit fetch -q\necho \"files after fetch:\"; ls\necho \"origin/main:\"; git log origin/main --format=\"%s\"\ngit pull -q origin main\necho \"files after pull:\"; ls",
+    "output": "files after fetch:\norigin/main:\nalice commit\nfiles after pull:\nf.txt",
+    "source": "https://git-scm.com/docs/git-pull"
+  },
+  {
+    "level": "Medium",
+    "q": "What does git stash do?",
+    "answer": "It saves your uncommitted changes and gives you a clean working tree, so you can switch tasks. git stash pop applies the latest stash and removes it from the list; git stash apply keeps it in the list.",
+    "code": "git init -q\necho base > f.txt; git add .; git commit -qm \"base\"\necho work > f.txt\ngit stash -q\ncat f.txt\ngit stash list --format=\"%gd: %gs\" | cut -d: -f1,2\ngit stash pop -q\ncat f.txt",
+    "output": "base\nstash@{0}: WIP on main\nwork",
+    "source": "https://git-scm.com/docs/git-stash"
+  },
+  {
+    "level": "Medium",
+    "q": "Does git stash save untracked files?",
+    "answer": "No. By default only tracked changes are stashed, so new files stay behind. Use git stash -u (--include-untracked) to stash them too.",
+    "code": "git init -q\necho base > f.txt; git add .; git commit -qm \"base\"\necho new > new.txt\ngit stash -q\nls\ngit stash -u -q\nls",
+    "output": "f.txt\nnew.txt\nf.txt",
+    "source": "https://git-scm.com/docs/git-stash"
+  },
+  {
+    "level": "Medium",
+    "q": "Explain git reset --soft, --mixed and --hard.",
+    "answer": "All three move the branch to the target commit. --soft keeps the changes staged. --mixed (the default) keeps them in the working tree but unstaged. --hard throws the changes away completely.",
+    "code": "git init -q\nfor n in 1 2 3 4; do echo $n > f$n.txt; git add .; git commit -qm \"c$n\"; done\ngit reset -q --soft HEAD~1\necho \"after --soft:\"; git status --short\ngit commit -qm \"c4\"\ngit reset -q HEAD~1\necho \"after --mixed:\"; git status --short\ngit add .; git commit -qm \"c4\"\ngit reset -q --hard HEAD~1\necho \"after --hard:\"; git status --short; ls",
+    "output": "after --soft:\nA  f4.txt\nafter --mixed:\n?? f4.txt\nafter --hard:\nf1.txt\nf2.txt\nf3.txt",
+    "source": "https://git-scm.com/docs/git-reset"
+  },
+  {
+    "level": "Medium",
+    "q": "What is the difference between git revert and git reset?",
+    "answer": "git revert creates a new commit that undoes an old one, so history stays intact and it is safe on shared branches. git reset moves the branch pointer back and drops commits, which rewrites history.",
+    "code": "git init -q\necho good > f.txt; git add .; git commit -qm \"good\"\necho bug > f.txt; git commit -qam \"add bug\"\ngit revert --no-edit HEAD > /dev/null\ngit log --format=\"%s\"\ncat f.txt",
+    "output": "Revert \"add bug\"\nadd bug\ngood\ngood",
+    "source": "https://git-scm.com/docs/git-revert"
+  },
+  {
+    "level": "Medium",
+    "q": "What does git commit --amend do?",
+    "answer": "It replaces the last commit with a new one, for example to fix the message or add a forgotten file. It does not add an extra commit, but the commit hash changes, so avoid amending commits you already pushed.",
+    "code": "git init -q\necho one > f.txt; git add .; git commit -qm \"one\"\ngit commit -q --amend -m \"first commit\"\ngit log --format=\"%s\"\ngit rev-list --count HEAD",
+    "output": "first commit\n1",
+    "source": "https://git-scm.com/docs/git-commit"
+  },
+  {
+    "level": "Medium",
+    "q": "What is git cherry-pick?",
+    "answer": "It applies the changes of a specific commit from another branch onto your current branch as a new commit. Useful for taking one hotfix without merging the whole branch.",
+    "code": "git init -q\necho base > f.txt; git add .; git commit -qm \"base\"\ngit switch -q -c feature\necho fix > fix.txt; git add .; git commit -qm \"hotfix\"\necho wip > wip.txt; git add .; git commit -qm \"wip\"\ngit switch -q main\ngit cherry-pick feature~1 >/dev/null\ngit log --format=\"%s\"\nls",
+    "output": "hotfix\nbase\nf.txt\nfix.txt",
+    "source": "https://git-scm.com/docs/git-cherry-pick"
+  },
+  {
+    "level": "Medium",
+    "q": "What is the difference between a lightweight tag and an annotated tag?",
+    "answer": "A lightweight tag is just a name pointing to a commit. An annotated tag (git tag -a) is a full tag object with a message, tagger and date, and is recommended for releases.",
+    "code": "git init -q\necho a > f.txt; git add .; git commit -qm \"v1\"\ngit tag v1.0\ngit tag -a v1.1 -m \"release 1.1\"\ngit cat-file -t v1.0\ngit cat-file -t v1.1",
+    "output": "commit\ntag",
+    "source": "https://git-scm.com/docs/git-tag"
+  },
+  {
+    "level": "Hard",
+    "q": "What does git rebase do, and when should you not use it?",
+    "answer": "Rebase replays your branch commits on top of another branch, giving a straight line history without a merge commit. Because it rewrites commits, do not rebase commits that others have already based work on.",
+    "code": "git init -q\necho base > f.txt; git add .; git commit -qm \"base\"\ngit switch -q -c feature\necho a > a.txt; git add .; git commit -qm \"feature A\"\ngit switch -q main\necho m > m.txt; git add .; git commit -qm \"main M\"\ngit switch -q feature\ngit rebase -q main\ngit log --format=\"%s\"",
+    "output": "feature A\nmain M\nbase",
+    "source": "https://git-scm.com/docs/git-rebase"
+  },
+  {
+    "level": "Hard",
+    "q": "You ran git reset --hard by mistake. How do you get the commit back?",
+    "answer": "git reflog records where HEAD and branch tips pointed before. Find the old position (here HEAD@{1}) and reset or branch to it. Reflog entries expire after a while (90 days by default for reachable ones).",
+    "code": "git init -q\necho one > f.txt; git add .; git commit -qm \"one\"\necho two > f.txt; git commit -qam \"two\"\ngit reset --hard -q HEAD~1\ngit log --format=\"%s\"\ngit reset --hard -q 'HEAD@{1}'\ngit log --format=\"%s\"",
+    "output": "one\ntwo\none",
+    "source": "https://git-scm.com/docs/git-reflog"
+  },
+  {
+    "level": "Hard",
+    "q": "What is the difference between git push --force and --force-with-lease?",
+    "answer": "--force overwrites the remote branch no matter what, which can delete a teammate's commits. --force-with-lease only overwrites if the remote branch is still where your remote tracking branch says it is, so it refuses if someone pushed in between.",
+    "source": "https://git-scm.com/docs/git-push"
+  },
+  {
+    "level": "Hard",
+    "q": "How does Git store a file internally?",
+    "answer": "Git stores file contents as blob objects named by a hash of their content. Trees list file names and blobs, commits point to a tree and their parents. The same content always gives the same hash.",
+    "code": "git init -q\necho hello > a.txt; git add a.txt\ngit cat-file -t \"$(git hash-object a.txt)\"\ngit hash-object a.txt\ngit commit -qm \"c\"\ngit cat-file -p HEAD^{tree}",
+    "output": "blob\nce013625030ba8dba906f756967f9e9ca394464a\n100644 blob ce013625030ba8dba906f756967f9e9ca394464a\ta.txt",
+    "source": "https://git-scm.com/docs/git-cat-file"
+  },
+  {
+    "level": "Hard",
+    "q": "How do you find which commit introduced a bug?",
+    "answer": "Use git bisect. Mark a good and a bad commit and Git binary searches the history. git bisect run can test each step automatically with a script that exits 0 for good.",
+    "code": "git init -q\nfor n in 1 2 3 4 5 6 7 8; do echo $n > f.txt; git add .; git commit -qm \"c$n\"; done\ngit bisect start HEAD HEAD~7 > /dev/null\ngit bisect run sh -c '[ \"$(cat f.txt)\" -lt 6 ]' > /dev/null\ngit show -s --format=\"first bad commit: %s\" refs/bisect/bad\ngit bisect reset > /dev/null 2>&1",
+    "output": "first bad commit: c6",
+    "source": "https://git-scm.com/docs/git-bisect"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "area": "Git Basics",
+    "items": [
+      "Version control",
+      "Git vs GitHub",
+      "Repository",
+      "Working tree",
+      "Staging area",
+      "Commit",
+      "HEAD",
+      "git config",
+      "git init",
+      "git clone"
+    ]
+  },
+  {
+    "area": "Everyday Commands",
+    "items": [
+      "git status",
+      "git add",
+      "git commit",
+      "git log",
+      "git diff",
+      "git show",
+      "git rm",
+      "git mv",
+      ".gitignore",
+      "git restore"
+    ]
+  },
+  {
+    "area": "Branching",
+    "items": [
+      "Branch",
+      "git branch",
+      "git switch",
+      "git checkout",
+      "Detached HEAD",
+      "Branch naming",
+      "Delete branch",
+      "Rename branch",
+      "Tracking branch",
+      "Default branch"
+    ]
+  },
+  {
+    "area": "Merging",
+    "items": [
+      "git merge",
+      "Fast forward merge",
+      "Three way merge",
+      "Merge commit",
+      "Merge conflicts",
+      "Conflict markers",
+      "Resolving conflicts",
+      "Merge abort",
+      "No fast forward",
+      "Squash merge"
+    ]
+  },
+  {
+    "area": "Remotes",
+    "items": [
+      "Remote",
+      "origin",
+      "git remote",
+      "git fetch",
+      "git pull",
+      "git push",
+      "Upstream branch",
+      "Remote tracking branch",
+      "Force push",
+      "Force with lease"
+    ]
+  },
+  {
+    "area": "Undoing Changes",
+    "items": [
+      "Unstage a file",
+      "Reset soft",
+      "Reset mixed",
+      "Reset hard",
+      "git revert",
+      "Commit amend",
+      "git clean",
+      "git reflog",
+      "Recover lost commits",
+      "ORIG_HEAD"
+    ]
+  },
+  {
+    "area": "Rewriting History",
+    "items": [
+      "git rebase",
+      "Interactive rebase",
+      "Squash commits",
+      "Reword commit",
+      "Drop commit",
+      "Rebase onto",
+      "Rebase conflicts",
+      "Golden rule",
+      "Autosquash",
+      "Merge or rebase"
+    ]
+  },
+  {
+    "area": "Stash and Tags",
+    "items": [
+      "git stash",
+      "Stash pop",
+      "Stash apply",
+      "Stash untracked",
+      "Stash list",
+      "git cherry-pick",
+      "Cherry pick conflicts",
+      "Lightweight tag",
+      "Annotated tag",
+      "Semantic versioning"
+    ]
+  },
+  {
+    "area": "Team Workflows",
+    "items": [
+      "Fork",
+      "Pull request",
+      "Code review",
+      "Feature branch workflow",
+      "Gitflow",
+      "Trunk based development",
+      "Release branch",
+      "Hotfix branch",
+      "Protected branch",
+      "Commit messages"
+    ]
+  },
+  {
+    "area": "Internals and Debugging",
+    "items": [
+      "Blob",
+      "Tree object",
+      "Commit object",
+      "SHA hash",
+      ".git folder",
+      "Refs",
+      "git bisect",
+      "git blame",
+      "Git hooks",
+      "Packfiles"
+    ]
+  }
+]

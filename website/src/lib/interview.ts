@@ -1,3 +1,5 @@
+import git from "@/content/interview/git.json";
+import gitConcepts from "@/content/interview/git.concepts.json";
 import ts from "@/content/interview/ts.json";
 import tsConcepts from "@/content/interview/ts.concepts.json";
 import java from "@/content/interview/java.json";
@@ -30,6 +32,7 @@ export type Topic = { slug: string; name: string; lang: string; questions: Quest
 
 /** Newest first. To add a topic: drop src/content/interview/<slug>.json and add one line here. */
 export const TOPICS: Topic[] = [
+  { slug: "git", name: "Git", lang: "Git 2.43", questions: git, concepts: gitConcepts },
   { slug: "ts", name: "TypeScript", lang: "TypeScript 6.0 (Node 22)", questions: ts, concepts: tsConcepts },
   { slug: "java", name: "Java", lang: "Java 21", questions: java, concepts: javaConcepts },
   { slug: "spring", name: "Spring Boot", lang: "Spring Boot 4.2 (Java 21)", questions: spring, concepts: springConcepts },
