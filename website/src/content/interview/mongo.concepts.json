@@ -1,0 +1,152 @@
+[
+  {
+    "area": "MongoDB Basics",
+    "items": [
+      "NoSQL",
+      "Document",
+      "Collection",
+      "Database",
+      "BSON",
+      "ObjectId",
+      "_id field",
+      "JSON vs BSON",
+      "Flexible schema",
+      "mongosh"
+    ]
+  },
+  {
+    "area": "CRUD Operations",
+    "items": [
+      "insertOne",
+      "insertMany",
+      "find",
+      "findOne",
+      "updateOne",
+      "updateMany",
+      "replaceOne",
+      "deleteOne",
+      "deleteMany",
+      "Upsert"
+    ]
+  },
+  {
+    "area": "Query Operators",
+    "items": [
+      "$eq and $ne",
+      "$gt and $lt",
+      "$in and $nin",
+      "$and",
+      "$or",
+      "$not",
+      "$exists",
+      "$type",
+      "$regex",
+      "$expr"
+    ]
+  },
+  {
+    "area": "Projection and Cursors",
+    "items": [
+      "Projection",
+      "Include fields",
+      "Exclude fields",
+      "sort()",
+      "limit()",
+      "skip()",
+      "countDocuments",
+      "distinct",
+      "Cursor iteration",
+      "Pagination"
+    ]
+  },
+  {
+    "area": "Update Operators",
+    "items": [
+      "$set",
+      "$unset",
+      "$inc",
+      "$push",
+      "$pull",
+      "$addToSet",
+      "$rename",
+      "$min and $max",
+      "Positional $",
+      "arrayFilters"
+    ]
+  },
+  {
+    "area": "Arrays and Embedded Docs",
+    "items": [
+      "Embedded documents",
+      "Dot notation",
+      "Array queries",
+      "$elemMatch",
+      "$size",
+      "$all",
+      "$slice",
+      "$each modifier",
+      "Array of objects",
+      "Nested fields"
+    ]
+  },
+  {
+    "area": "Data Modeling",
+    "items": [
+      "Embedding",
+      "Referencing",
+      "One to one",
+      "One to many",
+      "Many to many",
+      "Denormalization",
+      "Schema validation",
+      "$jsonSchema",
+      "16 MiB limit",
+      "Design patterns"
+    ]
+  },
+  {
+    "area": "Indexes",
+    "items": [
+      "Single field index",
+      "Compound index",
+      "Multikey index",
+      "Text index",
+      "Unique index",
+      "TTL index",
+      "Partial index",
+      "Hashed index",
+      "explain()",
+      "ESR rule"
+    ]
+  },
+  {
+    "area": "Aggregation",
+    "items": [
+      "Aggregation pipeline",
+      "$match",
+      "$group",
+      "$project",
+      "$unwind",
+      "$lookup",
+      "$addFields",
+      "$bucket",
+      "$facet",
+      "$out and $merge"
+    ]
+  },
+  {
+    "area": "Transactions and Scaling",
+    "items": [
+      "ACID transactions",
+      "Sessions",
+      "Write concern",
+      "Read concern",
+      "Replica set",
+      "Primary and secondary",
+      "Elections",
+      "Oplog",
+      "Sharding",
+      "Shard key"
+    ]
+  }
+]

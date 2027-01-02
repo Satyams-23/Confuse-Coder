@@ -1,0 +1,183 @@
+[
+  {
+    "level": "Easy",
+    "q": "What is MongoDB?",
+    "answer": "MongoDB is a NoSQL document database. It stores data as flexible JSON-like documents (stored as BSON) inside collections, instead of rows inside tables. Documents in one collection can have different fields.",
+    "source": "https://www.mongodb.com/docs/manual/core/document/"
+  },
+  {
+    "level": "Easy",
+    "q": "What are a database, a collection and a document in MongoDB?",
+    "answer": "A document is one record (field and value pairs, like a row). A collection is a group of documents (like a table). A database holds collections. A collection does not force every document to have the same fields.",
+    "source": "https://www.mongodb.com/docs/manual/core/databases-and-collections/"
+  },
+  {
+    "level": "Easy",
+    "q": "What is the _id field and what is an ObjectId?",
+    "answer": "Every document needs a unique _id; if you don't give one, MongoDB adds an ObjectId. An ObjectId is 12 bytes and starts with a 4 byte timestamp, so you can read when it was created. MongoDB keeps a unique index on _id that you cannot drop.",
+    "code": "const id = ObjectId(\"507f1f77bcf86cd799439011\");\nprint(id.getTimestamp().toISOString());",
+    "source": "https://www.mongodb.com/docs/manual/reference/bson-types/",
+    "output": "2012-10-17T21:13:27.000Z"
+  },
+  {
+    "level": "Easy",
+    "q": "How do you insert documents and read them back?",
+    "answer": "Use insertOne for one document and insertMany for an array. find returns all matching documents; an empty filter {} matches everything.",
+    "code": "db.students.insertMany([\n  { _id: 1, name: \"Asha\", marks: 82 },\n  { _id: 2, name: \"Ravi\", marks: 67 }\n]);\nprintjson(db.students.find().toArray());",
+    "output": "[\n  {\n    _id: 1,\n    name: 'Asha',\n    marks: 82\n  },\n  {\n    _id: 2,\n    name: 'Ravi',\n    marks: 67\n  }\n]"
+  },
+  {
+    "level": "Easy",
+    "q": "What is BSON and how is it different from JSON?",
+    "answer": "BSON is binary JSON. It is what MongoDB stores and sends over the network. It adds types JSON lacks, like Date, ObjectId, 32 and 64 bit integers, Decimal128 and binary data. A single BSON document can be at most 16 MiB.",
+    "source": "https://www.mongodb.com/docs/manual/reference/limits/"
+  },
+  {
+    "level": "Easy",
+    "q": "What is the difference between find() and findOne()?",
+    "answer": "find() returns a cursor over all matching documents. findOne() returns just the first matching document, or null if none match.",
+    "code": "db.students.insertMany([\n  { name: \"Asha\", city: \"Pune\" },\n  { name: \"Ravi\", city: \"Pune\" }\n]);\nprint(db.students.find({ city: \"Pune\" }).toArray().length);\nprint(db.students.findOne({ city: \"Delhi\" }));",
+    "output": "2\nnull"
+  },
+  {
+    "level": "Easy",
+    "q": "How do you use the $in and $gt operators in a query?",
+    "answer": "$in matches any value in a list, $gt means greater than. Putting two conditions in the same filter object means AND.",
+    "code": "db.users.insertMany([\n  { name: \"A\", city: \"Pune\", age: 21 },\n  { name: \"B\", city: \"Delhi\", age: 25 },\n  { name: \"C\", city: \"Mumbai\", age: 30 }\n]);\nprintjson(db.users.find(\n  { city: { $in: [\"Pune\", \"Mumbai\"] }, age: { $gt: 22 } },\n  { _id: 0, name: 1 }\n).toArray());",
+    "output": "[\n  {\n    name: 'C'\n  }\n]"
+  },
+  {
+    "level": "Easy",
+    "q": "What is projection?",
+    "answer": "Projection is the second argument of find. It picks which fields come back: 1 to include, 0 to exclude. _id comes back unless you set it to 0. You cannot mix include and exclude in one projection, except for _id.",
+    "code": "db.users.insertOne({ _id: 1, name: \"Asha\", email: \"a@x.com\", password: \"secret\" });\nprintjson(db.users.findOne({ _id: 1 }, { password: 0 }));\nprintjson(db.users.findOne({ _id: 1 }, { _id: 0, name: 1 }));",
+    "source": "https://www.mongodb.com/docs/manual/tutorial/project-fields-from-query-results/",
+    "output": "{\n  _id: 1,\n  name: 'Asha',\n  email: 'a@x.com'\n}\n{\n  name: 'Asha'\n}"
+  },
+  {
+    "level": "Medium",
+    "q": "How do $set and $inc work in an update?",
+    "answer": "$set sets a field's value (and adds the field if missing). $inc adds a number to a field. updateOne changes the first match, updateMany changes all matches.",
+    "code": "db.products.insertOne({ _id: 1, name: \"Pen\", stock: 10 });\nconst r = db.products.updateOne({ _id: 1 }, { $set: { price: 20 }, $inc: { stock: -3 } });\nprint(r.matchedCount, r.modifiedCount);\nprintjson(db.products.findOne({ _id: 1 }));",
+    "output": "1 1\n{\n  _id: 1,\n  name: 'Pen',\n  stock: 7,\n  price: 20\n}"
+  },
+  {
+    "level": "Medium",
+    "q": "What is an upsert?",
+    "answer": "With upsert: true, if no document matches the filter, MongoDB inserts a new one built from the filter and the update. If one matches, it is updated normally.",
+    "code": "const r = db.visits.updateOne(\n  { page: \"/home\" },\n  { $inc: { count: 1 } },\n  { upsert: true }\n);\nprint(r.upsertedCount);\ndb.visits.updateOne({ page: \"/home\" }, { $inc: { count: 1 } }, { upsert: true });\nprintjson(db.visits.findOne({}, { _id: 0 }));",
+    "output": "1\n{\n  page: '/home',\n  count: 2\n}"
+  },
+  {
+    "level": "Medium",
+    "q": "What is the difference between $push and $addToSet?",
+    "answer": "$push always appends to the array, even duplicates. $addToSet adds the value only if it is not already in the array. Use $each with either to add several values.",
+    "code": "db.u.insertOne({ _id: 1, tags: [\"js\"] });\ndb.u.updateOne({ _id: 1 }, { $push: { tags: \"js\" } });\nprintjson(db.u.findOne().tags);\ndb.u.updateOne({ _id: 1 }, { $addToSet: { tags: { $each: [\"js\", \"node\"] } } });\nprintjson(db.u.findOne().tags);",
+    "output": "[\n  'js',\n  'js'\n]\n[\n  'js',\n  'js',\n  'node'\n]"
+  },
+  {
+    "level": "Medium",
+    "q": "Why do you need $elemMatch when querying an array of objects?",
+    "answer": "Without $elemMatch, each condition can be met by a different array element. $elemMatch makes one single element meet all conditions.",
+    "code": "db.s.insertOne({ name: \"Asha\", scores: [ { sub: \"math\", marks: 40 }, { sub: \"cs\", marks: 95 } ] });\nprint(db.s.countDocuments({ \"scores.sub\": \"math\", \"scores.marks\": { $gt: 90 } }));\nprint(db.s.countDocuments({ scores: { $elemMatch: { sub: \"math\", marks: { $gt: 90 } } } }));",
+    "source": "https://www.mongodb.com/docs/manual/reference/operator/query/elemMatch/",
+    "output": "1\n0"
+  },
+  {
+    "level": "Medium",
+    "q": "countDocuments() vs estimatedDocumentCount()?",
+    "answer": "countDocuments(filter) actually counts documents matching a filter, so it is exact but can be slower. estimatedDocumentCount() takes no filter and reads collection metadata, so it is fast but may be approximate.",
+    "source": "https://www.mongodb.com/docs/manual/reference/method/db.collection.estimatedDocumentCount/"
+  },
+  {
+    "level": "Medium",
+    "q": "When do you embed and when do you reference?",
+    "answer": "Embed when data is read together and belongs to the parent, like an order's items or a user's addresses (one to few). Reference with an id when the related data is large, grows without limit, or is shared by many documents (many to many). Remember the 16 MiB document limit.",
+    "source": "https://www.mongodb.com/docs/manual/data-modeling/"
+  },
+  {
+    "level": "Medium",
+    "q": "Why is skip() slow for deep pagination and what is better?",
+    "answer": "skip(n) still walks past n documents, so page 1000 gets slow. Range based pagination is better: sort on an indexed field and ask for values after the last one you saw.",
+    "code": "for (let i = 1; i <= 10; i++) db.posts.insertOne({ _id: i });\nprintjson(db.posts.find().sort({ _id: 1 }).skip(4).limit(3).toArray());\nconst lastSeen = 7;\nprintjson(db.posts.find({ _id: { $gt: lastSeen } }).sort({ _id: 1 }).limit(3).toArray());",
+    "output": "[\n  {\n    _id: 5\n  },\n  {\n    _id: 6\n  },\n  {\n    _id: 7\n  }\n]\n[\n  {\n    _id: 8\n  },\n  {\n    _id: 9\n  },\n  {\n    _id: 10\n  }\n]"
+  },
+  {
+    "level": "Medium",
+    "q": "How do you check if a query uses an index?",
+    "answer": "Run explain() on the query. IXSCAN in the winning plan means an index was used; COLLSCAN means the whole collection was scanned.",
+    "code": "for (let i = 0; i < 100; i++) db.orders.insertOne({ userId: i % 10, amount: i });\nconst stage = () => JSON.stringify(db.orders.find({ userId: 3 }).explain().queryPlanner.winningPlan, [\"stage\", \"inputStage\"]);\nprint(stage());\ndb.orders.createIndex({ userId: 1 });\nprint(stage());",
+    "source": "https://www.mongodb.com/docs/manual/reference/explain-results/",
+    "output": "{\"stage\":\"COLLSCAN\"}\n{\"stage\":\"FETCH\",\"inputStage\":{\"stage\":\"IXSCAN\"}}"
+  },
+  {
+    "level": "Medium",
+    "q": "What does a unique index do?",
+    "answer": "It rejects a second document with the same value for that field, with a duplicate key error (code 11000).",
+    "code": "db.users.createIndex({ email: 1 }, { unique: true });\ndb.users.insertOne({ email: \"a@x.com\" });\ntry {\n  db.users.insertOne({ email: \"a@x.com\" });\n} catch (e) {\n  print(e.code);\n}",
+    "source": "https://www.mongodb.com/docs/manual/core/index-unique/",
+    "output": "11000"
+  },
+  {
+    "level": "Medium",
+    "q": "What is a TTL index?",
+    "answer": "A TTL index is a single field index on a date field with expireAfterSeconds. A background task removes documents once that time has passed. It runs every 60 seconds, so deletion is not instant. Good for sessions, OTPs and logs.",
+    "code": "db.sessions.createIndex({ createdAt: 1 }, { expireAfterSeconds: 3600 });\nconst idx = db.sessions.getIndexes().find(i => i.name === \"createdAt_1\");\nprint(idx.expireAfterSeconds);",
+    "source": "https://www.mongodb.com/docs/manual/core/index-ttl/",
+    "output": "3600"
+  },
+  {
+    "level": "Hard",
+    "q": "What is the aggregation pipeline? Show total sales per category.",
+    "answer": "A pipeline is a list of stages; each stage's output goes to the next. Common stages are $match, $group, $project, $sort, $lookup and $unwind. It does not change stored data unless you use $out or $merge.",
+    "code": "db.sales.insertMany([\n  { cat: \"books\", amt: 200 }, { cat: \"toys\", amt: 150 },\n  { cat: \"books\", amt: 300 }, { cat: \"toys\", amt: 50 }, { cat: \"pens\", amt: 20 }\n]);\nprintjson(db.sales.aggregate([\n  { $match: { amt: { $gte: 50 } } },\n  { $group: { _id: \"$cat\", total: { $sum: \"$amt\" } } },\n  { $sort: { total: -1 } }\n]).toArray());",
+    "source": "https://www.mongodb.com/docs/manual/aggregation/",
+    "output": "[\n  {\n    _id: 'books',\n    total: 500\n  },\n  {\n    _id: 'toys',\n    total: 200\n  }\n]"
+  },
+  {
+    "level": "Hard",
+    "q": "How do you join two collections?",
+    "answer": "Use the $lookup stage. It adds an array field holding the matching documents from the other collection (a left outer join).",
+    "code": "db.users.insertMany([{ _id: 1, name: \"Asha\" }, { _id: 2, name: \"Ravi\" }]);\ndb.orders.insertMany([{ userId: 1, item: \"Pen\" }, { userId: 1, item: \"Book\" }]);\nprintjson(db.users.aggregate([\n  { $lookup: { from: \"orders\", localField: \"_id\", foreignField: \"userId\", as: \"orders\" } },\n  { $project: { _id: 0, name: 1, orderCount: { $size: \"$orders\" } } }\n]).toArray());",
+    "source": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/",
+    "output": "[\n  {\n    name: 'Asha',\n    orderCount: 2\n  },\n  {\n    name: 'Ravi',\n    orderCount: 0\n  }\n]"
+  },
+  {
+    "level": "Hard",
+    "q": "What does $unwind do? Count how many students know each skill.",
+    "answer": "$unwind turns one document with an array into one document per array element. After that you can $group on the element.",
+    "code": "db.students.insertMany([\n  { name: \"A\", skills: [\"java\", \"sql\"] },\n  { name: \"B\", skills: [\"sql\", \"react\"] },\n  { name: \"C\", skills: [\"sql\"] }\n]);\nprintjson(db.students.aggregate([\n  { $unwind: \"$skills\" },\n  { $group: { _id: \"$skills\", count: { $sum: 1 } } },\n  { $sort: { count: -1, _id: 1 } }\n]).toArray());",
+    "source": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/",
+    "output": "[\n  {\n    _id: 'sql',\n    count: 3\n  },\n  {\n    _id: 'java',\n    count: 1\n  },\n  {\n    _id: 'react',\n    count: 1\n  }\n]"
+  },
+  {
+    "level": "Hard",
+    "q": "How do you update one element inside an array?",
+    "answer": "The positional $ updates the first element that matched the query. arrayFilters with $[name] updates every element that meets a condition.",
+    "code": "db.c.insertOne({ _id: 1, items: [ { sku: \"a\", qty: 1 }, { sku: \"b\", qty: 5 }, { sku: \"c\", qty: 8 } ] });\ndb.c.updateOne({ _id: 1, \"items.sku\": \"a\" }, { $set: { \"items.$.qty\": 2 } });\ndb.c.updateOne({ _id: 1 }, { $inc: { \"items.$[x].qty\": 10 } }, { arrayFilters: [ { \"x.qty\": { $gte: 5 } } ] });\nprintjson(db.c.findOne().items);",
+    "source": "https://www.mongodb.com/docs/manual/reference/operator/update/positional-filtered/",
+    "output": "[\n  {\n    sku: 'a',\n    qty: 2\n  },\n  {\n    sku: 'b',\n    qty: 15\n  },\n  {\n    sku: 'c',\n    qty: 18\n  }\n]"
+  },
+  {
+    "level": "Hard",
+    "q": "How do you enforce a schema in MongoDB?",
+    "answer": "Add a validator with $jsonSchema when creating (or with collMod on) a collection. Inserts or updates that break the rules fail with error code 121 (document validation failed).",
+    "code": "db.createCollection(\"emp\", { validator: { $jsonSchema: {\n  bsonType: \"object\", required: [\"name\", \"salary\"],\n  properties: { salary: { bsonType: \"int\", minimum: 0 } }\n} } });\ndb.emp.insertOne({ name: \"Asha\", salary: 50000 });\ntry {\n  db.emp.insertOne({ name: \"Ravi\" });\n} catch (e) {\n  print(e.code);\n}\nprint(db.emp.countDocuments());",
+    "source": "https://www.mongodb.com/docs/manual/core/schema-validation/specify-json-schema/",
+    "output": "121\n1"
+  },
+  {
+    "level": "Hard",
+    "q": "Does MongoDB support ACID transactions?",
+    "answer": "Yes. Single document writes are always atomic. Multi document transactions run inside a session on a replica set or sharded cluster: either all writes commit or none do. Prefer good document design, since transactions cost more.",
+    "code": "db.acc.insertMany([{ _id: \"A\", bal: 100 }, { _id: \"B\", bal: 0 }]);\nconst s = db.getMongo().startSession();\nconst acc = s.getDatabase(db.getName()).acc;\ns.startTransaction();\nacc.updateOne({ _id: \"A\" }, { $inc: { bal: -50 } });\nacc.updateOne({ _id: \"B\" }, { $inc: { bal: 50 } });\ns.abortTransaction();\nprintjson(db.acc.find().toArray());",
+    "source": "https://www.mongodb.com/docs/manual/core/transactions/",
+    "output": "[\n  {\n    _id: 'A',\n    bal: 100\n  },\n  {\n    _id: 'B',\n    bal: 0\n  }\n]"
+  },
+  {
+    "level": "Hard",
+    "q": "What is the difference between a replica set and sharding?",
+    "answer": "A replica set is copies of the same data: one primary takes writes, secondaries copy its oplog, and if the primary fails an election picks a new one (high availability). Sharding splits a collection's data across shards by a shard key, with mongos routing queries and config servers holding metadata (horizontal scaling). Each shard is itself a replica set. Hashed shard keys spread monotonic keys evenly; ranged keys serve range queries better.",
+    "source": "https://www.mongodb.com/docs/manual/sharding/"
+  }
+]
